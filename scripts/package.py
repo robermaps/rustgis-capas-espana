@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# From opengeos/rustgis-plugin-template: Copyright (c) 2026 Open Geospatial Solutions,
+# under the MIT License.
 """Builds the plugin, checks it as the registry will, and packages it.
 
     python scripts/package.py                 # build, check, package into dist/
@@ -107,12 +109,18 @@ def main() -> int:
         print(f"warning: Cargo.toml's version {cargo['package']['version']} isn't plugin.json's {version}", file=sys.stderr)
 
     if not args.no_build:
-        subprocess.run(["cargo", "build", "--release", "--target", "wasm32-unknown-unknown"], cwd=ROOT, check=True)
+        # The module's panic messages name the dependencies' source files by their full path,
+        # which on a personal computer carries the home folder and the user's name.
+        cargo_home = Path(os.environ.get("CARGO_HOME") or Path.home() / ".cargo").resolve()
+        env = {**os.environ, "CARGO_ENCODED_RUSTFLAGS": f"--remap-path-prefix={cargo_home}=/cargo"}
+        subprocess.run(["cargo", "build", "--release", "--target", "wasm32-unknown-unknown"], cwd=ROOT, env=env, check=True)
     module = TARGET / (cargo["package"]["name"].replace("-", "_") + ".wasm")
     if not module.is_file():
         print(f"error: no module at {module}; build it with cargo build --release --target wasm32-unknown-unknown", file=sys.stderr)
         return 1
     wasm = module.read_bytes()
+    if str(Path.home()).encode() in wasm:
+        problems.append(f"the module names this computer's home folder ({Path.home()}): build it with this script, not cargo alone")
     entry = manifest.get("entry", "plugin.wasm")
     data = package(manifest_bytes, wasm, entry)
 
@@ -147,7 +155,7 @@ def main() -> int:
     if not repo and re.match(r"^https://github\.com/[^/]+/[^/]+$", manifest.get("homepage", "")):
         repo = manifest["homepage"].removeprefix("https://github.com/")
     url = args.url or (f"https://github.com/{repo}/releases/download/v{version}/{name}" if repo else f"https://<where you publish it>/{name}")
-    registry_entry = {"id": plugin_id, "source": {"url": url, "sha256": sha}, "categories": ["Basemaps", "Data", "Imagery"]}
+    registry_entry = {"id": plugin_id, "source": {"url": url, "sha256": sha}, "categories": ["Basemaps", "Data", "Imagery", "Cartography"]}
     (DIST / f"{plugin_id}.json").write_text(json.dumps(registry_entry, indent=2) + "\n", encoding="utf-8")
 
     print(f"dist/{name}  {len(data):,} bytes  sha256 {sha}")

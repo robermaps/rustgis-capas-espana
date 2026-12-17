@@ -11,7 +11,9 @@ MITECO, la Dirección General del Catastro, el FEGA y el IGME.
 ## Instalación
 
 Necesita RustGIS 0.11.0 o posterior. Funciona en la app de escritorio, en la versión web
-([web.rustgis.app](https://web.rustgis.app)) y en `rustgis-cli`.
+([web.rustgis.app](https://web.rustgis.app)) y en `rustgis-cli`. Descarga
+`capas-espana-0.1.0.rgplugin` de las
+[versiones publicadas](https://github.com/robermaps/rustgis-capas-espana/releases) e instálalo:
 
 - **Desde un archivo:** *Plugins › Plugin Manager › Settings › Install From File…* y elige
   `capas-espana-0.1.0.rgplugin` (o arrastra el archivo a la ventana).
@@ -176,12 +178,17 @@ uv run --with pillow scripts/check_layers.py # añade y dibuja cada capa; hoja d
 `check_layers.py` sirve para saber si un organismo ha movido o cambiado un servicio: dibuja cada
 capa sobre un mapa en blanco en un sitio donde tiene datos y avisa de las que salen vacías.
 
+Para publicar una versión, cambia `version` en `scripts/generate.py` y en `Cargo.toml`, regenera y
+sube la etiqueta `vX.Y.Z`: el flujo *Release* compila y prueba el plugin en GitHub y publica la
+versión con el `.rgplugin` y su ficha del registro, `capas-espana.json`, para enviarla a
+[opengeos/rustgis-plugins](https://github.com/opengeos/rustgis-plugins).
+
 `.cargo/config.toml` deja que `cargo test` enlace en macOS: el plugin importa funciones que solo da
 RustGIS, y el enlazador de macOS rechaza por defecto los símbolos sin resolver.
 
 ## Licencia
 
-MIT. `scripts/package.py` y `scripts/smoke.py` vienen de
+MIT. `scripts/package.py`, `scripts/smoke.py` y `.github/workflows/release.yml` vienen de
 [rustgis-plugin-template](https://github.com/opengeos/rustgis-plugin-template) (MIT). Ver
 [LICENSE](LICENSE).
 
@@ -195,8 +202,10 @@ land cover (SIOSE, CORINE), the Forest Map, Natura 2000, flood zones, the cadast
 geology. Each layer is added as a full service layer (legend, Identify, scale range) under its
 official Spanish name. The plugin's interface is in English and Spanish.
 
-Install the `.rgplugin` with *Plugins › Plugin Manager › Settings › Install From File…* or
-`rustgis-cli plugins install`; it works in the desktop app, the web app and `rustgis-cli`. RustGIS
+Download the `.rgplugin` from
+[Releases](https://github.com/robermaps/rustgis-capas-espana/releases) and install it with
+*Plugins › Plugin Manager › Settings › Install From File…* or `rustgis-cli plugins install`; it
+works in the desktop app, the web app and `rustgis-cli`. RustGIS
 gives such layers no credit line, so the plugin names each layer's source in the status bar: cite
 it when you publish a map. Layers that are only drawn close in are added without moving the map,
 with a note of the scale to zoom to.

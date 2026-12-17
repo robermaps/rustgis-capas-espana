@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# From opengeos/rustgis-plugin-template: Copyright (c) 2026 Open Geospatial Solutions,
+# under the MIT License.
 """Runs the packaged plugin in rustgis-cli, on RustGIS's World Atlas sample.
 
     python scripts/smoke.py [--cli path/to/rustgis-cli] [--strict]
