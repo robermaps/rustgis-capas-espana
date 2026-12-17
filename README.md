@@ -1,0 +1,202 @@
+# Capas de España
+
+Un plugin de [RustGIS](https://github.com/opengeos/RustGIS) que añade una pestaña **España** a la
+cinta con las principales capas WMS y WMTS públicas de España: ortofotos PNOA actuales e
+históricas, el Mapa Topográfico Nacional, relieve, ocupación del suelo (SIOSE, CORINE), el Mapa
+Forestal, Red Natura 2000, zonas inundables, Catastro, SIGPAC y geología. Los datos son del IGN,
+MITECO, la Dirección General del Catastro, el FEGA y el IGME.
+
+*English below.*
+
+## Instalación
+
+Necesita RustGIS 0.11.0 o posterior. Funciona en la app de escritorio, en la versión web
+([web.rustgis.app](https://web.rustgis.app)) y en `rustgis-cli`.
+
+- **Desde un archivo:** *Plugins › Plugin Manager › Settings › Install From File…* y elige
+  `capas-espana-0.1.0.rgplugin` (o arrastra el archivo a la ventana).
+- **Desde la línea de órdenes:** `rustgis-cli plugins install capas-espana-0.1.0.rgplugin`
+
+RustGIS pide permiso para que el plugin **edite el proyecto** (añadir y quitar capas) y **use la
+red** (leer las capacidades de los servicios). En la versión web es el propio plugin quien lee las
+capacidades, porque ahí RustGIS no las descarga por su cuenta.
+
+## Uso
+
+Cada botón o fila de menú añade una capa con el servicio completo, como *Añadir capa de servicio*:
+con su leyenda en el panel de capas, *Identificar* (GetFeatureInfo) en las WMS y las escalas a las
+que el servicio la dibuja. La capa se llama con su nombre oficial.
+
+- **Créditos.** RustGIS no deja que un servicio añadido así lleve línea de créditos, así que el
+  plugin dice de dónde es cada capa en la barra de estado al añadirla. **Cita la fuente si publicas
+  un mapa** (lista más abajo).
+- **Capas que solo se ven de cerca.** CORINE, Catastro, SIGPAC y algunas otras solo se dibujan a
+  partir de cierta escala. Si el mapa está más lejos, el plugin añade la capa sin mover el mapa y
+  avisa: *«Se ve desde 1:12.000 aprox.: acerca el mapa para verla.»*
+- **PNOA histórico.** Cada año del PNOA cubre solo las zonas que se volaron ese año, y los vuelos
+  interministerial y nacional no cubren toda España: si no ves nada, la zona no tiene foto de ese
+  año.
+- **Gestionar › Quitar capas de España** quita del mapa todas las capas que vienen de estos
+  servicios, también las que hayas añadido a mano, y ninguna otra.
+
+En un script o en la consola de RustGIS, cada capa es un comando: `plugin:capas-espana/pnoa`,
+`plugin:capas-espana/catastro-parcelas`… Admiten `{"name": "…"}` para darle otro nombre a la capa.
+
+## Fuentes y créditos
+
+| Organismo | Crédito que muestra el plugin |
+| --- | --- |
+| Instituto Geográfico Nacional (IGN/CNIG) | © Instituto Geográfico Nacional de España (CC BY 4.0) |
+| PNOA | PNOA cedido por © Instituto Geográfico Nacional de España (CC BY 4.0) |
+| CORINE Land Cover | además: CORINE Land Cover © Unión Europea, Copernicus |
+| Ministerio para la Transición Ecológica (MITECO) | © Ministerio para la Transición Ecológica y el Reto Demográfico |
+| Dirección General del Catastro | © Dirección General del Catastro |
+| Fondo Español de Garantía Agraria (SIGPAC) | © Fondo Español de Garantía Agraria (FEGA) |
+| Instituto Geológico y Minero de España | © Instituto Geológico y Minero de España (IGME-CSIC) |
+
+Las condiciones de uso de cada servicio son las de su organismo. El plugin no guarda ni
+redistribuye datos: RustGIS pide las imágenes a cada servicio mientras miras el mapa.
+
+## Capas
+
+<!-- capas: generado por scripts/generate.py -->
+
+### IGN/CNIG
+
+| Menú | Capa | Capa del servicio | Servicio |
+| --- | --- | --- | --- |
+| Botón | PNOA máxima actualidad | `OI.OrthoimageCoverage` | https://www.ign.es/wmts/pnoa-ma |
+| Botón | Mapa Topográfico Nacional | `MTN` | https://www.ign.es/wmts/mapa-raster |
+| PNOA histórico | PNOA 2024 | `PNOA2024` | https://www.ign.es/wms/pnoa-historico |
+| PNOA histórico | PNOA 2023 | `PNOA2023` | https://www.ign.es/wms/pnoa-historico |
+| PNOA histórico | PNOA 2022 | `PNOA2022` | https://www.ign.es/wms/pnoa-historico |
+| PNOA histórico | PNOA 2021 | `PNOA2021` | https://www.ign.es/wms/pnoa-historico |
+| PNOA histórico | PNOA 2020 | `PNOA2020` | https://www.ign.es/wms/pnoa-historico |
+| PNOA histórico | PNOA 2019 | `PNOA2019` | https://www.ign.es/wms/pnoa-historico |
+| PNOA histórico | PNOA 2018 | `PNOA2018` | https://www.ign.es/wms/pnoa-historico |
+| PNOA histórico | PNOA 2017 | `PNOA2017` | https://www.ign.es/wms/pnoa-historico |
+| PNOA histórico | PNOA 2016 | `PNOA2016` | https://www.ign.es/wms/pnoa-historico |
+| PNOA histórico | PNOA 2015 | `PNOA2015` | https://www.ign.es/wms/pnoa-historico |
+| PNOA histórico | PNOA 2014 | `PNOA2014` | https://www.ign.es/wms/pnoa-historico |
+| PNOA histórico | PNOA 2013 | `PNOA2013` | https://www.ign.es/wms/pnoa-historico |
+| PNOA histórico | PNOA 2012 | `PNOA2012` | https://www.ign.es/wms/pnoa-historico |
+| PNOA histórico | PNOA 2011 | `PNOA2011` | https://www.ign.es/wms/pnoa-historico |
+| PNOA histórico | PNOA 2010 | `PNOA2010` | https://www.ign.es/wms/pnoa-historico |
+| PNOA histórico | PNOA 2009 | `PNOA2009` | https://www.ign.es/wms/pnoa-historico |
+| PNOA histórico | PNOA 2008 | `PNOA2008` | https://www.ign.es/wms/pnoa-historico |
+| PNOA histórico | PNOA 2007 | `PNOA2007` | https://www.ign.es/wms/pnoa-historico |
+| PNOA histórico | PNOA 2006 | `PNOA2006` | https://www.ign.es/wms/pnoa-historico |
+| PNOA histórico | PNOA 2005 | `PNOA2005` | https://www.ign.es/wms/pnoa-historico |
+| PNOA histórico | PNOA 2004 | `PNOA2004` | https://www.ign.es/wms/pnoa-historico |
+| PNOA histórico | Vuelo americano (Serie B, 1956-1957) | `AMS_1956-1957` | https://www.ign.es/wms/pnoa-historico |
+| PNOA histórico | Vuelo interministerial (1973-1986) | `Interministerial_1973-1986` | https://www.ign.es/wms/pnoa-historico |
+| PNOA histórico | Vuelo nacional (1981-1986) | `Nacional_1981-1986` | https://www.ign.es/wms/pnoa-historico |
+| PNOA histórico | OLISTAT (1997-1998) | `OLISTAT` | https://www.ign.es/wms/pnoa-historico |
+| PNOA histórico | Vuelo SIGPAC (1997-2003) | `SIGPAC` | https://www.ign.es/wms/pnoa-historico |
+| IGN Base | IGN Base | `IGNBaseTodo` | https://www.ign.es/wmts/ign-base |
+| IGN Base | IGN Base gris | `IGNBase-gris` | https://www.ign.es/wmts/ign-base |
+| IGN Base | IGN Base simplificado | `IGNBaseSimplificado` | https://www.ign.es/wmts/ign-base |
+| IGN Base | IGN Base para imagen | `IGNBaseOrto` | https://www.ign.es/wmts/ign-base |
+| Relieve | Sombreado del relieve | `Relieve` | https://servicios.idee.es/wmts/mdt |
+| Relieve | Modelo Digital del Terreno | `EL.ElevationGridCoverage` | https://servicios.idee.es/wmts/mdt |
+| Relieve | Curvas de nivel | `EL.ContourLine` | https://servicios.idee.es/wms-inspire/mdt |
+| Relieve | Puntos acotados | `EL.SpotElevation` | https://servicios.idee.es/wms-inspire/mdt |
+| Relieve | Mapa LiDAR | `EL.GridCoverage` | https://wms-mapa-lidar.idee.es/lidar |
+| Cartografía histórica | Primera edición MTN50 | `mtn50-edicion1` | https://www.ign.es/wmts/primera-edicion-mtn |
+| Cartografía histórica | Primera edición MTN25 | `mtn25-edicion1` | https://www.ign.es/wmts/primera-edicion-mtn |
+| Cartografía histórica | Minutas MTN50 (catastrones) | `catastrones` | https://www.ign.es/wmts/primera-edicion-mtn |
+| Cartografía histórica | Planimetrías (minutas cartográficas) | `Minutas` | https://www.ign.es/wms/minutas-cartograficas |
+| Límites y nombres | Unidades administrativas | `AU.AdministrativeUnit` | https://www.ign.es/wms-inspire/unidades-administrativas |
+| Límites y nombres | Límites administrativos | `AU.AdministrativeBoundary` | https://www.ign.es/wms-inspire/unidades-administrativas |
+| Límites y nombres | Nombres geográficos (NGBE) | `GN.GeographicalNames` | https://www.ign.es/wms-inspire/ngbe |
+
+### Suelo y medio ambiente
+
+| Menú | Capa | Capa del servicio | Servicio |
+| --- | --- | --- | --- |
+| Ocupación del suelo | Cubierta terrestre | `LC.LandCoverSurfaces` | https://servicios.idee.es/wms-inspire/ocupacion-suelo |
+| Ocupación del suelo | Usos del suelo | `LU.ExistingLandUse` | https://servicios.idee.es/wms-inspire/ocupacion-suelo |
+| Ocupación del suelo | CORINE Land Cover 2018 | `corine2018` | https://servicios.idee.es/wms-inspire/ocupacion-suelo-historico |
+| Ocupación del suelo | CORINE Land Cover 2012 | `corine2012` | https://servicios.idee.es/wms-inspire/ocupacion-suelo-historico |
+| Ocupación del suelo | CORINE Land Cover 2006 | `corine2006` | https://servicios.idee.es/wms-inspire/ocupacion-suelo-historico |
+| Ocupación del suelo | CORINE Land Cover 2000 | `corine2000` | https://servicios.idee.es/wms-inspire/ocupacion-suelo-historico |
+| Ocupación del suelo | CORINE Land Cover 1990 | `corine1990` | https://servicios.idee.es/wms-inspire/ocupacion-suelo-historico |
+| Ocupación del suelo | SIOSE 2014 | `siose2014` | https://servicios.idee.es/wms-inspire/ocupacion-suelo-historico |
+| Ocupación del suelo | SIOSE 2011 | `siose2011` | https://servicios.idee.es/wms-inspire/ocupacion-suelo-historico |
+| Ocupación del suelo | SIOSE 2009 | `siose2009` | https://servicios.idee.es/wms-inspire/ocupacion-suelo-historico |
+| Ocupación del suelo | SIOSE 2005 | `siose2005` | https://servicios.idee.es/wms-inspire/ocupacion-suelo-historico |
+| Mapa Forestal | Mapa Forestal: formaciones arboladas | `ff_form_arbolada` | https://iepnb.gob.es/geoserver/foto_fija_mfe/wms |
+| Mapa Forestal | Mapa Forestal: tipo de bosque | `ff_tipo_bosque` | https://iepnb.gob.es/geoserver/foto_fija_mfe/wms |
+| Mapa Forestal | Mapa Forestal: usos | `ff_uso` | https://iepnb.gob.es/geoserver/foto_fija_mfe/wms |
+| Espacios protegidos | Red Natura 2000 | `rn2000` | https://iepnb.gob.es/geoserver/RN2000/rn2000/wms |
+| Espacios protegidos | Espacios Naturales Protegidos | `enp` | https://iepnb.gob.es/geoserver/ENP/enp/wms |
+| Agua | Red hidrográfica | `HY.Network` | https://servicios.idee.es/wms-inspire/hidrografia |
+| Agua | Masas de agua | `HY.PhysicalWaters.Waterbodies` | https://servicios.idee.es/wms-inspire/hidrografia |
+| Agua | Zonas inundables T=100 años | `Zi_laminas_q100` | https://gis.miteco.gob.es/geoserver/agua/Zi_laminas_q100/wms |
+| Agua | Zonas inundables T=500 años | `Zi_laminas_q500` | https://gis.miteco.gob.es/geoserver/agua/Zi_laminas_q500/wms |
+| Agua | Zona de flujo preferente | `ZI_Laminas_ZFP` | https://gis.miteco.gob.es/geoserver/agua/ZI_Laminas_ZFP/wms |
+
+### Catastro, SIGPAC y geología
+
+| Menú | Capa | Capa del servicio | Servicio |
+| --- | --- | --- | --- |
+| Catastro | Catastro: parcelas | `CP.CadastralParcel` | https://ovc.catastro.meh.es/cartografia/INSPIRE/spadgcwms.aspx |
+| Catastro | Catastro: edificios | `BU.Building` | https://ovc.catastro.meh.es/cartografia/INSPIRE/spadgcwms.aspx |
+| Catastro | Catastro: direcciones | `AD.Address` | https://ovc.catastro.meh.es/cartografia/INSPIRE/spadgcwms.aspx |
+| Catastro | Catastro: zonificación | `CP.CadastralZoning` | https://ovc.catastro.meh.es/cartografia/INSPIRE/spadgcwms.aspx |
+| SIGPAC | Recintos SIGPAC | `AU.Sigpac:recinto` | https://sigpac-hubcloud.es/wms |
+| SIGPAC | SIGPAC: cultivo declarado | `AU.Sigpac:cultivo_declarado` | https://sigpac-hubcloud.es/wms |
+| Geología | Mapa geológico 1:1.000.000 | `0` | https://mapas.igme.es/gis/services/Cartografia_Geologica/IGME_Geologico_1M/MapServer/WMSServer |
+| Geología | MAGNA 50: litologías | `0` | https://mapas.igme.es/gis/services/Cartografia_Geologica/IGME_MAGNA_50/MapServer/WMSServer |
+| Geología | GEODE: unidades geológicas | `1` | https://mapas.igme.es/gis/services/Cartografia_Geologica/IGME_Geode_50/MapServer/WMSServer |
+
+<!-- /capas -->
+
+## Desarrollo
+
+Necesitas Rust estable con el destino WebAssembly, Python 3.11 o posterior y, para las pruebas,
+[`rustgis-cli`](https://github.com/opengeos/RustGIS/releases).
+
+```bash
+rustup target add wasm32-unknown-unknown
+```
+
+La tabla de servicios, capas, textos y la pestaña está en `scripts/generate.py`, que escribe
+`plugin.json`, `src/catalog.rs`, `scripts/layers.json` y la lista de capas de este README. No
+edites esos archivos a mano.
+
+```bash
+python3 scripts/generate.py                  # tras cambiar el catálogo
+cargo test                                   # pruebas del plugin
+python3 scripts/package.py                   # compila, pasa las comprobaciones del registro y empaqueta en dist/
+python3 scripts/smoke.py                     # ejecuta cada comando en rustgis-cli
+uv run --with pillow scripts/check_layers.py # añade y dibuja cada capa; hoja de contactos en target/check/
+```
+
+`check_layers.py` sirve para saber si un organismo ha movido o cambiado un servicio: dibuja cada
+capa sobre un mapa en blanco en un sitio donde tiene datos y avisa de las que salen vacías.
+
+`.cargo/config.toml` deja que `cargo test` enlace en macOS: el plugin importa funciones que solo da
+RustGIS, y el enlazador de macOS rechaza por defecto los símbolos sin resolver.
+
+## Licencia
+
+MIT. `scripts/package.py` y `scripts/smoke.py` vienen de
+[rustgis-plugin-template](https://github.com/opengeos/rustgis-plugin-template) (MIT). Ver
+[LICENSE](LICENSE).
+
+---
+
+## English
+
+**Capas de España** is a RustGIS plugin that adds a **Spain** ribbon tab with Spain's main public
+WMS and WMTS layers: current and historical PNOA orthophotos, the National Topographic Map, relief,
+land cover (SIOSE, CORINE), the Forest Map, Natura 2000, flood zones, the cadastre, SIGPAC and
+geology. Each layer is added as a full service layer (legend, Identify, scale range) under its
+official Spanish name. The plugin's interface is in English and Spanish.
+
+Install the `.rgplugin` with *Plugins › Plugin Manager › Settings › Install From File…* or
+`rustgis-cli plugins install`; it works in the desktop app, the web app and `rustgis-cli`. RustGIS
+gives such layers no credit line, so the plugin names each layer's source in the status bar: cite
+it when you publish a map. Layers that are only drawn close in are added without moving the map,
+with a note of the scale to zoom to.

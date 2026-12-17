@@ -1,0 +1,818 @@
+{
+  "id": "capas-espana",
+  "name": "Capas de España",
+  "version": "0.1.0",
+  "description": "Spain's main public WMS and WMTS layers on a tab of their own: current and historical PNOA orthophotos, the National Topographic Map, relief, land cover (SIOSE, CORINE), the Forest Map, Natura 2000, flood zones, the cadastre, SIGPAC and geology, from the IGN, MITECO, the Cadastre, FEGA and IGME.",
+  "author": "robermaps",
+  "homepage": "https://github.com/robermaps/rustgis-capas-espana",
+  "license": "MIT",
+  "entry": "plugin.wasm",
+  "abi": 1,
+  "minRustgisVersion": "0.11.0",
+  "permissions": [
+    "edit",
+    "network"
+  ],
+  "commands": [
+    {
+      "id": "pnoa",
+      "label": "PNOA máxima actualidad",
+      "help": "The latest PNOA orthophotos (National Plan for Aerial Orthophotography), with Sentinel-2 imagery at small scales. IGN WMTS.",
+      "icon": "raster_layer",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "mtn",
+      "label": "Mapa Topográfico Nacional",
+      "help": "The IGN's raster maps: the National Topographic Map (MTN25, MTN50) at large scales and the maps of Spain at small ones. IGN WMTS.",
+      "icon": "basemap",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "pnoa-2024",
+      "label": "PNOA 2024",
+      "help": "The PNOA orthophoto mosaic of that year, from the IGN's historical orthophoto WMS. Each year covers only the areas flown that year.",
+      "icon": "history",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "pnoa-2023",
+      "label": "PNOA 2023",
+      "help": "The PNOA orthophoto mosaic of that year, from the IGN's historical orthophoto WMS. Each year covers only the areas flown that year.",
+      "icon": "history",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "pnoa-2022",
+      "label": "PNOA 2022",
+      "help": "The PNOA orthophoto mosaic of that year, from the IGN's historical orthophoto WMS. Each year covers only the areas flown that year.",
+      "icon": "history",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "pnoa-2021",
+      "label": "PNOA 2021",
+      "help": "The PNOA orthophoto mosaic of that year, from the IGN's historical orthophoto WMS. Each year covers only the areas flown that year.",
+      "icon": "history",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "pnoa-2020",
+      "label": "PNOA 2020",
+      "help": "The PNOA orthophoto mosaic of that year, from the IGN's historical orthophoto WMS. Each year covers only the areas flown that year.",
+      "icon": "history",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "pnoa-2019",
+      "label": "PNOA 2019",
+      "help": "The PNOA orthophoto mosaic of that year, from the IGN's historical orthophoto WMS. Each year covers only the areas flown that year.",
+      "icon": "history",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "pnoa-2018",
+      "label": "PNOA 2018",
+      "help": "The PNOA orthophoto mosaic of that year, from the IGN's historical orthophoto WMS. Each year covers only the areas flown that year.",
+      "icon": "history",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "pnoa-2017",
+      "label": "PNOA 2017",
+      "help": "The PNOA orthophoto mosaic of that year, from the IGN's historical orthophoto WMS. Each year covers only the areas flown that year.",
+      "icon": "history",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "pnoa-2016",
+      "label": "PNOA 2016",
+      "help": "The PNOA orthophoto mosaic of that year, from the IGN's historical orthophoto WMS. Each year covers only the areas flown that year.",
+      "icon": "history",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "pnoa-2015",
+      "label": "PNOA 2015",
+      "help": "The PNOA orthophoto mosaic of that year, from the IGN's historical orthophoto WMS. Each year covers only the areas flown that year.",
+      "icon": "history",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "pnoa-2014",
+      "label": "PNOA 2014",
+      "help": "The PNOA orthophoto mosaic of that year, from the IGN's historical orthophoto WMS. Each year covers only the areas flown that year.",
+      "icon": "history",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "pnoa-2013",
+      "label": "PNOA 2013",
+      "help": "The PNOA orthophoto mosaic of that year, from the IGN's historical orthophoto WMS. Each year covers only the areas flown that year.",
+      "icon": "history",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "pnoa-2012",
+      "label": "PNOA 2012",
+      "help": "The PNOA orthophoto mosaic of that year, from the IGN's historical orthophoto WMS. Each year covers only the areas flown that year.",
+      "icon": "history",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "pnoa-2011",
+      "label": "PNOA 2011",
+      "help": "The PNOA orthophoto mosaic of that year, from the IGN's historical orthophoto WMS. Each year covers only the areas flown that year.",
+      "icon": "history",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "pnoa-2010",
+      "label": "PNOA 2010",
+      "help": "The PNOA orthophoto mosaic of that year, from the IGN's historical orthophoto WMS. Each year covers only the areas flown that year.",
+      "icon": "history",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "pnoa-2009",
+      "label": "PNOA 2009",
+      "help": "The PNOA orthophoto mosaic of that year, from the IGN's historical orthophoto WMS. Each year covers only the areas flown that year.",
+      "icon": "history",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "pnoa-2008",
+      "label": "PNOA 2008",
+      "help": "The PNOA orthophoto mosaic of that year, from the IGN's historical orthophoto WMS. Each year covers only the areas flown that year.",
+      "icon": "history",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "pnoa-2007",
+      "label": "PNOA 2007",
+      "help": "The PNOA orthophoto mosaic of that year, from the IGN's historical orthophoto WMS. Each year covers only the areas flown that year.",
+      "icon": "history",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "pnoa-2006",
+      "label": "PNOA 2006",
+      "help": "The PNOA orthophoto mosaic of that year, from the IGN's historical orthophoto WMS. Each year covers only the areas flown that year.",
+      "icon": "history",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "pnoa-2005",
+      "label": "PNOA 2005",
+      "help": "The PNOA orthophoto mosaic of that year, from the IGN's historical orthophoto WMS. Each year covers only the areas flown that year.",
+      "icon": "history",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "pnoa-2004",
+      "label": "PNOA 2004",
+      "help": "The PNOA orthophoto mosaic of that year, from the IGN's historical orthophoto WMS. Each year covers only the areas flown that year.",
+      "icon": "history",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "vuelo-americano",
+      "label": "Vuelo americano (Serie B, 1956-1957)",
+      "help": "Orthophotos of the American flight, series B (1956-1957): the oldest complete aerial coverage of Spain.",
+      "icon": "history",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "vuelo-interministerial",
+      "label": "Vuelo interministerial (1973-1986)",
+      "help": "Orthophotos of the Interministerial flight (1973-1986). The IGN's service has them for part of Spain.",
+      "icon": "history",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "vuelo-nacional",
+      "label": "Vuelo nacional (1981-1986)",
+      "help": "Orthophotos of the National flight (1981-1986). The IGN's service has them for part of Spain.",
+      "icon": "history",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "vuelo-olistat",
+      "label": "OLISTAT (1997-1998)",
+      "help": "Orthophotos of the OLISTAT flight (1997-1998), flown to survey olive groves.",
+      "icon": "history",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "vuelo-sigpac",
+      "label": "Vuelo SIGPAC (1997-2003)",
+      "help": "Orthophotos of the SIGPAC flight (1997-2003), flown for the register of agricultural parcels.",
+      "icon": "history",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "ign-base",
+      "label": "IGN Base",
+      "help": "The IGN's base map: streets, roads, place names and features of the land.",
+      "icon": "basemap",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "ign-base-gris",
+      "label": "IGN Base gris",
+      "help": "The IGN's base map in grey, for data to stand out on.",
+      "icon": "basemap",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "ign-base-simplificado",
+      "label": "IGN Base simplificado",
+      "help": "The IGN's base map, simplified, with fewer features.",
+      "icon": "basemap",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "ign-base-orto",
+      "label": "IGN Base para imagen",
+      "help": "The IGN base map's streets and names on a transparent background, to lay over the PNOA.",
+      "icon": "label",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "relieve",
+      "label": "Sombreado del relieve",
+      "help": "Hillshade from the IGN's digital terrain models.",
+      "icon": "relief",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "mdt",
+      "label": "Modelo Digital del Terreno",
+      "help": "The IGN's digital terrain model, coloured by elevation.",
+      "icon": "relief",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "curvas-nivel",
+      "label": "Curvas de nivel",
+      "help": "Contour lines from the IGN's elevation service.",
+      "icon": "line_layer",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "puntos-acotados",
+      "label": "Puntos acotados",
+      "help": "Spot heights from the IGN's elevation service.",
+      "icon": "point_layer",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "lidar",
+      "label": "Mapa LiDAR",
+      "help": "Shaded relief from the PNOA LiDAR flights, in fine detail.",
+      "icon": "relief",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "mtn50-primera-edicion",
+      "label": "Primera edición MTN50",
+      "help": "The first edition of the 1:50,000 National Topographic Map, begun in 1875.",
+      "icon": "history",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "mtn25-primera-edicion",
+      "label": "Primera edición MTN25",
+      "help": "The first edition of the 1:25,000 National Topographic Map.",
+      "icon": "history",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "catastrones",
+      "label": "Minutas MTN50 (catastrones)",
+      "help": "The field drafts of the MTN50 known as catastrones.",
+      "icon": "history",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "planimetrias",
+      "label": "Planimetrías (minutas cartográficas)",
+      "help": "The IGN's cartographic drafts (planimetries), surveyed to make the first MTN50.",
+      "icon": "history",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "unidades-administrativas",
+      "label": "Unidades administrativas",
+      "help": "Municipalities, provinces and autonomous communities, from the IGN's register of boundary lines.",
+      "icon": "polygon_layer",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "limites-administrativos",
+      "label": "Límites administrativos",
+      "help": "Administrative boundary lines.",
+      "icon": "line_layer",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "nombres-geograficos",
+      "label": "Nombres geográficos (NGBE)",
+      "help": "Place names from the IGN's Basic Gazetteer of Spain (NGBE).",
+      "icon": "label",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "cubierta-terrestre",
+      "label": "Cubierta terrestre",
+      "help": "Land cover: CORINE Land Cover 2018 at small scales, SIOSE 2014 from 1:50,000 and high-resolution SIOSE 2017 from 1:10,000.",
+      "icon": "polygon_layer",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "usos-suelo",
+      "label": "Usos del suelo",
+      "help": "Land use in the HILUCS classes, from the same CORINE and SIOSE data by scale.",
+      "icon": "polygon_layer",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "corine-2018",
+      "label": "CORINE Land Cover 2018",
+      "help": "CORINE Land Cover of that year in Spain. The service draws it from about 1:350,000.",
+      "icon": "history",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "corine-2012",
+      "label": "CORINE Land Cover 2012",
+      "help": "CORINE Land Cover of that year in Spain. The service draws it from about 1:350,000.",
+      "icon": "history",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "corine-2006",
+      "label": "CORINE Land Cover 2006",
+      "help": "CORINE Land Cover of that year in Spain. The service draws it from about 1:350,000.",
+      "icon": "history",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "corine-2000",
+      "label": "CORINE Land Cover 2000",
+      "help": "CORINE Land Cover of that year in Spain. The service draws it from about 1:350,000.",
+      "icon": "history",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "corine-1990",
+      "label": "CORINE Land Cover 1990",
+      "help": "CORINE Land Cover of that year in Spain. The service draws it from about 1:350,000.",
+      "icon": "history",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "siose-2014",
+      "label": "SIOSE 2014",
+      "help": "The Land Cover Information System of Spain (SIOSE) of that year.",
+      "icon": "history",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "siose-2011",
+      "label": "SIOSE 2011",
+      "help": "The Land Cover Information System of Spain (SIOSE) of that year.",
+      "icon": "history",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "siose-2009",
+      "label": "SIOSE 2009",
+      "help": "The Land Cover Information System of Spain (SIOSE) of that year.",
+      "icon": "history",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "siose-2005",
+      "label": "SIOSE 2005",
+      "help": "The Land Cover Information System of Spain (SIOSE) of that year.",
+      "icon": "history",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "mfe-formaciones-arboladas",
+      "label": "Formaciones arboladas",
+      "help": "Wooded formations of the Forest Map of Spain 1:25,000 (MFE25, the base of the Fourth National Forest Inventory).",
+      "icon": "polygon_layer",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "mfe-tipo-bosque",
+      "label": "Tipo de bosque",
+      "help": "Forest types of the Forest Map of Spain 1:25,000.",
+      "icon": "polygon_layer",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "mfe-usos",
+      "label": "Usos forestales",
+      "help": "Land uses of the Forest Map of Spain 1:25,000.",
+      "icon": "polygon_layer",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "red-natura-2000",
+      "label": "Red Natura 2000",
+      "help": "The Natura 2000 network: Sites of Community Importance and Special Protection Areas for birds.",
+      "icon": "polygon_layer",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "espacios-naturales-protegidos",
+      "label": "Espacios Naturales Protegidos",
+      "help": "Protected natural areas: national and natural parks, reserves, natural monuments and other kinds.",
+      "icon": "polygon_layer",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "red-hidrografica",
+      "label": "Red hidrográfica",
+      "help": "Rivers and streams of the IGN's hydrography.",
+      "icon": "line_layer",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "masas-agua",
+      "label": "Masas de agua",
+      "help": "Lakes, reservoirs and other bodies of water.",
+      "icon": "polygon_layer",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "zonas-inundables-100",
+      "label": "Zonas inundables T=100 años",
+      "help": "Areas rivers flood with a 100-year return period (National Flood Zone Mapping System, SNCZI).",
+      "icon": "polygon_layer",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "zonas-inundables-500",
+      "label": "Zonas inundables T=500 años",
+      "help": "Areas rivers flood with a 500-year return period (SNCZI).",
+      "icon": "polygon_layer",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "zona-flujo-preferente",
+      "label": "Zona de flujo preferente",
+      "help": "Rivers' preferential flow zone, where floods run deepest and fastest (SNCZI).",
+      "icon": "polygon_layer",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "catastro-parcelas",
+      "label": "Parcelas catastrales",
+      "help": "Cadastral parcels with their references, from the Directorate General for the Cadastre (INSPIRE). Drawn from about 1:24,000.",
+      "icon": "polygon_layer",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "catastro-edificios",
+      "label": "Edificios",
+      "help": "Buildings in the cadastre. Drawn from about 1:24,000.",
+      "icon": "polygon_layer",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "catastro-direcciones",
+      "label": "Direcciones",
+      "help": "Addresses (house numbers) in the cadastre. Drawn from about 1:55,000.",
+      "icon": "point_layer",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "catastro-zonificacion",
+      "label": "Zonificación catastral",
+      "help": "Cadastral zoning: urban blocks and rural polygons. Drawn from about 1:24,000.",
+      "icon": "polygon_layer",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "sigpac-recintos",
+      "label": "Recintos SIGPAC",
+      "help": "The parcels (recintos) of SIGPAC, the Geographic Information System of Agricultural Parcels (FEGA). Drawn from about 1:12,000.",
+      "icon": "polygon_layer",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "sigpac-cultivo-declarado",
+      "label": "Cultivo declarado",
+      "help": "Crops declared in the latest campaign's CAP aid applications (FEGA). Drawn from about 1:12,000.",
+      "icon": "polygon_layer",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "mapa-geologico-1m",
+      "label": "Mapa geológico 1:1.000.000",
+      "help": "The geological map of Spain at 1:1,000,000: lithologies (IGME).",
+      "icon": "polygon_layer",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "magna-50",
+      "label": "MAGNA 50",
+      "help": "Lithologies of MAGNA, the 1:50,000 geological map of Spain (IGME).",
+      "icon": "polygon_layer",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "geode-50",
+      "label": "GEODE 1:50.000",
+      "help": "Geological units of GEODE, the IGME's continuous digital geological map at 1:50,000.",
+      "icon": "polygon_layer",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "clear",
+      "label": "Remove Spain Layers",
+      "icon": "delete",
+      "help": "Remove from the map every layer from this plugin's services, including ones added by hand.",
+      "params": "{}"
+    }
+  ],
+  "tab": {
+    "label": "Spain",
+    "groups": [
+      {
+        "label": "IGN/CNIG",
+        "items": [
+          "pnoa",
+          "mtn",
+          {
+            "menu": "Historical PNOA",
+            "icon": "history",
+            "help": "PNOA orthophotos of past years and older national flights.",
+            "items": [
+              "pnoa-2024",
+              "pnoa-2023",
+              "pnoa-2022",
+              "pnoa-2021",
+              "pnoa-2020",
+              "pnoa-2019",
+              "pnoa-2018",
+              "pnoa-2017",
+              "pnoa-2016",
+              "pnoa-2015",
+              "pnoa-2014",
+              "pnoa-2013",
+              "pnoa-2012",
+              "pnoa-2011",
+              "pnoa-2010",
+              "pnoa-2009",
+              "pnoa-2008",
+              "pnoa-2007",
+              "pnoa-2006",
+              "pnoa-2005",
+              "pnoa-2004",
+              "vuelo-americano",
+              "vuelo-interministerial",
+              "vuelo-nacional",
+              "vuelo-olistat",
+              "vuelo-sigpac"
+            ],
+            "layout": "small"
+          },
+          {
+            "menu": "IGN Base",
+            "icon": "basemap",
+            "help": "The IGN's base maps.",
+            "items": [
+              "ign-base",
+              "ign-base-gris",
+              "ign-base-simplificado",
+              "ign-base-orto"
+            ],
+            "layout": "small"
+          },
+          {
+            "menu": "Relief",
+            "icon": "relief",
+            "help": "Hillshade, terrain model, contours and LiDAR.",
+            "items": [
+              "relieve",
+              "mdt",
+              "curvas-nivel",
+              "puntos-acotados",
+              "lidar"
+            ],
+            "layout": "small"
+          },
+          {
+            "menu": "Historical maps",
+            "icon": "history",
+            "help": "First editions of the National Topographic Map and its drafts.",
+            "items": [
+              "mtn50-primera-edicion",
+              "mtn25-primera-edicion",
+              "catastrones",
+              "planimetrias"
+            ],
+            "layout": "small"
+          },
+          {
+            "menu": "Boundaries and names",
+            "icon": "label",
+            "help": "Administrative units, boundaries and place names.",
+            "items": [
+              "unidades-administrativas",
+              "limites-administrativos",
+              "nombres-geograficos"
+            ],
+            "layout": "small"
+          }
+        ]
+      },
+      {
+        "label": "Land and environment",
+        "items": [
+          {
+            "menu": "Land cover",
+            "icon": "polygon_layer",
+            "help": "Land cover and land use: SIOSE and CORINE Land Cover.",
+            "items": [
+              "cubierta-terrestre",
+              "usos-suelo",
+              "corine-2018",
+              "corine-2012",
+              "corine-2006",
+              "corine-2000",
+              "corine-1990",
+              "siose-2014",
+              "siose-2011",
+              "siose-2009",
+              "siose-2005"
+            ]
+          },
+          {
+            "menu": "Forest Map",
+            "icon": "polygon_layer",
+            "help": "The Forest Map of Spain 1:25,000 (MITECO).",
+            "items": [
+              "mfe-formaciones-arboladas",
+              "mfe-tipo-bosque",
+              "mfe-usos"
+            ]
+          },
+          {
+            "menu": "Protected areas",
+            "icon": "polygon_layer",
+            "help": "Natura 2000 and protected natural areas (MITECO).",
+            "items": [
+              "red-natura-2000",
+              "espacios-naturales-protegidos"
+            ]
+          },
+          {
+            "menu": "Water",
+            "icon": "line_layer",
+            "help": "Rivers, bodies of water and flood zones.",
+            "items": [
+              "red-hidrografica",
+              "masas-agua",
+              "zonas-inundables-100",
+              "zonas-inundables-500",
+              "zona-flujo-preferente"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Cadastre, SIGPAC and geology",
+        "items": [
+          {
+            "menu": "Cadastre",
+            "icon": "polygon_layer",
+            "help": "Cadastral parcels, buildings, addresses and zoning.",
+            "items": [
+              "catastro-parcelas",
+              "catastro-edificios",
+              "catastro-direcciones",
+              "catastro-zonificacion"
+            ]
+          },
+          {
+            "menu": "SIGPAC",
+            "icon": "polygon_layer",
+            "help": "Agricultural parcels and declared crops (FEGA).",
+            "items": [
+              "sigpac-recintos",
+              "sigpac-cultivo-declarado"
+            ]
+          },
+          {
+            "menu": "Geology",
+            "icon": "polygon_layer",
+            "help": "The IGME's geological maps.",
+            "items": [
+              "mapa-geologico-1m",
+              "magna-50",
+              "geode-50"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Manage",
+        "items": [
+          "clear"
+        ]
+      }
+    ]
+  },
+  "i18n": {
+    "es": {
+      "Spain's main public WMS and WMTS layers on a tab of their own: current and historical PNOA orthophotos, the National Topographic Map, relief, land cover (SIOSE, CORINE), the Forest Map, Natura 2000, flood zones, the cadastre, SIGPAC and geology, from the IGN, MITECO, the Cadastre, FEGA and IGME.": "Las principales capas WMS y WMTS públicas de España en una pestaña propia: ortofotos PNOA actuales e históricas, el Mapa Topográfico Nacional, relieve, ocupación del suelo (SIOSE, CORINE), el Mapa Forestal, Red Natura 2000, zonas inundables, el Catastro, el SIGPAC y geología, del IGN, el MITECO, el Catastro, el FEGA y el IGME.",
+      "The latest PNOA orthophotos (National Plan for Aerial Orthophotography), with Sentinel-2 imagery at small scales. IGN WMTS.": "Las ortofotos más recientes del PNOA (Plan Nacional de Ortofotografía Aérea), con imágenes Sentinel-2 a escalas pequeñas. WMTS del IGN.",
+      "The IGN's raster maps: the National Topographic Map (MTN25, MTN50) at large scales and the maps of Spain at small ones. IGN WMTS.": "La cartografía ráster del IGN: el Mapa Topográfico Nacional (MTN25, MTN50) a escalas grandes y los mapas de España a escalas pequeñas. WMTS del IGN.",
+      "The PNOA orthophoto mosaic of that year, from the IGN's historical orthophoto WMS. Each year covers only the areas flown that year.": "El mosaico de ortofotos PNOA de ese año, del WMS de ortofotos históricas del IGN. Cada año cubre solo las zonas que se volaron ese año.",
+      "Orthophotos of the American flight, series B (1956-1957): the oldest complete aerial coverage of Spain.": "Ortofotos del vuelo americano, serie B (1956-1957): la cobertura aérea completa más antigua de España.",
+      "Orthophotos of the Interministerial flight (1973-1986). The IGN's service has them for part of Spain.": "Ortofotos del vuelo interministerial (1973-1986). El servicio del IGN las tiene para parte de España.",
+      "Orthophotos of the National flight (1981-1986). The IGN's service has them for part of Spain.": "Ortofotos del vuelo nacional (1981-1986). El servicio del IGN las tiene para parte de España.",
+      "Orthophotos of the OLISTAT flight (1997-1998), flown to survey olive groves.": "Ortofotos del vuelo OLISTAT (1997-1998), hecho para inventariar el olivar.",
+      "Orthophotos of the SIGPAC flight (1997-2003), flown for the register of agricultural parcels.": "Ortofotos del vuelo SIGPAC (1997-2003), hecho para el registro de parcelas agrícolas.",
+      "The IGN's base map: streets, roads, place names and features of the land.": "El mapa base del IGN: calles, carreteras, topónimos y elementos del terreno.",
+      "The IGN's base map in grey, for data to stand out on.": "El mapa base del IGN en gris, para que destaquen los datos encima.",
+      "The IGN's base map, simplified, with fewer features.": "El mapa base del IGN simplificado, con menos elementos.",
+      "The IGN base map's streets and names on a transparent background, to lay over the PNOA.": "Las calles y los nombres del mapa base del IGN sobre fondo transparente, para ponerlos encima del PNOA.",
+      "Hillshade from the IGN's digital terrain models.": "Sombreado del relieve a partir de los modelos digitales del terreno del IGN.",
+      "The IGN's digital terrain model, coloured by elevation.": "El modelo digital del terreno del IGN, coloreado por altitud.",
+      "Contour lines from the IGN's elevation service.": "Curvas de nivel del servicio de elevaciones del IGN.",
+      "Spot heights from the IGN's elevation service.": "Puntos acotados del servicio de elevaciones del IGN.",
+      "Shaded relief from the PNOA LiDAR flights, in fine detail.": "Relieve sombreado de los vuelos LiDAR del PNOA, con gran detalle.",
+      "The first edition of the 1:50,000 National Topographic Map, begun in 1875.": "La primera edición del Mapa Topográfico Nacional 1:50.000, comenzada en 1875.",
+      "The first edition of the 1:25,000 National Topographic Map.": "La primera edición del Mapa Topográfico Nacional 1:25.000.",
+      "The field drafts of the MTN50 known as catastrones.": "Las minutas del MTN50 conocidas como catastrones.",
+      "The IGN's cartographic drafts (planimetries), surveyed to make the first MTN50.": "Las minutas cartográficas del IGN (planimetrías), levantadas para hacer el primer MTN50.",
+      "Municipalities, provinces and autonomous communities, from the IGN's register of boundary lines.": "Municipios, provincias y comunidades autónomas, del registro de líneas límite del IGN.",
+      "Administrative boundary lines.": "Las líneas límite administrativas.",
+      "Place names from the IGN's Basic Gazetteer of Spain (NGBE).": "Topónimos del Nomenclátor Geográfico Básico de España (NGBE) del IGN.",
+      "Land cover: CORINE Land Cover 2018 at small scales, SIOSE 2014 from 1:50,000 and high-resolution SIOSE 2017 from 1:10,000.": "Cubierta terrestre: CORINE Land Cover 2018 a escalas pequeñas, SIOSE 2014 desde 1:50.000 y SIOSE de Alta Resolución 2017 desde 1:10.000.",
+      "Land use in the HILUCS classes, from the same CORINE and SIOSE data by scale.": "Usos del suelo en las clases HILUCS, de los mismos datos CORINE y SIOSE según la escala.",
+      "CORINE Land Cover of that year in Spain. The service draws it from about 1:350,000.": "CORINE Land Cover de ese año en España. El servicio la dibuja desde 1:350.000 aprox.",
+      "The Land Cover Information System of Spain (SIOSE) of that year.": "El Sistema de Información sobre Ocupación del Suelo de España (SIOSE) de ese año.",
+      "Wooded formations of the Forest Map of Spain 1:25,000 (MFE25, the base of the Fourth National Forest Inventory).": "Formaciones arboladas del Mapa Forestal de España 1:25.000 (MFE25, base del Cuarto Inventario Forestal Nacional).",
+      "Forest types of the Forest Map of Spain 1:25,000.": "Tipos de bosque del Mapa Forestal de España 1:25.000.",
+      "Land uses of the Forest Map of Spain 1:25,000.": "Usos del suelo del Mapa Forestal de España 1:25.000.",
+      "The Natura 2000 network: Sites of Community Importance and Special Protection Areas for birds.": "La Red Natura 2000: Lugares de Importancia Comunitaria y Zonas de Especial Protección para las Aves.",
+      "Protected natural areas: national and natural parks, reserves, natural monuments and other kinds.": "Los espacios naturales protegidos: parques nacionales y naturales, reservas, monumentos naturales y otras figuras.",
+      "Rivers and streams of the IGN's hydrography.": "Ríos y arroyos de la hidrografía del IGN.",
+      "Lakes, reservoirs and other bodies of water.": "Lagos, embalses y otras masas de agua.",
+      "Areas rivers flood with a 100-year return period (National Flood Zone Mapping System, SNCZI).": "Zonas que inundan los ríos con un periodo de retorno de 100 años (Sistema Nacional de Cartografía de Zonas Inundables, SNCZI).",
+      "Areas rivers flood with a 500-year return period (SNCZI).": "Zonas que inundan los ríos con un periodo de retorno de 500 años (SNCZI).",
+      "Rivers' preferential flow zone, where floods run deepest and fastest (SNCZI).": "La zona de flujo preferente de los ríos, donde las avenidas son más profundas y rápidas (SNCZI).",
+      "Cadastral parcels with their references, from the Directorate General for the Cadastre (INSPIRE). Drawn from about 1:24,000.": "Las parcelas catastrales con su referencia, de la Dirección General del Catastro (INSPIRE). Se dibujan desde 1:24.000 aprox.",
+      "Buildings in the cadastre. Drawn from about 1:24,000.": "Los edificios del catastro. Se dibujan desde 1:24.000 aprox.",
+      "Addresses (house numbers) in the cadastre. Drawn from about 1:55,000.": "Las direcciones (números de portal) del catastro. Se dibujan desde 1:55.000 aprox.",
+      "Cadastral zoning: urban blocks and rural polygons. Drawn from about 1:24,000.": "La zonificación catastral: manzanas urbanas y polígonos rústicos. Se dibuja desde 1:24.000 aprox.",
+      "The parcels (recintos) of SIGPAC, the Geographic Information System of Agricultural Parcels (FEGA). Drawn from about 1:12,000.": "Los recintos del SIGPAC, el Sistema de Información Geográfica de Parcelas Agrícolas (FEGA). Se dibujan desde 1:12.000 aprox.",
+      "Crops declared in the latest campaign's CAP aid applications (FEGA). Drawn from about 1:12,000.": "Los cultivos declarados en las solicitudes de ayudas de la PAC de la última campaña (FEGA). Se dibujan desde 1:12.000 aprox.",
+      "The geological map of Spain at 1:1,000,000: lithologies (IGME).": "El mapa geológico de España a 1:1.000.000: litologías (IGME).",
+      "Lithologies of MAGNA, the 1:50,000 geological map of Spain (IGME).": "Las litologías del MAGNA, el mapa geológico de España a 1:50.000 (IGME).",
+      "Geological units of GEODE, the IGME's continuous digital geological map at 1:50,000.": "Las unidades geológicas del GEODE, la cartografía geológica digital continua del IGME a 1:50.000.",
+      "Remove Spain Layers": "Quitar capas de España",
+      "Remove from the map every layer from this plugin's services, including ones added by hand.": "Quita del mapa todas las capas de los servicios de este plugin, también las añadidas a mano.",
+      "Spain": "España",
+      "Land and environment": "Suelo y medio ambiente",
+      "Cadastre, SIGPAC and geology": "Catastro, SIGPAC y geología",
+      "Manage": "Gestionar",
+      "Historical PNOA": "PNOA histórico",
+      "PNOA orthophotos of past years and older national flights.": "Ortofotos PNOA de años anteriores y vuelos nacionales antiguos.",
+      "The IGN's base maps.": "Los mapas base del IGN.",
+      "Relief": "Relieve",
+      "Hillshade, terrain model, contours and LiDAR.": "Sombreado, modelo del terreno, curvas de nivel y LiDAR.",
+      "Historical maps": "Cartografía histórica",
+      "First editions of the National Topographic Map and its drafts.": "Primeras ediciones del Mapa Topográfico Nacional y sus minutas.",
+      "Boundaries and names": "Límites y nombres",
+      "Administrative units, boundaries and place names.": "Unidades administrativas, límites y topónimos.",
+      "Land cover": "Ocupación del suelo",
+      "Land cover and land use: SIOSE and CORINE Land Cover.": "Cubierta y usos del suelo: SIOSE y CORINE Land Cover.",
+      "Forest Map": "Mapa Forestal",
+      "The Forest Map of Spain 1:25,000 (MITECO).": "El Mapa Forestal de España 1:25.000 (MITECO).",
+      "Protected areas": "Espacios protegidos",
+      "Natura 2000 and protected natural areas (MITECO).": "Red Natura 2000 y espacios naturales protegidos (MITECO).",
+      "Water": "Agua",
+      "Rivers, bodies of water and flood zones.": "Ríos, masas de agua y zonas inundables.",
+      "Cadastre": "Catastro",
+      "Cadastral parcels, buildings, addresses and zoning.": "Parcelas, edificios, direcciones y zonificación del catastro.",
+      "Agricultural parcels and declared crops (FEGA).": "Recintos agrícolas y cultivos declarados (FEGA).",
+      "Geology": "Geología",
+      "The IGME's geological maps.": "Los mapas geológicos del IGME.",
+      "{name} added. Source: {credit}.": "Añadida: {name}. Fuente: {credit}.",
+      "It shows from about 1:{scale}: zoom in to see it.": "Se ve desde 1:{scale} aprox.: acerca el mapa para verla.",
+      "Couldn't add {name}: {error}": "No se pudo añadir {name}: {error}",
+      "Removed one layer of Capas de España.": "Quitada una capa de Capas de España.",
+      "Removed {n} layers of Capas de España.": "Quitadas {n} capas de Capas de España.",
+      "There are no Capas de España layers on the map.": "No hay capas de Capas de España en el mapa."
+    }
+  }
+}

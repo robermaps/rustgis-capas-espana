@@ -1,0 +1,4 @@
+# The host functions (`call`, `result`, `log`) exist only inside RustGIS. Linux links the test
+# build's cdylib with them undefined; macOS's linker refuses unless told to look them up later.
+[target.'cfg(target_os = "macos")']
+rustflags = ["-C", "link-arg=-undefined", "-C", "link-arg=dynamic_lookup"]

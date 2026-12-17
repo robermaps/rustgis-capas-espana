@@ -1,0 +1,1112 @@
+[
+  {
+    "id": "pnoa",
+    "type": "wmts",
+    "url": "https://www.ign.es/wmts/pnoa-ma",
+    "prefix": "https://www.ign.es/wmts/pnoa-ma",
+    "layer": "OI.OrthoimageCoverage",
+    "title": "PNOA máxima actualidad",
+    "view": [
+      -3.715,
+      40.405,
+      -3.685,
+      40.425
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "mtn",
+    "type": "wmts",
+    "url": "https://www.ign.es/wmts/mapa-raster",
+    "prefix": "https://www.ign.es/wmts/mapa-raster",
+    "layer": "MTN",
+    "title": "Mapa Topográfico Nacional",
+    "view": [
+      -3.8,
+      40.36,
+      -3.6,
+      40.49
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "pnoa-2024",
+    "type": "wms",
+    "url": "https://www.ign.es/wms/pnoa-historico",
+    "prefix": "https://www.ign.es/wms/pnoa-historico",
+    "layer": "PNOA2024",
+    "title": "PNOA 2024",
+    "view": [
+      2.155,
+      41.38,
+      2.185,
+      41.4
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "pnoa-2023",
+    "type": "wms",
+    "url": "https://www.ign.es/wms/pnoa-historico",
+    "prefix": "https://www.ign.es/wms/pnoa-historico",
+    "layer": "PNOA2023",
+    "title": "PNOA 2023",
+    "view": [
+      -3.715,
+      40.405,
+      -3.685,
+      40.425
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "pnoa-2022",
+    "type": "wms",
+    "url": "https://www.ign.es/wms/pnoa-historico",
+    "prefix": "https://www.ign.es/wms/pnoa-historico",
+    "layer": "PNOA2022",
+    "title": "PNOA 2022",
+    "view": [
+      -6.0,
+      37.38,
+      -5.97,
+      37.4
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "pnoa-2021",
+    "type": "wms",
+    "url": "https://www.ign.es/wms/pnoa-historico",
+    "prefix": "https://www.ign.es/wms/pnoa-historico",
+    "layer": "PNOA2021",
+    "title": "PNOA 2021",
+    "view": [
+      2.155,
+      41.38,
+      2.185,
+      41.4
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "pnoa-2020",
+    "type": "wms",
+    "url": "https://www.ign.es/wms/pnoa-historico",
+    "prefix": "https://www.ign.es/wms/pnoa-historico",
+    "layer": "PNOA2020",
+    "title": "PNOA 2020",
+    "view": [
+      -3.715,
+      40.405,
+      -3.685,
+      40.425
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "pnoa-2019",
+    "type": "wms",
+    "url": "https://www.ign.es/wms/pnoa-historico",
+    "prefix": "https://www.ign.es/wms/pnoa-historico",
+    "layer": "PNOA2019",
+    "title": "PNOA 2019",
+    "view": [
+      -6.0,
+      37.38,
+      -5.97,
+      37.4
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "pnoa-2018",
+    "type": "wms",
+    "url": "https://www.ign.es/wms/pnoa-historico",
+    "prefix": "https://www.ign.es/wms/pnoa-historico",
+    "layer": "PNOA2018",
+    "title": "PNOA 2018",
+    "view": [
+      2.155,
+      41.38,
+      2.185,
+      41.4
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "pnoa-2017",
+    "type": "wms",
+    "url": "https://www.ign.es/wms/pnoa-historico",
+    "prefix": "https://www.ign.es/wms/pnoa-historico",
+    "layer": "PNOA2017",
+    "title": "PNOA 2017",
+    "view": [
+      -3.715,
+      40.405,
+      -3.685,
+      40.425
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "pnoa-2016",
+    "type": "wms",
+    "url": "https://www.ign.es/wms/pnoa-historico",
+    "prefix": "https://www.ign.es/wms/pnoa-historico",
+    "layer": "PNOA2016",
+    "title": "PNOA 2016",
+    "view": [
+      -6.0,
+      37.38,
+      -5.97,
+      37.4
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "pnoa-2015",
+    "type": "wms",
+    "url": "https://www.ign.es/wms/pnoa-historico",
+    "prefix": "https://www.ign.es/wms/pnoa-historico",
+    "layer": "PNOA2015",
+    "title": "PNOA 2015",
+    "view": [
+      2.155,
+      41.38,
+      2.185,
+      41.4
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "pnoa-2014",
+    "type": "wms",
+    "url": "https://www.ign.es/wms/pnoa-historico",
+    "prefix": "https://www.ign.es/wms/pnoa-historico",
+    "layer": "PNOA2014",
+    "title": "PNOA 2014",
+    "view": [
+      -3.715,
+      40.405,
+      -3.685,
+      40.425
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "pnoa-2013",
+    "type": "wms",
+    "url": "https://www.ign.es/wms/pnoa-historico",
+    "prefix": "https://www.ign.es/wms/pnoa-historico",
+    "layer": "PNOA2013",
+    "title": "PNOA 2013",
+    "view": [
+      -6.0,
+      37.38,
+      -5.97,
+      37.4
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "pnoa-2012",
+    "type": "wms",
+    "url": "https://www.ign.es/wms/pnoa-historico",
+    "prefix": "https://www.ign.es/wms/pnoa-historico",
+    "layer": "PNOA2012",
+    "title": "PNOA 2012",
+    "view": [
+      2.155,
+      41.38,
+      2.185,
+      41.4
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "pnoa-2011",
+    "type": "wms",
+    "url": "https://www.ign.es/wms/pnoa-historico",
+    "prefix": "https://www.ign.es/wms/pnoa-historico",
+    "layer": "PNOA2011",
+    "title": "PNOA 2011",
+    "view": [
+      -3.715,
+      40.405,
+      -3.685,
+      40.425
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "pnoa-2010",
+    "type": "wms",
+    "url": "https://www.ign.es/wms/pnoa-historico",
+    "prefix": "https://www.ign.es/wms/pnoa-historico",
+    "layer": "PNOA2010",
+    "title": "PNOA 2010",
+    "view": [
+      -8.42,
+      43.355,
+      -8.39,
+      43.375
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "pnoa-2009",
+    "type": "wms",
+    "url": "https://www.ign.es/wms/pnoa-historico",
+    "prefix": "https://www.ign.es/wms/pnoa-historico",
+    "layer": "PNOA2009",
+    "title": "PNOA 2009",
+    "view": [
+      -3.715,
+      40.405,
+      -3.685,
+      40.425
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "pnoa-2008",
+    "type": "wms",
+    "url": "https://www.ign.es/wms/pnoa-historico",
+    "prefix": "https://www.ign.es/wms/pnoa-historico",
+    "layer": "PNOA2008",
+    "title": "PNOA 2008",
+    "view": [
+      -8.42,
+      43.355,
+      -8.39,
+      43.375
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "pnoa-2007",
+    "type": "wms",
+    "url": "https://www.ign.es/wms/pnoa-historico",
+    "prefix": "https://www.ign.es/wms/pnoa-historico",
+    "layer": "PNOA2007",
+    "title": "PNOA 2007",
+    "view": [
+      -2.945,
+      43.25,
+      -2.915,
+      43.27
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "pnoa-2006",
+    "type": "wms",
+    "url": "https://www.ign.es/wms/pnoa-historico",
+    "prefix": "https://www.ign.es/wms/pnoa-historico",
+    "layer": "PNOA2006",
+    "title": "PNOA 2006",
+    "view": [
+      -3.715,
+      40.405,
+      -3.685,
+      40.425
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "pnoa-2005",
+    "type": "wms",
+    "url": "https://www.ign.es/wms/pnoa-historico",
+    "prefix": "https://www.ign.es/wms/pnoa-historico",
+    "layer": "PNOA2005",
+    "title": "PNOA 2005",
+    "view": [
+      -8.42,
+      43.355,
+      -8.39,
+      43.375
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "pnoa-2004",
+    "type": "wms",
+    "url": "https://www.ign.es/wms/pnoa-historico",
+    "prefix": "https://www.ign.es/wms/pnoa-historico",
+    "layer": "PNOA2004",
+    "title": "PNOA 2004",
+    "view": [
+      -6.0,
+      37.38,
+      -5.97,
+      37.4
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "vuelo-americano",
+    "type": "wms",
+    "url": "https://www.ign.es/wms/pnoa-historico",
+    "prefix": "https://www.ign.es/wms/pnoa-historico",
+    "layer": "AMS_1956-1957",
+    "title": "Vuelo americano (Serie B, 1956-1957)",
+    "view": [
+      -3.715,
+      40.405,
+      -3.685,
+      40.425
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "vuelo-interministerial",
+    "type": "wms",
+    "url": "https://www.ign.es/wms/pnoa-historico",
+    "prefix": "https://www.ign.es/wms/pnoa-historico",
+    "layer": "Interministerial_1973-1986",
+    "title": "Vuelo interministerial (1973-1986)",
+    "view": [
+      -6.0,
+      37.38,
+      -5.97,
+      37.4
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "vuelo-nacional",
+    "type": "wms",
+    "url": "https://www.ign.es/wms/pnoa-historico",
+    "prefix": "https://www.ign.es/wms/pnoa-historico",
+    "layer": "Nacional_1981-1986",
+    "title": "Vuelo nacional (1981-1986)",
+    "view": [
+      -6.0,
+      37.38,
+      -5.97,
+      37.4
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "vuelo-olistat",
+    "type": "wms",
+    "url": "https://www.ign.es/wms/pnoa-historico",
+    "prefix": "https://www.ign.es/wms/pnoa-historico",
+    "layer": "OLISTAT",
+    "title": "OLISTAT (1997-1998)",
+    "view": [
+      -3.715,
+      40.405,
+      -3.685,
+      40.425
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "vuelo-sigpac",
+    "type": "wms",
+    "url": "https://www.ign.es/wms/pnoa-historico",
+    "prefix": "https://www.ign.es/wms/pnoa-historico",
+    "layer": "SIGPAC",
+    "title": "Vuelo SIGPAC (1997-2003)",
+    "view": [
+      -3.715,
+      40.405,
+      -3.685,
+      40.425
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "ign-base",
+    "type": "wmts",
+    "url": "https://www.ign.es/wmts/ign-base",
+    "prefix": "https://www.ign.es/wmts/ign-base",
+    "layer": "IGNBaseTodo",
+    "title": "IGN Base",
+    "view": [
+      -3.8,
+      40.36,
+      -3.6,
+      40.49
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "ign-base-gris",
+    "type": "wmts",
+    "url": "https://www.ign.es/wmts/ign-base",
+    "prefix": "https://www.ign.es/wmts/ign-base",
+    "layer": "IGNBase-gris",
+    "title": "IGN Base gris",
+    "view": [
+      -3.8,
+      40.36,
+      -3.6,
+      40.49
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "ign-base-simplificado",
+    "type": "wmts",
+    "url": "https://www.ign.es/wmts/ign-base",
+    "prefix": "https://www.ign.es/wmts/ign-base",
+    "layer": "IGNBaseSimplificado",
+    "title": "IGN Base simplificado",
+    "view": [
+      -3.8,
+      40.36,
+      -3.6,
+      40.49
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "ign-base-orto",
+    "type": "wmts",
+    "url": "https://www.ign.es/wmts/ign-base",
+    "prefix": "https://www.ign.es/wmts/ign-base",
+    "layer": "IGNBaseOrto",
+    "title": "IGN Base para imagen",
+    "view": [
+      -3.8,
+      40.36,
+      -3.6,
+      40.49
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "relieve",
+    "type": "wmts",
+    "url": "https://servicios.idee.es/wmts/mdt",
+    "prefix": "https://servicios.idee.es/wmts/mdt",
+    "layer": "Relieve",
+    "title": "Sombreado del relieve",
+    "view": [
+      -4.4,
+      40.2,
+      -3.3,
+      40.9
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "mdt",
+    "type": "wmts",
+    "url": "https://servicios.idee.es/wmts/mdt",
+    "prefix": "https://servicios.idee.es/wmts/mdt",
+    "layer": "EL.ElevationGridCoverage",
+    "title": "Modelo Digital del Terreno",
+    "view": [
+      -4.4,
+      40.2,
+      -3.3,
+      40.9
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "curvas-nivel",
+    "type": "wms",
+    "url": "https://servicios.idee.es/wms-inspire/mdt",
+    "prefix": "https://servicios.idee.es/wms-inspire/mdt",
+    "layer": "EL.ContourLine",
+    "title": "Curvas de nivel",
+    "view": [
+      -3.8,
+      40.36,
+      -3.6,
+      40.49
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "puntos-acotados",
+    "type": "wms",
+    "url": "https://servicios.idee.es/wms-inspire/mdt",
+    "prefix": "https://servicios.idee.es/wms-inspire/mdt",
+    "layer": "EL.SpotElevation",
+    "title": "Puntos acotados",
+    "view": [
+      -3.715,
+      40.405,
+      -3.685,
+      40.425
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "lidar",
+    "type": "wms",
+    "url": "https://wms-mapa-lidar.idee.es/lidar",
+    "prefix": "https://wms-mapa-lidar.idee.es/lidar",
+    "layer": "EL.GridCoverage",
+    "title": "Mapa LiDAR",
+    "view": [
+      -3.8,
+      40.36,
+      -3.6,
+      40.49
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "mtn50-primera-edicion",
+    "type": "wmts",
+    "url": "https://www.ign.es/wmts/primera-edicion-mtn",
+    "prefix": "https://www.ign.es/wmts/primera-edicion-mtn",
+    "layer": "mtn50-edicion1",
+    "title": "Primera edición MTN50",
+    "view": [
+      -3.8,
+      40.36,
+      -3.6,
+      40.49
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "mtn25-primera-edicion",
+    "type": "wmts",
+    "url": "https://www.ign.es/wmts/primera-edicion-mtn",
+    "prefix": "https://www.ign.es/wmts/primera-edicion-mtn",
+    "layer": "mtn25-edicion1",
+    "title": "Primera edición MTN25",
+    "view": [
+      -3.8,
+      40.36,
+      -3.6,
+      40.49
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "catastrones",
+    "type": "wmts",
+    "url": "https://www.ign.es/wmts/primera-edicion-mtn",
+    "prefix": "https://www.ign.es/wmts/primera-edicion-mtn",
+    "layer": "catastrones",
+    "title": "Minutas MTN50 (catastrones)",
+    "view": [
+      -3.8,
+      40.36,
+      -3.6,
+      40.49
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "planimetrias",
+    "type": "wms",
+    "url": "https://www.ign.es/wms/minutas-cartograficas",
+    "prefix": "https://www.ign.es/wms/minutas-cartograficas",
+    "layer": "Minutas",
+    "title": "Planimetrías (minutas cartográficas)",
+    "view": [
+      -3.8,
+      40.36,
+      -3.6,
+      40.49
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "unidades-administrativas",
+    "type": "wms",
+    "url": "https://www.ign.es/wms-inspire/unidades-administrativas",
+    "prefix": "https://www.ign.es/wms-inspire/unidades-administrativas",
+    "layer": "AU.AdministrativeUnit",
+    "title": "Unidades administrativas",
+    "view": [
+      -4.4,
+      40.2,
+      -3.3,
+      40.9
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "limites-administrativos",
+    "type": "wms",
+    "url": "https://www.ign.es/wms-inspire/unidades-administrativas",
+    "prefix": "https://www.ign.es/wms-inspire/unidades-administrativas",
+    "layer": "AU.AdministrativeBoundary",
+    "title": "Límites administrativos",
+    "view": [
+      -4.4,
+      40.2,
+      -3.3,
+      40.9
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "nombres-geograficos",
+    "type": "wms",
+    "url": "https://www.ign.es/wms-inspire/ngbe",
+    "prefix": "https://www.ign.es/wms-inspire/ngbe",
+    "layer": "GN.GeographicalNames",
+    "title": "Nombres geográficos (NGBE)",
+    "view": [
+      -3.8,
+      40.36,
+      -3.6,
+      40.49
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "cubierta-terrestre",
+    "type": "wms",
+    "url": "https://servicios.idee.es/wms-inspire/ocupacion-suelo",
+    "prefix": "https://servicios.idee.es/wms-inspire/ocupacion-suelo",
+    "layer": "LC.LandCoverSurfaces",
+    "title": "Cubierta terrestre",
+    "view": [
+      -3.8,
+      40.36,
+      -3.6,
+      40.49
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "usos-suelo",
+    "type": "wms",
+    "url": "https://servicios.idee.es/wms-inspire/ocupacion-suelo",
+    "prefix": "https://servicios.idee.es/wms-inspire/ocupacion-suelo",
+    "layer": "LU.ExistingLandUse",
+    "title": "Usos del suelo",
+    "view": [
+      -3.8,
+      40.36,
+      -3.6,
+      40.49
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "corine-2018",
+    "type": "wms",
+    "url": "https://servicios.idee.es/wms-inspire/ocupacion-suelo-historico",
+    "prefix": "https://servicios.idee.es/wms-inspire/ocupacion-suelo-historico",
+    "layer": "corine2018",
+    "title": "CORINE Land Cover 2018",
+    "view": [
+      -3.8,
+      40.36,
+      -3.6,
+      40.49
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "corine-2012",
+    "type": "wms",
+    "url": "https://servicios.idee.es/wms-inspire/ocupacion-suelo-historico",
+    "prefix": "https://servicios.idee.es/wms-inspire/ocupacion-suelo-historico",
+    "layer": "corine2012",
+    "title": "CORINE Land Cover 2012",
+    "view": [
+      -3.8,
+      40.36,
+      -3.6,
+      40.49
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "corine-2006",
+    "type": "wms",
+    "url": "https://servicios.idee.es/wms-inspire/ocupacion-suelo-historico",
+    "prefix": "https://servicios.idee.es/wms-inspire/ocupacion-suelo-historico",
+    "layer": "corine2006",
+    "title": "CORINE Land Cover 2006",
+    "view": [
+      -3.8,
+      40.36,
+      -3.6,
+      40.49
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "corine-2000",
+    "type": "wms",
+    "url": "https://servicios.idee.es/wms-inspire/ocupacion-suelo-historico",
+    "prefix": "https://servicios.idee.es/wms-inspire/ocupacion-suelo-historico",
+    "layer": "corine2000",
+    "title": "CORINE Land Cover 2000",
+    "view": [
+      -3.8,
+      40.36,
+      -3.6,
+      40.49
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "corine-1990",
+    "type": "wms",
+    "url": "https://servicios.idee.es/wms-inspire/ocupacion-suelo-historico",
+    "prefix": "https://servicios.idee.es/wms-inspire/ocupacion-suelo-historico",
+    "layer": "corine1990",
+    "title": "CORINE Land Cover 1990",
+    "view": [
+      -3.8,
+      40.36,
+      -3.6,
+      40.49
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "siose-2014",
+    "type": "wms",
+    "url": "https://servicios.idee.es/wms-inspire/ocupacion-suelo-historico",
+    "prefix": "https://servicios.idee.es/wms-inspire/ocupacion-suelo-historico",
+    "layer": "siose2014",
+    "title": "SIOSE 2014",
+    "view": [
+      -3.8,
+      40.36,
+      -3.6,
+      40.49
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "siose-2011",
+    "type": "wms",
+    "url": "https://servicios.idee.es/wms-inspire/ocupacion-suelo-historico",
+    "prefix": "https://servicios.idee.es/wms-inspire/ocupacion-suelo-historico",
+    "layer": "siose2011",
+    "title": "SIOSE 2011",
+    "view": [
+      -3.8,
+      40.36,
+      -3.6,
+      40.49
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "siose-2009",
+    "type": "wms",
+    "url": "https://servicios.idee.es/wms-inspire/ocupacion-suelo-historico",
+    "prefix": "https://servicios.idee.es/wms-inspire/ocupacion-suelo-historico",
+    "layer": "siose2009",
+    "title": "SIOSE 2009",
+    "view": [
+      -3.8,
+      40.36,
+      -3.6,
+      40.49
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "siose-2005",
+    "type": "wms",
+    "url": "https://servicios.idee.es/wms-inspire/ocupacion-suelo-historico",
+    "prefix": "https://servicios.idee.es/wms-inspire/ocupacion-suelo-historico",
+    "layer": "siose2005",
+    "title": "SIOSE 2005",
+    "view": [
+      -3.8,
+      40.36,
+      -3.6,
+      40.49
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "mfe-formaciones-arboladas",
+    "type": "wms",
+    "url": "https://iepnb.gob.es/geoserver/foto_fija_mfe/wms",
+    "prefix": "https://iepnb.gob.es/geoserver/foto_fija_mfe/",
+    "layer": "ff_form_arbolada",
+    "title": "Mapa Forestal: formaciones arboladas",
+    "view": [
+      -4.4,
+      40.2,
+      -3.3,
+      40.9
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "mfe-tipo-bosque",
+    "type": "wms",
+    "url": "https://iepnb.gob.es/geoserver/foto_fija_mfe/wms",
+    "prefix": "https://iepnb.gob.es/geoserver/foto_fija_mfe/",
+    "layer": "ff_tipo_bosque",
+    "title": "Mapa Forestal: tipo de bosque",
+    "view": [
+      -4.4,
+      40.2,
+      -3.3,
+      40.9
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "mfe-usos",
+    "type": "wms",
+    "url": "https://iepnb.gob.es/geoserver/foto_fija_mfe/wms",
+    "prefix": "https://iepnb.gob.es/geoserver/foto_fija_mfe/",
+    "layer": "ff_uso",
+    "title": "Mapa Forestal: usos",
+    "view": [
+      -4.4,
+      40.2,
+      -3.3,
+      40.9
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "red-natura-2000",
+    "type": "wms",
+    "url": "https://iepnb.gob.es/geoserver/RN2000/rn2000/wms",
+    "prefix": "https://iepnb.gob.es/geoserver/RN2000/rn2000/",
+    "layer": "rn2000",
+    "title": "Red Natura 2000",
+    "view": [
+      -4.4,
+      40.2,
+      -3.3,
+      40.9
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "espacios-naturales-protegidos",
+    "type": "wms",
+    "url": "https://iepnb.gob.es/geoserver/ENP/enp/wms",
+    "prefix": "https://iepnb.gob.es/geoserver/ENP/enp/",
+    "layer": "enp",
+    "title": "Espacios Naturales Protegidos",
+    "view": [
+      -4.4,
+      40.2,
+      -3.3,
+      40.9
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "red-hidrografica",
+    "type": "wms",
+    "url": "https://servicios.idee.es/wms-inspire/hidrografia",
+    "prefix": "https://servicios.idee.es/wms-inspire/hidrografia",
+    "layer": "HY.Network",
+    "title": "Red hidrográfica",
+    "view": [
+      -3.8,
+      40.36,
+      -3.6,
+      40.49
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "masas-agua",
+    "type": "wms",
+    "url": "https://servicios.idee.es/wms-inspire/hidrografia",
+    "prefix": "https://servicios.idee.es/wms-inspire/hidrografia",
+    "layer": "HY.PhysicalWaters.Waterbodies",
+    "title": "Masas de agua",
+    "view": [
+      -0.45,
+      39.35,
+      -0.3,
+      39.5
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "zonas-inundables-100",
+    "type": "wms",
+    "url": "https://gis.miteco.gob.es/geoserver/agua/Zi_laminas_q100/wms",
+    "prefix": "https://gis.miteco.gob.es/geoserver/agua/Zi_laminas_q100/",
+    "layer": "Zi_laminas_q100",
+    "title": "Zonas inundables T=100 años",
+    "view": [
+      -0.45,
+      39.35,
+      -0.3,
+      39.5
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "zonas-inundables-500",
+    "type": "wms",
+    "url": "https://gis.miteco.gob.es/geoserver/agua/Zi_laminas_q500/wms",
+    "prefix": "https://gis.miteco.gob.es/geoserver/agua/Zi_laminas_q500/",
+    "layer": "Zi_laminas_q500",
+    "title": "Zonas inundables T=500 años",
+    "view": [
+      -0.45,
+      39.35,
+      -0.3,
+      39.5
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "zona-flujo-preferente",
+    "type": "wms",
+    "url": "https://gis.miteco.gob.es/geoserver/agua/ZI_Laminas_ZFP/wms",
+    "prefix": "https://gis.miteco.gob.es/geoserver/agua/ZI_Laminas_ZFP/",
+    "layer": "ZI_Laminas_ZFP",
+    "title": "Zona de flujo preferente",
+    "view": [
+      -0.45,
+      39.35,
+      -0.3,
+      39.5
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "catastro-parcelas",
+    "type": "wms",
+    "url": "https://ovc.catastro.meh.es/cartografia/INSPIRE/spadgcwms.aspx",
+    "prefix": "https://ovc.catastro.meh.es/cartografia/INSPIRE/spadgcwms.aspx",
+    "layer": "CP.CadastralParcel",
+    "title": "Catastro: parcelas",
+    "view": [
+      -3.715,
+      40.405,
+      -3.685,
+      40.425
+    ],
+    "minZoom": 15
+  },
+  {
+    "id": "catastro-edificios",
+    "type": "wms",
+    "url": "https://ovc.catastro.meh.es/cartografia/INSPIRE/spadgcwms.aspx",
+    "prefix": "https://ovc.catastro.meh.es/cartografia/INSPIRE/spadgcwms.aspx",
+    "layer": "BU.Building",
+    "title": "Catastro: edificios",
+    "view": [
+      -3.715,
+      40.405,
+      -3.685,
+      40.425
+    ],
+    "minZoom": 15
+  },
+  {
+    "id": "catastro-direcciones",
+    "type": "wms",
+    "url": "https://ovc.catastro.meh.es/cartografia/INSPIRE/spadgcwms.aspx",
+    "prefix": "https://ovc.catastro.meh.es/cartografia/INSPIRE/spadgcwms.aspx",
+    "layer": "AD.Address",
+    "title": "Catastro: direcciones",
+    "view": [
+      -3.715,
+      40.405,
+      -3.685,
+      40.425
+    ],
+    "minZoom": 14
+  },
+  {
+    "id": "catastro-zonificacion",
+    "type": "wms",
+    "url": "https://ovc.catastro.meh.es/cartografia/INSPIRE/spadgcwms.aspx",
+    "prefix": "https://ovc.catastro.meh.es/cartografia/INSPIRE/spadgcwms.aspx",
+    "layer": "CP.CadastralZoning",
+    "title": "Catastro: zonificación",
+    "view": [
+      -3.715,
+      40.405,
+      -3.685,
+      40.425
+    ],
+    "minZoom": 15
+  },
+  {
+    "id": "sigpac-recintos",
+    "type": "wms",
+    "url": "https://sigpac-hubcloud.es/wms",
+    "prefix": "https://sigpac-hubcloud.es/wms",
+    "layer": "AU.Sigpac:recinto",
+    "title": "Recintos SIGPAC",
+    "view": [
+      -3.612,
+      40.503,
+      -3.602,
+      40.509
+    ],
+    "minZoom": 16
+  },
+  {
+    "id": "sigpac-cultivo-declarado",
+    "type": "wms",
+    "url": "https://sigpac-hubcloud.es/wms",
+    "prefix": "https://sigpac-hubcloud.es/wms",
+    "layer": "AU.Sigpac:cultivo_declarado",
+    "title": "SIGPAC: cultivo declarado",
+    "view": [
+      -2.105,
+      39.197,
+      -2.095,
+      39.203
+    ],
+    "minZoom": 16
+  },
+  {
+    "id": "mapa-geologico-1m",
+    "type": "wms",
+    "url": "https://mapas.igme.es/gis/services/Cartografia_Geologica/IGME_Geologico_1M/MapServer/WMSServer",
+    "prefix": "https://mapas.igme.es/gis/services/Cartografia_Geologica/IGME_Geologico_1M/MapServer/WMSServer",
+    "layer": "0",
+    "title": "Mapa geológico 1:1.000.000",
+    "view": [
+      -4.4,
+      40.2,
+      -3.3,
+      40.9
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "magna-50",
+    "type": "wms",
+    "url": "https://mapas.igme.es/gis/services/Cartografia_Geologica/IGME_MAGNA_50/MapServer/WMSServer",
+    "prefix": "https://mapas.igme.es/gis/services/Cartografia_Geologica/IGME_MAGNA_50/MapServer/WMSServer",
+    "layer": "0",
+    "title": "MAGNA 50: litologías",
+    "view": [
+      -3.8,
+      40.36,
+      -3.6,
+      40.49
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "geode-50",
+    "type": "wms",
+    "url": "https://mapas.igme.es/gis/services/Cartografia_Geologica/IGME_Geode_50/MapServer/WMSServer",
+    "prefix": "https://mapas.igme.es/gis/services/Cartografia_Geologica/IGME_Geode_50/MapServer/WMSServer",
+    "layer": "1",
+    "title": "GEODE: unidades geológicas",
+    "view": [
+      -3.8,
+      40.36,
+      -3.6,
+      40.49
+    ],
+    "minZoom": 0
+  }
+]
