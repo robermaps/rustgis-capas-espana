@@ -960,6 +960,36 @@
     "minZoom": 0
   },
   {
+    "id": "humedales",
+    "type": "wms",
+    "url": "https://servicios.idee.es/wms-inspire/hidrografia",
+    "prefix": "https://servicios.idee.es/wms-inspire/hidrografia",
+    "layer": "HY.PhysicalWaters.Wetland",
+    "title": "Humedales",
+    "view": [
+      -6.6,
+      36.85,
+      -6.3,
+      37.1
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "cuencas",
+    "type": "wms",
+    "url": "https://servicios.idee.es/wms-inspire/hidrografia",
+    "prefix": "https://servicios.idee.es/wms-inspire/hidrografia",
+    "layer": "HY.PhysicalWaters.Catchments",
+    "title": "Cuencas hidrográficas",
+    "view": [
+      -4.4,
+      40.2,
+      -3.3,
+      40.9
+    ],
+    "minZoom": 0
+  },
+  {
     "id": "zonas-inundables-100",
     "type": "wms",
     "url": "https://gis.miteco.gob.es/geoserver/agua/Zi_laminas_q100/wms",

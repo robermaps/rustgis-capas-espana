@@ -73,7 +73,7 @@ SERVICES = {
     "minutas": ("wms", "https://www.ign.es/wms/minutas-cartograficas", IGN, None),
     "unidades": ("wms", "https://www.ign.es/wms-inspire/unidades-administrativas", IGN, None),
     "ngbe": ("wms", "https://www.ign.es/wms-inspire/ngbe", IGN, None),
-    "hidrografia": ("wms", "https://servicios.idee.es/wms-inspire/hidrografia", IGN, None),
+    "hidrografia": ("wms", "https://servicios.idee.es/wms-inspire/hidrografia", SCNE, None),
     "transportes": ("wms", "https://servicios.idee.es/wms-inspire/transportes", SCNE, None),
     "ocupacion": ("wms", "https://servicios.idee.es/wms-inspire/ocupacion-suelo", LAND, None),
     "ocupacion-historico": ("wms", "https://servicios.idee.es/wms-inspire/ocupacion-suelo-historico", LAND, None),
@@ -102,6 +102,7 @@ MANCHA = [-2.105, 39.197, -2.095, 39.203]  # farmland in La Mancha, with CAP dec
 EBRO = [-0.95, 41.63, -0.83, 41.70]  # the Ebro at Zaragoza
 COAST = [-0.345, 39.31, -0.285, 39.35]  # the beaches south of Valencia
 GRANADA = [-4.60, 36.70, -2.80, 37.70]  # the province with the most earthquakes
+DONANA = [-6.60, 36.85, -6.30, 37.10]  # the Guadalquivir marshes
 # Where a PNOA year was flown (each covers part of Spain), as service probes found it; Madrid otherwise.
 BARCELONA = [2.155, 41.38, 2.185, 41.40]
 SEVILLA = [-6.0, 37.38, -5.97, 37.40]
@@ -285,6 +286,10 @@ WATER = [
           "Rivers and streams of the IGN's hydrography.", "Ríos y arroyos de la hidrografía del IGN.", TOWN),
     layer("masas-agua", "hidrografia", "HY.PhysicalWaters.Waterbodies", "Masas de agua", "polygon_layer",
           "Lakes, reservoirs and other bodies of water.", "Lagos, embalses y otras masas de agua.", FLOOD),
+    layer("humedales", "hidrografia", "HY.PhysicalWaters.Wetland", "Humedales", "polygon_layer",
+          "Wetlands and land that floods from time to time.", "Los humedales y las zonas encharcables.", DONANA),
+    layer("cuencas", "hidrografia", "HY.PhysicalWaters.Catchments", "Cuencas hidrográficas", "polygon_layer",
+          "River basins, and their sub-basins closer in.", "Las cuencas de los ríos y, al acercarte, sus subcuencas.", REGION),
     layer("zonas-inundables-100", "zi-q100", "Zi_laminas_q100", "Zonas inundables T=100 años", "polygon_layer",
           "Areas rivers flood with a 100-year return period (National Flood Zone Mapping System, SNCZI).",
           "Zonas que inundan los ríos con un periodo de retorno de 100 años (Sistema Nacional de Cartografía de Zonas Inundables, SNCZI).", FLOOD),

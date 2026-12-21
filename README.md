@@ -136,6 +136,8 @@ redistribuye datos: RustGIS pide las imágenes a cada servicio mientras miras el
 | Espacios protegidos | Espacios Naturales Protegidos | `enp` | https://iepnb.gob.es/geoserver/ENP/enp/wms |
 | Agua | Red hidrográfica | `HY.Network` | https://servicios.idee.es/wms-inspire/hidrografia |
 | Agua | Masas de agua | `HY.PhysicalWaters.Waterbodies` | https://servicios.idee.es/wms-inspire/hidrografia |
+| Agua | Humedales | `HY.PhysicalWaters.Wetland` | https://servicios.idee.es/wms-inspire/hidrografia |
+| Agua | Cuencas hidrográficas | `HY.PhysicalWaters.Catchments` | https://servicios.idee.es/wms-inspire/hidrografia |
 | Agua | Zonas inundables T=100 años | `Zi_laminas_q100` | https://gis.miteco.gob.es/geoserver/agua/Zi_laminas_q100/wms |
 | Agua | Zonas inundables T=500 años | `Zi_laminas_q500` | https://gis.miteco.gob.es/geoserver/agua/Zi_laminas_q500/wms |
 | Agua | Zona de flujo preferente | `ZI_Laminas_ZFP` | https://gis.miteco.gob.es/geoserver/agua/ZI_Laminas_ZFP/wms |

@@ -463,6 +463,20 @@
       "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
     },
     {
+      "id": "humedales",
+      "label": "Humedales",
+      "help": "Wetlands and land that floods from time to time.",
+      "icon": "polygon_layer",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "cuencas",
+      "label": "Cuencas hidrográficas",
+      "help": "River basins, and their sub-basins closer in.",
+      "icon": "polygon_layer",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
       "id": "zonas-inundables-100",
       "label": "Zonas inundables T=100 años",
       "help": "Areas rivers flood with a 100-year return period (National Flood Zone Mapping System, SNCZI).",
@@ -759,6 +773,8 @@
             "items": [
               "red-hidrografica",
               "masas-agua",
+              "humedales",
+              "cuencas",
               "zonas-inundables-100",
               "zonas-inundables-500",
               "zona-flujo-preferente",
@@ -864,6 +880,8 @@
       "Protected natural areas: national and natural parks, reserves, natural monuments and other kinds.": "Los espacios naturales protegidos: parques nacionales y naturales, reservas, monumentos naturales y otras figuras.",
       "Rivers and streams of the IGN's hydrography.": "Ríos y arroyos de la hidrografía del IGN.",
       "Lakes, reservoirs and other bodies of water.": "Lagos, embalses y otras masas de agua.",
+      "Wetlands and land that floods from time to time.": "Los humedales y las zonas encharcables.",
+      "River basins, and their sub-basins closer in.": "Las cuencas de los ríos y, al acercarte, sus subcuencas.",
       "Areas rivers flood with a 100-year return period (National Flood Zone Mapping System, SNCZI).": "Zonas que inundan los ríos con un periodo de retorno de 100 años (Sistema Nacional de Cartografía de Zonas Inundables, SNCZI).",
       "Areas rivers flood with a 500-year return period (SNCZI).": "Zonas que inundan los ríos con un periodo de retorno de 500 años (SNCZI).",
       "Rivers' preferential flow zone, where floods run deepest and fastest (SNCZI).": "La zona de flujo preferente de los ríos, donde las avenidas son más profundas y rápidas (SNCZI).",
