@@ -31,8 +31,6 @@ pub struct Service {
     pub kind: &'static str,
     /// Its capabilities address, without the query.
     pub url: &'static str,
-    /// The start of the GetMap or GetTile address it advertises: its layers on the map begin so.
-    pub prefix: &'static str,
     /// Who the data is from.
     pub credit: &'static str,
 }
@@ -56,10 +54,7 @@ fn handle(req: Request) -> Result<Value, String> {
     if let Some(layer) = LAYERS.iter().find(|l| l.id == req.id) {
         return add(&req, layer);
     }
-    match req.id.as_str() {
-        "clear" => clear(&req),
-        other => Err(format!("Capas de España has no command '{other}'")),
-    }
+    Err(format!("Capas de España has no command '{}'", req.id))
 }
 
 rustgis_plugin::export!(handle);
@@ -189,29 +184,6 @@ fn digits(n: f64, lang: &str) -> String {
     out
 }
 
-/// Whether a tile layer's address is one of the catalog's services.
-fn is_ours(url: &str) -> bool {
-    let url = url.to_ascii_lowercase();
-    SERVICES.iter().any(|s| url.starts_with(&s.prefix.to_ascii_lowercase()))
-}
-
-/// Removes the tile layers of the catalog's services, bottom first so the indexes stay valid.
-fn clear(req: &Request) -> Result<Value, String> {
-    let mut removed = Vec::new();
-    for t in tile_layers()?.iter().rev() {
-        if t["url"].as_str().is_some_and(is_ours) {
-            host::run("map.removeTiles", json!({"index": t["index"]}))?;
-            removed.push(t["name"].clone());
-        }
-    }
-    host::notify(&match removed.len() {
-        0 => req.tr(MANIFEST, "There are no Capas de España layers on the map.", &[]),
-        1 => req.tr(MANIFEST, "Removed one layer of Capas de España.", &[]),
-        n => req.tr(MANIFEST, "Removed {n} layers of Capas de España.", &[("n", &n.to_string())]),
-    });
-    Ok(json!({"removed": removed}))
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -225,9 +197,9 @@ mod tests {
             assert!(commands.contains(&l.id), "{} has no command", l.id);
             assert!(!l.title.contains('\n'), "{}", l.id);
         }
-        assert_eq!(commands.len(), LAYERS.len() + 1);
+        assert_eq!(commands.len(), LAYERS.len());
         for s in SERVICES {
-            assert!(s.prefix.starts_with("https://") && s.url.starts_with("https://") && !s.url.contains('?'), "{}", s.key);
+            assert!(s.url.starts_with("https://") && !s.url.contains('?'), "{}", s.key);
         }
     }
 
@@ -245,7 +217,7 @@ mod tests {
             named.extend(parts.map(|p| format!("{stem}{p}")));
         }
         for id in &named {
-            assert!(id == "clear" || LAYERS.iter().any(|l| l.id == id), "the skill names {id}, which isn't a layer");
+            assert!(LAYERS.iter().any(|l| l.id == id), "the skill names {id}, which isn't a layer");
         }
         for l in LAYERS {
             // The PNOA's years are given as a range.
@@ -267,7 +239,7 @@ mod tests {
             found += 1;
             assert!(es.contains_key(message), "no Spanish for {message:?}");
         }
-        assert!(found >= 5);
+        assert!(found >= 3);
     }
 
     fn request(lang: &str) -> Request {
@@ -334,14 +306,5 @@ mod tests {
         assert_eq!(digits(13_000.0, "en"), "13,000");
         assert_eq!(digits(500.0, "es"), "500");
         assert_eq!(digits(1_234_567.0, "es"), "1.234.567");
-    }
-
-    #[test]
-    fn layers_are_recognised_by_their_address() {
-        assert!(is_ours("https://www.ign.es/wmts/pnoa-ma?SERVICE=WMTS&REQUEST=GetTile&TILEMATRIX={z}"));
-        assert!(is_ours("https://iepnb.gob.es/geoserver/RN2000/rn2000/ows?SERVICE=WMS&REQUEST=GetMap"));
-        assert!(is_ours("https://sigpac-hubcloud.es/wms/ows?SERVICE=WMS"));
-        assert!(!is_ours("https://tile.openstreetmap.org/{z}/{x}/{y}.png"));
-        assert!(!is_ours("https://www.ign.es/wmts/otro-servicio?SERVICE=WMTS"));
     }
 }

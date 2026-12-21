@@ -61,41 +61,39 @@ IGME = "© Instituto Geológico y Minero de España (IGME-CSIC)"
 IGME_WMS = "https://mapas.igme.es/gis/services/Cartografia_Geologica/{}/MapServer/WMSServer"
 ZI_WMS = "https://gis.miteco.gob.es/geoserver/agua/{}/wms"
 
-# key: (type, capabilities address, credit, tile prefix). The prefix is the start of the
-# GetMap/GetTile address the service advertises, by which "clear" knows the plugin's layers: a
-# GeoServer workspace's `wms` advertises `ows` beside it, so its prefix is the folder.
+# key: (type, capabilities address, credit).
 SERVICES = {
-    "pnoa-ma": ("wmts", "https://www.ign.es/wmts/pnoa-ma", PNOA, None),
-    "pnoa-historico": ("wms", "https://www.ign.es/wms/pnoa-historico", PNOA, None),
-    "mapa-raster": ("wmts", "https://www.ign.es/wmts/mapa-raster", IGN, None),
-    "ign-base": ("wmts", "https://www.ign.es/wmts/ign-base", IGN, None),
-    "mdt-wmts": ("wmts", "https://servicios.idee.es/wmts/mdt", IGN, None),
-    "mdt-wms": ("wms", "https://servicios.idee.es/wms-inspire/mdt", IGN, None),
-    "lidar": ("wms", "https://wms-mapa-lidar.idee.es/lidar", IGN, None),
-    "primera-edicion": ("wmts", "https://www.ign.es/wmts/primera-edicion-mtn", IGN, None),
-    "minutas": ("wms", "https://www.ign.es/wms/minutas-cartograficas", IGN, None),
-    "unidades": ("wms", "https://www.ign.es/wms-inspire/unidades-administrativas", IGN, None),
-    "ngbe": ("wms", "https://www.ign.es/wms-inspire/ngbe", IGN, None),
-    "hidrografia": ("wms", "https://servicios.idee.es/wms-inspire/hidrografia", SCNE, None),
-    "transportes": ("wms", "https://servicios.idee.es/wms-inspire/transportes", SCNE, None),
-    "camino": ("wms", "https://www.ign.es/wms-inspire/camino-santiago", CAMINO, None),
-    "cuadriculas": ("wms", "https://www.ign.es/wms-inspire/cuadriculas", IGN, None),
-    "geodesia": ("wms", "https://www.ign.es/wms-inspire/redes-geodesicas", IGN, None),
-    "ocupacion": ("wms", "https://servicios.idee.es/wms-inspire/ocupacion-suelo", LAND, None),
-    "ocupacion-historico": ("wms", "https://servicios.idee.es/wms-inspire/ocupacion-suelo-historico", LAND, None),
-    "mfe": ("wms", "https://iepnb.gob.es/geoserver/foto_fija_mfe/wms", MITECO, "https://iepnb.gob.es/geoserver/foto_fija_mfe/"),
-    "rn2000": ("wms", "https://iepnb.gob.es/geoserver/RN2000/rn2000/wms", MITECO, "https://iepnb.gob.es/geoserver/RN2000/rn2000/"),
-    "enp": ("wms", "https://iepnb.gob.es/geoserver/ENP/enp/wms", MITECO, "https://iepnb.gob.es/geoserver/ENP/enp/"),
-    "zi-q100": ("wms", ZI_WMS.format("Zi_laminas_q100"), MITECO, ZI_WMS.format("Zi_laminas_q100")[:-3]),
-    "zi-q500": ("wms", ZI_WMS.format("Zi_laminas_q500"), MITECO, ZI_WMS.format("Zi_laminas_q500")[:-3]),
-    "zi-zfp": ("wms", ZI_WMS.format("ZI_Laminas_ZFP"), MITECO, ZI_WMS.format("ZI_Laminas_ZFP")[:-3]),
-    "inundacion": ("wms", "https://servicios.idee.es/wms-inspire/riesgos-naturales/inundaciones", MITECO, None),
-    "catastro": ("wms", "https://ovc.catastro.meh.es/cartografia/INSPIRE/spadgcwms.aspx", CATASTRO, None),
-    "sigpac": ("wms", "https://sigpac-hubcloud.es/wms", FEGA, None),
-    "geofisica": ("wms", "https://www.ign.es/wms-inspire/geofisica", IGN, None),
-    "igme-1m": ("wms", IGME_WMS.format("IGME_Geologico_1M"), IGME, None),
-    "igme-magna": ("wms", IGME_WMS.format("IGME_MAGNA_50"), IGME, None),
-    "igme-geode": ("wms", IGME_WMS.format("IGME_Geode_50"), IGME, None),
+    "pnoa-ma": ("wmts", "https://www.ign.es/wmts/pnoa-ma", PNOA),
+    "pnoa-historico": ("wms", "https://www.ign.es/wms/pnoa-historico", PNOA),
+    "mapa-raster": ("wmts", "https://www.ign.es/wmts/mapa-raster", IGN),
+    "ign-base": ("wmts", "https://www.ign.es/wmts/ign-base", IGN),
+    "mdt-wmts": ("wmts", "https://servicios.idee.es/wmts/mdt", IGN),
+    "mdt-wms": ("wms", "https://servicios.idee.es/wms-inspire/mdt", IGN),
+    "lidar": ("wms", "https://wms-mapa-lidar.idee.es/lidar", IGN),
+    "primera-edicion": ("wmts", "https://www.ign.es/wmts/primera-edicion-mtn", IGN),
+    "minutas": ("wms", "https://www.ign.es/wms/minutas-cartograficas", IGN),
+    "unidades": ("wms", "https://www.ign.es/wms-inspire/unidades-administrativas", IGN),
+    "ngbe": ("wms", "https://www.ign.es/wms-inspire/ngbe", IGN),
+    "hidrografia": ("wms", "https://servicios.idee.es/wms-inspire/hidrografia", SCNE),
+    "transportes": ("wms", "https://servicios.idee.es/wms-inspire/transportes", SCNE),
+    "camino": ("wms", "https://www.ign.es/wms-inspire/camino-santiago", CAMINO),
+    "cuadriculas": ("wms", "https://www.ign.es/wms-inspire/cuadriculas", IGN),
+    "geodesia": ("wms", "https://www.ign.es/wms-inspire/redes-geodesicas", IGN),
+    "ocupacion": ("wms", "https://servicios.idee.es/wms-inspire/ocupacion-suelo", LAND),
+    "ocupacion-historico": ("wms", "https://servicios.idee.es/wms-inspire/ocupacion-suelo-historico", LAND),
+    "mfe": ("wms", "https://iepnb.gob.es/geoserver/foto_fija_mfe/wms", MITECO),
+    "rn2000": ("wms", "https://iepnb.gob.es/geoserver/RN2000/rn2000/wms", MITECO),
+    "enp": ("wms", "https://iepnb.gob.es/geoserver/ENP/enp/wms", MITECO),
+    "zi-q100": ("wms", ZI_WMS.format("Zi_laminas_q100"), MITECO),
+    "zi-q500": ("wms", ZI_WMS.format("Zi_laminas_q500"), MITECO),
+    "zi-zfp": ("wms", ZI_WMS.format("ZI_Laminas_ZFP"), MITECO),
+    "inundacion": ("wms", "https://servicios.idee.es/wms-inspire/riesgos-naturales/inundaciones", MITECO),
+    "catastro": ("wms", "https://ovc.catastro.meh.es/cartografia/INSPIRE/spadgcwms.aspx", CATASTRO),
+    "sigpac": ("wms", "https://sigpac-hubcloud.es/wms", FEGA),
+    "geofisica": ("wms", "https://www.ign.es/wms-inspire/geofisica", IGN),
+    "igme-1m": ("wms", IGME_WMS.format("IGME_Geologico_1M"), IGME),
+    "igme-magna": ("wms", IGME_WMS.format("IGME_MAGNA_50"), IGME),
+    "igme-geode": ("wms", IGME_WMS.format("IGME_Geode_50"), IGME),
 }
 
 # Where scripts/check_layers.py draws a layer, a place it has data: [west, south, east, north].
@@ -419,21 +417,11 @@ LAYERS = (
 )
 IDS = [lay["id"] for lay in LAYERS]
 
-CLEAR = {
-    "id": "clear", "label": "Remove Spain Layers", "icon": "delete",
-    "help": "Remove from the map every layer from this plugin's services, including ones added by hand.",
-}
-CLEAR_ES = {
-    "Remove Spain Layers": "Quitar capas de España",
-    CLEAR["help"]: "Quita del mapa todas las capas de los servicios de este plugin, también las añadidas a mano.",
-}
-
 # The tab's own text, English: Spanish.
 TAB_ES = {
     "Spain": "España",
     "Land and environment": "Suelo y medio ambiente",
     "Cadastre, SIGPAC and geology": "Catastro, SIGPAC y geología",
-    "Manage": "Gestionar",
     "Historical PNOA": "PNOA histórico",
     "PNOA orthophotos of past years and older national flights.": "Ortofotos PNOA de años anteriores y vuelos nacionales antiguos.",
     "The IGN's base maps.": "Los mapas base del IGN.",
@@ -472,9 +460,6 @@ MESSAGES_ES = {
     "Zoom in to 1:1,000 or closer before you identify a parcel or a building: from farther out, the reference may be the next one's.":
         "Acércate a 1:1.000 o más antes de consultar una parcela o un edificio: desde lejos, la referencia puede ser la de al lado.",
     "Couldn't add {name}: {error}": "No se pudo añadir {name}: {error}",
-    "Removed one layer of Capas de España.": "Quitada una capa de Capas de España.",
-    "Removed {n} layers of Capas de España.": "Quitadas {n} capas de Capas de España.",
-    "There are no Capas de España layers on the map.": "No hay capas de Capas de España en el mapa.",
 }
 
 
@@ -523,7 +508,7 @@ TAB = {
         },
         {
             "label": "Cadastre, SIGPAC and geology",
-            # Small, as the two groups before it and "Manage", or the tab is wider than a 1440-pixel window.
+            # Small, as the two groups before it, or the tab is wider than a 1440-pixel window.
             "layout": "small",
             "items": [
                 menu("Cadastre", "polygon_layer", "Cadastral parcels, buildings, addresses and zoning.", ids(CADASTRE)),
@@ -532,7 +517,6 @@ TAB = {
                 menu("Earthquakes", "point_layer", "Recent and catalogued earthquakes and seismic hazard (IGN).", ids(EARTHQUAKES)),
             ],
         },
-        {"label": "Manage", "layout": "small", "items": ["clear"]},
     ],
 }
 
@@ -545,11 +529,10 @@ def manifest():
     commands = [
         {"id": lay["id"], "label": lay["label"], "help": lay["help"], "icon": lay["icon"], "params": PARAMS}
         for lay in LAYERS
-    ] + [dict(CLEAR, params="{}")]
+    ]
     es = {HEADER["description"]: DESCRIPTION_ES}
     for lay in LAYERS:
         es[lay["help"]] = lay["help_es"]
-    es.update(CLEAR_ES)
     es.update(TAB_ES)
     es.update(MESSAGES_ES)
     return dict(HEADER, commands=commands, tab=TAB, i18n={"es": es})
@@ -571,9 +554,9 @@ def catalog_rs():
         "#[rustfmt::skip] // A table, one service a line.",
         "pub const SERVICES: &[Service] = &[",
     ]
-    for key, (kind, url, credit, prefix) in SERVICES.items():
+    for key, (kind, url, credit) in SERVICES.items():
         out.append(
-            f"    Service {{ key: {rs(key)}, kind: {rs(kind)}, url: {rs(url)}, prefix: {rs(prefix or url)}, credit: {rs(credit)} }},"
+            f"    Service {{ key: {rs(key)}, kind: {rs(kind)}, url: {rs(url)}, credit: {rs(credit)} }},"
         )
     out += ["];", "", "#[rustfmt::skip] // A table, one layer a line.", "pub const LAYERS: &[Layer] = &["]
     for lay in LAYERS:
@@ -589,7 +572,7 @@ def checks_json():
     """scripts/layers.json: what scripts/check_layers.py adds and draws."""
     return [
         {"id": lay["id"], "type": SERVICES[lay["service"]][0], "url": SERVICES[lay["service"]][1],
-         "prefix": SERVICES[lay["service"]][3] or SERVICES[lay["service"]][1], "layer": lay["name"],
+         "layer": lay["name"],
          "title": lay["title"], "view": lay["view"], "minZoom": lay["min_zoom"]}
         for lay in LAYERS
     ]

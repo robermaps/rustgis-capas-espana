@@ -23,7 +23,7 @@ Necesita RustGIS 0.11.0 o posterior. Funciona en la app de escritorio, en la ver
   `capas-espana-0.2.0.rgplugin` (o arrastra el archivo a la ventana).
 - **Desde la línea de órdenes:** `rustgis-cli plugins install capas-espana-0.2.0.rgplugin`
 
-RustGIS pide permiso para que el plugin **edite el proyecto** (añadir y quitar capas) y **use la
+RustGIS pide permiso para que el plugin **edite el proyecto** (añadir capas) y **use la
 red** (leer las capacidades de los servicios). En la versión web es el propio plugin quien lee las
 capacidades, porque ahí RustGIS no las descarga por su cuenta.
 
@@ -48,8 +48,6 @@ que el servicio la dibuja. La capa se llama con su nombre oficial.
 - **PNOA histórico.** Cada año del PNOA cubre solo las zonas que se volaron ese año, y los vuelos
   interministerial y nacional no cubren toda España: si no ves nada, la zona no tiene foto de ese
   año.
-- **Gestionar › Quitar capas de España** quita del mapa todas las capas que vienen de estos
-  servicios, también las que hayas añadido a mano, y ninguna otra.
 
 En un script o en la consola de RustGIS, cada capa es un comando: `plugin:capas-espana/pnoa`,
 `plugin:capas-espana/catastro-parcelas`… Admiten `{"name": "…"}` para darle otro nombre a la capa.

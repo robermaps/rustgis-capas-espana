@@ -36,7 +36,6 @@ tell the user how to allow it instead of looking for other servers.
 - Geology: `mapa-geologico-1m` (overview), `magna-50`, `geode-50` (1:290,000)
 - Earthquakes: `terremotos-ultimo-ano`, `terremotos-catalogo` (since 1370; slow for the whole country), `peligrosidad-sismica` (peak ground acceleration in g, 475-year return period)
 - Map sheets and geodesy: `hojas-mtn25`, `hojas-mtn50`, `red-ergnss`, `red-regente`, `red-roi`, `red-rednap`
-- `clear` removes every layer of these services, also any the user added by hand: ask first.
 
 ## Questions about a point
 
