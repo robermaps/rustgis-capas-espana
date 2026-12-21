@@ -24,8 +24,8 @@ HEADER = {
     "description": (
         "Spain's main public WMS and WMTS layers on a tab of their own: current and historical PNOA "
         "orthophotos, the National Topographic Map, relief, land cover (SIOSE, CORINE), the Forest Map, "
-        "Natura 2000, flood zones, the cadastre, SIGPAC and geology, from the IGN, MITECO, the "
-        "Cadastre, FEGA and IGME."
+        "Natura 2000, flood zones, transport, the Camino de Santiago, the cadastre, SIGPAC, geology and "
+        "earthquakes, from the IGN, MITECO, the Cadastre, FEGA and IGME. With a skill for AI agents."
     ),
     "author": "robermaps",
     "homepage": "https://github.com/robermaps/rustgis-capas-espana",
@@ -42,8 +42,8 @@ HEADER = {
 DESCRIPTION_ES = (
     "Las principales capas WMS y WMTS públicas de España en una pestaña propia: ortofotos PNOA actuales "
     "e históricas, el Mapa Topográfico Nacional, relieve, ocupación del suelo (SIOSE, CORINE), el Mapa "
-    "Forestal, Red Natura 2000, zonas inundables, el Catastro, el SIGPAC y geología, del IGN, el MITECO, "
-    "el Catastro, el FEGA y el IGME."
+    "Forestal, Red Natura 2000, zonas inundables, transportes, el Camino de Santiago, el Catastro, el SIGPAC, "
+    "geología y terremotos, del IGN, el MITECO, el Catastro, el FEGA y el IGME. Con una skill para agentes de IA."
 )
 
 # Credits: who the data is from, said when a layer is added (service.add can't give the layer a

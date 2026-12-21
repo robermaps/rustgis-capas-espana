@@ -3,8 +3,12 @@
 Un plugin de [RustGIS](https://github.com/opengeos/RustGIS) que añade una pestaña **España** a la
 cinta con las principales capas WMS y WMTS públicas de España: ortofotos PNOA actuales e
 históricas, el Mapa Topográfico Nacional, relieve, ocupación del suelo (SIOSE, CORINE), el Mapa
-Forestal, Red Natura 2000, zonas inundables, Catastro, SIGPAC y geología. Los datos son del IGN,
-MITECO, la Dirección General del Catastro, el FEGA y el IGME.
+Forestal, Red Natura 2000, zonas inundables, transportes, el Camino de Santiago, Catastro, SIGPAC,
+geología y terremotos. Los datos son del IGN, el Sistema Cartográfico Nacional, el MITECO, la
+Dirección General del Catastro, el FEGA y el IGME.
+
+También está preparado para trabajar con **agentes de IA**: lleva una skill que les enseña a usar
+las capas, dentro de RustGIS o a través de MCP ([más abajo](#con-agentes-de-ia-mcp)).
 
 *English below.*
 
@@ -35,6 +39,12 @@ que el servicio la dibuja. La capa se llama con su nombre oficial.
 - **Capas que solo se ven de cerca.** CORINE, Catastro, SIGPAC y algunas otras solo se dibujan a
   partir de cierta escala. Si el mapa está más lejos, el plugin añade la capa sin mover el mapa y
   avisa: *«Se ve desde 1:12.000 aprox.: acerca el mapa para verla.»*
+- **Consultar una parcela o un edificio.** Acércate a 1:1.000 o más antes de usar *Identificar*
+  sobre el Catastro: RustGIS pregunta por el píxel que señalas y, desde lejos, puede caer en la
+  finca de al lado. Navarra y el País Vasco tienen catastro propio: ahí estas capas salen vacías.
+- **Inundaciones con calado.** Las capas *Inundación fluvial* e *Inundación marina* dan la
+  profundidad del agua en metros con *Identificar*. Si el resultado es 0, negativo o un número
+  enorme (3,4·10³⁸), no es una profundidad: ahí no hay calado cartografiado.
 - **PNOA histórico.** Cada año del PNOA cubre solo las zonas que se volaron ese año, y los vuelos
   interministerial y nacional no cubren toda España: si no ves nada, la zona no tiene foto de ese
   año.
@@ -44,12 +54,33 @@ que el servicio la dibuja. La capa se llama con su nombre oficial.
 En un script o en la consola de RustGIS, cada capa es un comando: `plugin:capas-espana/pnoa`,
 `plugin:capas-espana/catastro-parcelas`… Admiten `{"name": "…"}` para darle otro nombre a la capa.
 
+## Con agentes de IA (MCP)
+
+El plugin incluye una [skill](skills/mapas-de-espana/SKILL.md), `mapas-de-espana`: una guía que le
+dice a la IA qué capa usar para cada cosa, en qué orden y a qué escala, cómo consultar un punto,
+qué servicios dan también polígonos para calcular superficies y qué fuente citar. Se instala con el
+plugin y no hay que configurarla:
+
+- **En RustGIS**, el asistente de IA la lee cuando una petición la necesita.
+- **Desde otra aplicación** (Claude, por ejemplo), con el servidor MCP de RustGIS, donde aparece
+  como el *prompt* `capas-espana:mapas-de-espana`. Para que el agente pueda ejecutar los comandos de
+  los plugins hay que darle acceso completo: `rustgis-cli mcp --access full`.
+
+El buscador de comandos de RustGIS no lista por MCP las capas de los plugins. Si el agente no las
+encuentra, pídele que lea esa skill. Por ejemplo: *«Con la skill mapas-de-espana, hazme un mapa de
+esta parcela con la foto actual y la zona inundable de 100 años».*
+
+Las respuestas de una IA pueden tener errores: compruébalas en la fuente antes de decidir nada
+importante. Ninguna de estas capas sustituye a un certificado oficial.
+
 ## Fuentes y créditos
 
 | Organismo | Crédito que muestra el plugin |
 | --- | --- |
 | Instituto Geográfico Nacional (IGN/CNIG) | © Instituto Geográfico Nacional de España (CC BY 4.0) |
 | PNOA | PNOA cedido por © Instituto Geográfico Nacional de España (CC BY 4.0) |
+| Sistema Cartográfico Nacional (transportes e hidrografía) | © Sistema Cartográfico Nacional (CC BY 4.0 scne.es) |
+| Camino de Santiago | además: etapas: Federación Española de Asociaciones de Amigos del Camino de Santiago (FEAACS) |
 | CORINE Land Cover | además: CORINE Land Cover © Unión Europea, Copernicus |
 | Ministerio para la Transición Ecológica (MITECO) | © Ministerio para la Transición Ecológica y el Reto Demográfico |
 | Dirección General del Catastro | © Dirección General del Catastro |
@@ -204,6 +235,9 @@ python3 scripts/smoke.py                     # ejecuta cada comando en rustgis-c
 uv run --with pillow scripts/check_layers.py # añade y dibuja cada capa; hoja de contactos en target/check/
 ```
 
+Si añades o quitas una capa, actualiza también `skills/mapas-de-espana/SKILL.md`: `cargo test` falla
+si la skill nombra una capa que no existe o se deja alguna.
+
 `check_layers.py` sirve para saber si un organismo ha movido o cambiado un servicio: dibuja cada
 capa sobre un mapa en blanco en un sitio donde tiene datos y avisa de las que salen vacías.
 
@@ -227,9 +261,10 @@ MIT. `scripts/package.py`, `scripts/smoke.py` y `.github/workflows/release.yml` 
 
 **Capas de España** is a RustGIS plugin that adds a **Spain** ribbon tab with Spain's main public
 WMS and WMTS layers: current and historical PNOA orthophotos, the National Topographic Map, relief,
-land cover (SIOSE, CORINE), the Forest Map, Natura 2000, flood zones, the cadastre, SIGPAC and
-geology. Each layer is added as a full service layer (legend, Identify, scale range) under its
-official Spanish name. The plugin's interface is in English and Spanish.
+land cover (SIOSE, CORINE), the Forest Map, Natura 2000, flood zones, transport, the Camino de
+Santiago, the cadastre, SIGPAC, geology and earthquakes. Each
+layer is added as a full service layer (legend, Identify, scale range) under its official Spanish
+name. The plugin's interface is in English and Spanish.
 
 Download the `.rgplugin` from
 [Releases](https://github.com/robermaps/rustgis-capas-espana/releases) and install it with
@@ -238,3 +273,8 @@ works in the desktop app, the web app and `rustgis-cli`. RustGIS
 gives such layers no credit line, so the plugin names each layer's source in the status bar: cite
 it when you publish a map. Layers that are only drawn close in are added without moving the map,
 with a note of the scale to zoom to.
+
+**AI agents.** The plugin carries a [skill](skills/mapas-de-espana/SKILL.md), `mapas-de-espana`, that
+tells an agent which layer to use, in what order and at what scale, and which source to cite. RustGIS's
+own assistant reads it when needed; over MCP it is the prompt `capas-espana:mapas-de-espana`, and the
+agent needs `rustgis-cli mcp --access full` to run plugin commands.
