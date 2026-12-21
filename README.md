@@ -113,6 +113,17 @@ redistribuye datos: RustGIS pide las imágenes a cada servicio mientras miras el
 | Límites y nombres | Nombres geográficos (NGBE) | `GN.GeographicalNames` | https://www.ign.es/wms-inspire/ngbe |
 | Transportes | Red viaria | `TN.RoadTransportNetwork.RoadLink` | https://servicios.idee.es/wms-inspire/transportes |
 | Transportes | Red ferroviaria | `TN.RailTransportNetwork.RailwayLink` | https://servicios.idee.es/wms-inspire/transportes |
+| Camino de Santiago | Camino de Santiago: Camino Francés | `camino_frances` | https://www.ign.es/wms-inspire/camino-santiago |
+| Camino de Santiago | Camino de Santiago: Caminos del Norte | `caminos_norte` | https://www.ign.es/wms-inspire/camino-santiago |
+| Camino de Santiago | Camino de Santiago: Caminos de Galicia | `caminos_galicia` | https://www.ign.es/wms-inspire/camino-santiago |
+| Camino de Santiago | Camino de Santiago: Caminos Portugueses | `caminos_portugueses` | https://www.ign.es/wms-inspire/camino-santiago |
+| Camino de Santiago | Camino de Santiago: Caminos del Centro | `caminos_centro` | https://www.ign.es/wms-inspire/camino-santiago |
+| Camino de Santiago | Camino de Santiago: Caminos Andaluces | `caminos_andaluces` | https://www.ign.es/wms-inspire/camino-santiago |
+| Camino de Santiago | Camino de Santiago: Caminos del Sureste | `caminos_sureste` | https://www.ign.es/wms-inspire/camino-santiago |
+| Camino de Santiago | Camino de Santiago: Caminos del Este | `caminos_este` | https://www.ign.es/wms-inspire/camino-santiago |
+| Camino de Santiago | Camino de Santiago: Caminos del Nordeste | `caminos_nordeste` | https://www.ign.es/wms-inspire/camino-santiago |
+| Camino de Santiago | Camino de Santiago: Caminos Insulares | `caminos_insulares` | https://www.ign.es/wms-inspire/camino-santiago |
+| Camino de Santiago | Camino de Santiago: Caminos en Francia | `caminos_francia` | https://www.ign.es/wms-inspire/camino-santiago |
 
 ### Suelo y medio ambiente
 

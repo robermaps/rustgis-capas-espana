@@ -690,6 +690,171 @@
     "minZoom": 0
   },
   {
+    "id": "camino-frances",
+    "type": "wms",
+    "url": "https://www.ign.es/wms-inspire/camino-santiago",
+    "prefix": "https://www.ign.es/wms-inspire/camino-santiago",
+    "layer": "camino_frances",
+    "title": "Camino de Santiago: Camino Francés",
+    "view": [
+      -4.65,
+      42.27,
+      -4.4,
+      42.42
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "caminos-norte",
+    "type": "wms",
+    "url": "https://www.ign.es/wms-inspire/camino-santiago",
+    "prefix": "https://www.ign.es/wms-inspire/camino-santiago",
+    "layer": "caminos_norte",
+    "title": "Camino de Santiago: Caminos del Norte",
+    "view": [
+      -3.95,
+      43.36,
+      -3.65,
+      43.55
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "caminos-galicia",
+    "type": "wms",
+    "url": "https://www.ign.es/wms-inspire/camino-santiago",
+    "prefix": "https://www.ign.es/wms-inspire/camino-santiago",
+    "layer": "caminos_galicia",
+    "title": "Camino de Santiago: Caminos de Galicia",
+    "view": [
+      -8.7,
+      42.75,
+      -8.4,
+      42.95
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "caminos-portugueses",
+    "type": "wms",
+    "url": "https://www.ign.es/wms-inspire/camino-santiago",
+    "prefix": "https://www.ign.es/wms-inspire/camino-santiago",
+    "layer": "caminos_portugueses",
+    "title": "Camino de Santiago: Caminos Portugueses",
+    "view": [
+      -8.8,
+      41.95,
+      -8.5,
+      42.15
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "caminos-centro",
+    "type": "wms",
+    "url": "https://www.ign.es/wms-inspire/camino-santiago",
+    "prefix": "https://www.ign.es/wms-inspire/camino-santiago",
+    "layer": "caminos_centro",
+    "title": "Camino de Santiago: Caminos del Centro",
+    "view": [
+      -4.25,
+      40.85,
+      -3.95,
+      41.05
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "caminos-andaluces",
+    "type": "wms",
+    "url": "https://www.ign.es/wms-inspire/camino-santiago",
+    "prefix": "https://www.ign.es/wms-inspire/camino-santiago",
+    "layer": "caminos_andaluces",
+    "title": "Camino de Santiago: Caminos Andaluces",
+    "view": [
+      -6.15,
+      37.28,
+      -5.85,
+      37.5
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "caminos-sureste",
+    "type": "wms",
+    "url": "https://www.ign.es/wms-inspire/camino-santiago",
+    "prefix": "https://www.ign.es/wms-inspire/camino-santiago",
+    "layer": "caminos_sureste",
+    "title": "Camino de Santiago: Caminos del Sureste",
+    "view": [
+      -2.05,
+      38.85,
+      -1.65,
+      39.15
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "caminos-este",
+    "type": "wms",
+    "url": "https://www.ign.es/wms-inspire/camino-santiago",
+    "prefix": "https://www.ign.es/wms-inspire/camino-santiago",
+    "layer": "caminos_este",
+    "title": "Camino de Santiago: Caminos del Este",
+    "view": [
+      -6.0,
+      38.6,
+      -0.2,
+      41.95
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "caminos-nordeste",
+    "type": "wms",
+    "url": "https://www.ign.es/wms-inspire/camino-santiago",
+    "prefix": "https://www.ign.es/wms-inspire/camino-santiago",
+    "layer": "caminos_nordeste",
+    "title": "Camino de Santiago: Caminos del Nordeste",
+    "view": [
+      -1.05,
+      41.55,
+      -0.7,
+      41.78
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "caminos-insulares",
+    "type": "wms",
+    "url": "https://www.ign.es/wms-inspire/camino-santiago",
+    "prefix": "https://www.ign.es/wms-inspire/camino-santiago",
+    "layer": "caminos_insulares",
+    "title": "Camino de Santiago: Caminos Insulares",
+    "view": [
+      -15.75,
+      27.75,
+      -15.45,
+      28.15
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "caminos-francia",
+    "type": "wms",
+    "url": "https://www.ign.es/wms-inspire/camino-santiago",
+    "prefix": "https://www.ign.es/wms-inspire/camino-santiago",
+    "layer": "caminos_francia",
+    "title": "Camino de Santiago: Caminos en Francia",
+    "view": [
+      -1.45,
+      43.0,
+      -1.05,
+      43.3
+    ],
+    "minZoom": 0
+  },
+  {
     "id": "cubierta-terrestre",
     "type": "wms",
     "url": "https://servicios.idee.es/wms-inspire/ocupacion-suelo",

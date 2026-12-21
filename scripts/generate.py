@@ -48,6 +48,7 @@ DESCRIPTION_ES = (
 # credit line of its own).
 IGN = "© Instituto Geográfico Nacional de España (CC BY 4.0)"
 SCNE = "© Sistema Cartográfico Nacional (CC BY 4.0 scne.es)"
+CAMINO = "© Instituto Geográfico Nacional de España (CC BY 4.0); etapas: Federación Española de Asociaciones de Amigos del Camino de Santiago (FEAACS)"
 PNOA = "PNOA cedido por © Instituto Geográfico Nacional de España (CC BY 4.0)"
 LAND = "© Instituto Geográfico Nacional de España (CC BY 4.0); CORINE Land Cover © Unión Europea, Copernicus"
 MITECO = "© Ministerio para la Transición Ecológica y el Reto Demográfico"
@@ -75,6 +76,7 @@ SERVICES = {
     "ngbe": ("wms", "https://www.ign.es/wms-inspire/ngbe", IGN, None),
     "hidrografia": ("wms", "https://servicios.idee.es/wms-inspire/hidrografia", SCNE, None),
     "transportes": ("wms", "https://servicios.idee.es/wms-inspire/transportes", SCNE, None),
+    "camino": ("wms", "https://www.ign.es/wms-inspire/camino-santiago", CAMINO, None),
     "ocupacion": ("wms", "https://servicios.idee.es/wms-inspire/ocupacion-suelo", LAND, None),
     "ocupacion-historico": ("wms", "https://servicios.idee.es/wms-inspire/ocupacion-suelo-historico", LAND, None),
     "mfe": ("wms", "https://iepnb.gob.es/geoserver/foto_fija_mfe/wms", MITECO, "https://iepnb.gob.es/geoserver/foto_fija_mfe/"),
@@ -245,6 +247,24 @@ TRANSPORT = [
           "Railway, metro and tram lines of the National Cartographic System.",
           "Las líneas de tren, metro y tranvía del Sistema Cartográfico Nacional.", TOWN),
 ]
+CAMINO_ES = "Las etapas del Camino de Santiago que reúne la FEAACS. Son una ayuda a la marcha, no un trazado definitivo."
+CAMINO_EN = "Stages of the Camino de Santiago gathered by its Spanish federation (FEAACS). An aid for walkers, not a definitive route."
+WAYS = [
+    layer(id, "camino", name, label, "line_layer", CAMINO_EN, CAMINO_ES, view, title=f"Camino de Santiago: {label}")
+    for id, name, label, view in (
+        ("camino-frances", "camino_frances", "Camino Francés", [-4.65, 42.27, -4.40, 42.42]),
+        ("caminos-norte", "caminos_norte", "Caminos del Norte", [-3.95, 43.36, -3.65, 43.55]),
+        ("caminos-galicia", "caminos_galicia", "Caminos de Galicia", [-8.70, 42.75, -8.40, 42.95]),
+        ("caminos-portugueses", "caminos_portugueses", "Caminos Portugueses", [-8.80, 41.95, -8.50, 42.15]),
+        ("caminos-centro", "caminos_centro", "Caminos del Centro", [-4.25, 40.85, -3.95, 41.05]),
+        ("caminos-andaluces", "caminos_andaluces", "Caminos Andaluces", [-6.15, 37.28, -5.85, 37.50]),
+        ("caminos-sureste", "caminos_sureste", "Caminos del Sureste", [-2.05, 38.85, -1.65, 39.15]),
+        ("caminos-este", "caminos_este", "Caminos del Este", [-6.00, 38.60, -0.20, 41.95]),
+        ("caminos-nordeste", "caminos_nordeste", "Caminos del Nordeste", [-1.05, 41.55, -0.70, 41.78]),
+        ("caminos-insulares", "caminos_insulares", "Caminos Insulares", [-15.75, 27.75, -15.45, 28.15]),
+        ("caminos-francia", "caminos_francia", "Caminos en Francia", [-1.45, 43.00, -1.05, 43.30]),
+    )
+]
 LAND_COVER = [
     layer("cubierta-terrestre", "ocupacion", "LC.LandCoverSurfaces", "Cubierta terrestre", "polygon_layer",
           "Land cover: CORINE Land Cover 2018 at small scales, SIOSE 2014 from 1:50,000 and high-resolution SIOSE 2017 from 1:10,000.",
@@ -367,7 +387,7 @@ GEOLOGY = [
 ]
 
 LAYERS = (
-    [PNOA_LATEST, MTN] + PNOA_YEARS + FLIGHTS + IGN_BASE + RELIEF + OLD_MAPS + BOUNDARIES + TRANSPORT + LAND_COVER + CORINE
+    [PNOA_LATEST, MTN] + PNOA_YEARS + FLIGHTS + IGN_BASE + RELIEF + OLD_MAPS + BOUNDARIES + TRANSPORT + WAYS + LAND_COVER + CORINE
     + SIOSE + FOREST + PROTECTED + WATER + CADASTRE + SIGPAC + GEOLOGY + EARTHQUAKES
 )
 IDS = [lay["id"] for lay in LAYERS]
@@ -398,6 +418,7 @@ TAB_ES = {
     "Administrative units, boundaries and place names.": "Unidades administrativas, límites y topónimos.",
     "Transport": "Transportes",
     "Roads, streets and railways.": "Carreteras, calles y ferrocarriles.",
+    "The ways to Santiago, by region (IGN and FEAACS).": "Los caminos a Santiago, por zonas (IGN y FEAACS).",
     "Land cover": "Ocupación del suelo",
     "Land cover and land use: SIOSE and CORINE Land Cover.": "Cubierta y usos del suelo: SIOSE y CORINE Land Cover.",
     "Forest Map": "Mapa Forestal",
@@ -454,6 +475,7 @@ TAB = {
                 menu("Historical maps", "history", "First editions of the National Topographic Map and its drafts.", ids(OLD_MAPS), "small"),
                 menu("Boundaries and names", "label", "Administrative units, boundaries and place names.", ids(BOUNDARIES), "small"),
                 menu("Transport", "line_layer", "Roads, streets and railways.", ids(TRANSPORT), "small"),
+                menu("Camino de Santiago", "line_layer", "The ways to Santiago, by region (IGN and FEAACS).", ids(WAYS), "small"),
             ],
         },
         {

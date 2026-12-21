@@ -337,6 +337,83 @@
       "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
     },
     {
+      "id": "camino-frances",
+      "label": "Camino Francés",
+      "help": "Stages of the Camino de Santiago gathered by its Spanish federation (FEAACS). An aid for walkers, not a definitive route.",
+      "icon": "line_layer",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "caminos-norte",
+      "label": "Caminos del Norte",
+      "help": "Stages of the Camino de Santiago gathered by its Spanish federation (FEAACS). An aid for walkers, not a definitive route.",
+      "icon": "line_layer",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "caminos-galicia",
+      "label": "Caminos de Galicia",
+      "help": "Stages of the Camino de Santiago gathered by its Spanish federation (FEAACS). An aid for walkers, not a definitive route.",
+      "icon": "line_layer",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "caminos-portugueses",
+      "label": "Caminos Portugueses",
+      "help": "Stages of the Camino de Santiago gathered by its Spanish federation (FEAACS). An aid for walkers, not a definitive route.",
+      "icon": "line_layer",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "caminos-centro",
+      "label": "Caminos del Centro",
+      "help": "Stages of the Camino de Santiago gathered by its Spanish federation (FEAACS). An aid for walkers, not a definitive route.",
+      "icon": "line_layer",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "caminos-andaluces",
+      "label": "Caminos Andaluces",
+      "help": "Stages of the Camino de Santiago gathered by its Spanish federation (FEAACS). An aid for walkers, not a definitive route.",
+      "icon": "line_layer",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "caminos-sureste",
+      "label": "Caminos del Sureste",
+      "help": "Stages of the Camino de Santiago gathered by its Spanish federation (FEAACS). An aid for walkers, not a definitive route.",
+      "icon": "line_layer",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "caminos-este",
+      "label": "Caminos del Este",
+      "help": "Stages of the Camino de Santiago gathered by its Spanish federation (FEAACS). An aid for walkers, not a definitive route.",
+      "icon": "line_layer",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "caminos-nordeste",
+      "label": "Caminos del Nordeste",
+      "help": "Stages of the Camino de Santiago gathered by its Spanish federation (FEAACS). An aid for walkers, not a definitive route.",
+      "icon": "line_layer",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "caminos-insulares",
+      "label": "Caminos Insulares",
+      "help": "Stages of the Camino de Santiago gathered by its Spanish federation (FEAACS). An aid for walkers, not a definitive route.",
+      "icon": "line_layer",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "caminos-francia",
+      "label": "Caminos en Francia",
+      "help": "Stages of the Camino de Santiago gathered by its Spanish federation (FEAACS). An aid for walkers, not a definitive route.",
+      "icon": "line_layer",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
       "id": "cubierta-terrestre",
       "label": "Cubierta terrestre",
       "help": "Land cover: CORINE Land Cover 2018 at small scales, SIOSE 2014 from 1:50,000 and high-resolution SIOSE 2017 from 1:10,000.",
@@ -723,6 +800,25 @@
               "red-ferroviaria"
             ],
             "layout": "small"
+          },
+          {
+            "menu": "Camino de Santiago",
+            "icon": "line_layer",
+            "help": "The ways to Santiago, by region (IGN and FEAACS).",
+            "items": [
+              "camino-frances",
+              "caminos-norte",
+              "caminos-galicia",
+              "caminos-portugueses",
+              "caminos-centro",
+              "caminos-andaluces",
+              "caminos-sureste",
+              "caminos-este",
+              "caminos-nordeste",
+              "caminos-insulares",
+              "caminos-francia"
+            ],
+            "layout": "small"
           }
         ]
       },
@@ -869,6 +965,7 @@
       "Place names from the IGN's Basic Gazetteer of Spain (NGBE).": "Topónimos del Nomenclátor Geográfico Básico de España (NGBE) del IGN.",
       "Roads, city streets and tracks of the National Cartographic System.": "Las carreteras, las calles y los caminos del Sistema Cartográfico Nacional.",
       "Railway, metro and tram lines of the National Cartographic System.": "Las líneas de tren, metro y tranvía del Sistema Cartográfico Nacional.",
+      "Stages of the Camino de Santiago gathered by its Spanish federation (FEAACS). An aid for walkers, not a definitive route.": "Las etapas del Camino de Santiago que reúne la FEAACS. Son una ayuda a la marcha, no un trazado definitivo.",
       "Land cover: CORINE Land Cover 2018 at small scales, SIOSE 2014 from 1:50,000 and high-resolution SIOSE 2017 from 1:10,000.": "Cubierta terrestre: CORINE Land Cover 2018 a escalas pequeñas, SIOSE 2014 desde 1:50.000 y SIOSE de Alta Resolución 2017 desde 1:10.000.",
       "Land use in the HILUCS classes, from the same CORINE and SIOSE data by scale.": "Usos del suelo en las clases HILUCS, de los mismos datos CORINE y SIOSE según la escala.",
       "CORINE Land Cover of that year in Spain. The service draws it from about 1:350,000.": "CORINE Land Cover de ese año en España. El servicio la dibuja desde 1:350.000 aprox.",
@@ -919,6 +1016,7 @@
       "Administrative units, boundaries and place names.": "Unidades administrativas, límites y topónimos.",
       "Transport": "Transportes",
       "Roads, streets and railways.": "Carreteras, calles y ferrocarriles.",
+      "The ways to Santiago, by region (IGN and FEAACS).": "Los caminos a Santiago, por zonas (IGN y FEAACS).",
       "Land cover": "Ocupación del suelo",
       "Land cover and land use: SIOSE and CORINE Land Cover.": "Cubierta y usos del suelo: SIOSE y CORINE Land Cover.",
       "Forest Map": "Mapa Forestal",
