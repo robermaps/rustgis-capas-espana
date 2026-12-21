@@ -323,6 +323,20 @@
       "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
     },
     {
+      "id": "red-viaria",
+      "label": "Red viaria",
+      "help": "Roads, city streets and tracks of the National Cartographic System.",
+      "icon": "line_layer",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "red-ferroviaria",
+      "label": "Red ferroviaria",
+      "help": "Railway, metro and tram lines of the National Cartographic System.",
+      "icon": "line_layer",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
       "id": "cubierta-terrestre",
       "label": "Cubierta terrestre",
       "help": "Land cover: CORINE Land Cover 2018 at small scales, SIOSE 2014 from 1:50,000 and high-resolution SIOSE 2017 from 1:10,000.",
@@ -664,6 +678,16 @@
               "nombres-geograficos"
             ],
             "layout": "small"
+          },
+          {
+            "menu": "Transport",
+            "icon": "line_layer",
+            "help": "Roads, streets and railways.",
+            "items": [
+              "red-viaria",
+              "red-ferroviaria"
+            ],
+            "layout": "small"
           }
         ]
       },
@@ -796,6 +820,8 @@
       "Municipalities, provinces and autonomous communities, from the IGN's register of boundary lines.": "Municipios, provincias y comunidades autónomas, del registro de líneas límite del IGN.",
       "Administrative boundary lines.": "Las líneas límite administrativas.",
       "Place names from the IGN's Basic Gazetteer of Spain (NGBE).": "Topónimos del Nomenclátor Geográfico Básico de España (NGBE) del IGN.",
+      "Roads, city streets and tracks of the National Cartographic System.": "Las carreteras, las calles y los caminos del Sistema Cartográfico Nacional.",
+      "Railway, metro and tram lines of the National Cartographic System.": "Las líneas de tren, metro y tranvía del Sistema Cartográfico Nacional.",
       "Land cover: CORINE Land Cover 2018 at small scales, SIOSE 2014 from 1:50,000 and high-resolution SIOSE 2017 from 1:10,000.": "Cubierta terrestre: CORINE Land Cover 2018 a escalas pequeñas, SIOSE 2014 desde 1:50.000 y SIOSE de Alta Resolución 2017 desde 1:10.000.",
       "Land use in the HILUCS classes, from the same CORINE and SIOSE data by scale.": "Usos del suelo en las clases HILUCS, de los mismos datos CORINE y SIOSE según la escala.",
       "CORINE Land Cover of that year in Spain. The service draws it from about 1:350,000.": "CORINE Land Cover de ese año en España. El servicio la dibuja desde 1:350.000 aprox.",
@@ -839,6 +865,8 @@
       "First editions of the National Topographic Map and its drafts.": "Primeras ediciones del Mapa Topográfico Nacional y sus minutas.",
       "Boundaries and names": "Límites y nombres",
       "Administrative units, boundaries and place names.": "Unidades administrativas, límites y topónimos.",
+      "Transport": "Transportes",
+      "Roads, streets and railways.": "Carreteras, calles y ferrocarriles.",
       "Land cover": "Ocupación del suelo",
       "Land cover and land use: SIOSE and CORINE Land Cover.": "Cubierta y usos del suelo: SIOSE y CORINE Land Cover.",
       "Forest Map": "Mapa Forestal",

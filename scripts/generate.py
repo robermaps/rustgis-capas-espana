@@ -47,6 +47,7 @@ DESCRIPTION_ES = (
 # Credits: who the data is from, said when a layer is added (service.add can't give the layer a
 # credit line of its own).
 IGN = "© Instituto Geográfico Nacional de España (CC BY 4.0)"
+SCNE = "© Sistema Cartográfico Nacional (CC BY 4.0 scne.es)"
 PNOA = "PNOA cedido por © Instituto Geográfico Nacional de España (CC BY 4.0)"
 LAND = "© Instituto Geográfico Nacional de España (CC BY 4.0); CORINE Land Cover © Unión Europea, Copernicus"
 MITECO = "© Ministerio para la Transición Ecológica y el Reto Demográfico"
@@ -73,6 +74,7 @@ SERVICES = {
     "unidades": ("wms", "https://www.ign.es/wms-inspire/unidades-administrativas", IGN, None),
     "ngbe": ("wms", "https://www.ign.es/wms-inspire/ngbe", IGN, None),
     "hidrografia": ("wms", "https://servicios.idee.es/wms-inspire/hidrografia", IGN, None),
+    "transportes": ("wms", "https://servicios.idee.es/wms-inspire/transportes", SCNE, None),
     "ocupacion": ("wms", "https://servicios.idee.es/wms-inspire/ocupacion-suelo", LAND, None),
     "ocupacion-historico": ("wms", "https://servicios.idee.es/wms-inspire/ocupacion-suelo-historico", LAND, None),
     "mfe": ("wms", "https://iepnb.gob.es/geoserver/foto_fija_mfe/wms", MITECO, "https://iepnb.gob.es/geoserver/foto_fija_mfe/"),
@@ -232,6 +234,14 @@ BOUNDARIES = [
           "Place names from the IGN's Basic Gazetteer of Spain (NGBE).",
           "Topónimos del Nomenclátor Geográfico Básico de España (NGBE) del IGN.", TOWN),
 ]
+TRANSPORT = [
+    layer("red-viaria", "transportes", "TN.RoadTransportNetwork.RoadLink", "Red viaria", "line_layer",
+          "Roads, city streets and tracks of the National Cartographic System.",
+          "Las carreteras, las calles y los caminos del Sistema Cartográfico Nacional.", TOWN),
+    layer("red-ferroviaria", "transportes", "TN.RailTransportNetwork.RailwayLink", "Red ferroviaria", "line_layer",
+          "Railway, metro and tram lines of the National Cartographic System.",
+          "Las líneas de tren, metro y tranvía del Sistema Cartográfico Nacional.", TOWN),
+]
 LAND_COVER = [
     layer("cubierta-terrestre", "ocupacion", "LC.LandCoverSurfaces", "Cubierta terrestre", "polygon_layer",
           "Land cover: CORINE Land Cover 2018 at small scales, SIOSE 2014 from 1:50,000 and high-resolution SIOSE 2017 from 1:10,000.",
@@ -339,7 +349,7 @@ GEOLOGY = [
 ]
 
 LAYERS = (
-    [PNOA_LATEST, MTN] + PNOA_YEARS + FLIGHTS + IGN_BASE + RELIEF + OLD_MAPS + BOUNDARIES + LAND_COVER + CORINE
+    [PNOA_LATEST, MTN] + PNOA_YEARS + FLIGHTS + IGN_BASE + RELIEF + OLD_MAPS + BOUNDARIES + TRANSPORT + LAND_COVER + CORINE
     + SIOSE + FOREST + PROTECTED + WATER + CADASTRE + SIGPAC + GEOLOGY
 )
 IDS = [lay["id"] for lay in LAYERS]
@@ -368,6 +378,8 @@ TAB_ES = {
     "First editions of the National Topographic Map and its drafts.": "Primeras ediciones del Mapa Topográfico Nacional y sus minutas.",
     "Boundaries and names": "Límites y nombres",
     "Administrative units, boundaries and place names.": "Unidades administrativas, límites y topónimos.",
+    "Transport": "Transportes",
+    "Roads, streets and railways.": "Carreteras, calles y ferrocarriles.",
     "Land cover": "Ocupación del suelo",
     "Land cover and land use: SIOSE and CORINE Land Cover.": "Cubierta y usos del suelo: SIOSE y CORINE Land Cover.",
     "Forest Map": "Mapa Forestal",
@@ -421,6 +433,7 @@ TAB = {
                 menu("Relief", "relief", "Hillshade, terrain model, contours and LiDAR.", ids(RELIEF), "small"),
                 menu("Historical maps", "history", "First editions of the National Topographic Map and its drafts.", ids(OLD_MAPS), "small"),
                 menu("Boundaries and names", "label", "Administrative units, boundaries and place names.", ids(BOUNDARIES), "small"),
+                menu("Transport", "line_layer", "Roads, streets and railways.", ids(TRANSPORT), "small"),
             ],
         },
         {

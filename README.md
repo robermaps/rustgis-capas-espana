@@ -111,6 +111,8 @@ redistribuye datos: RustGIS pide las imágenes a cada servicio mientras miras el
 | Límites y nombres | Unidades administrativas | `AU.AdministrativeUnit` | https://www.ign.es/wms-inspire/unidades-administrativas |
 | Límites y nombres | Límites administrativos | `AU.AdministrativeBoundary` | https://www.ign.es/wms-inspire/unidades-administrativas |
 | Límites y nombres | Nombres geográficos (NGBE) | `GN.GeographicalNames` | https://www.ign.es/wms-inspire/ngbe |
+| Transportes | Red viaria | `TN.RoadTransportNetwork.RoadLink` | https://servicios.idee.es/wms-inspire/transportes |
+| Transportes | Red ferroviaria | `TN.RailTransportNetwork.RailwayLink` | https://servicios.idee.es/wms-inspire/transportes |
 
 ### Suelo y medio ambiente
 

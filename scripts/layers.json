@@ -660,6 +660,36 @@
     "minZoom": 0
   },
   {
+    "id": "red-viaria",
+    "type": "wms",
+    "url": "https://servicios.idee.es/wms-inspire/transportes",
+    "prefix": "https://servicios.idee.es/wms-inspire/transportes",
+    "layer": "TN.RoadTransportNetwork.RoadLink",
+    "title": "Red viaria",
+    "view": [
+      -3.8,
+      40.36,
+      -3.6,
+      40.49
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "red-ferroviaria",
+    "type": "wms",
+    "url": "https://servicios.idee.es/wms-inspire/transportes",
+    "prefix": "https://servicios.idee.es/wms-inspire/transportes",
+    "layer": "TN.RailTransportNetwork.RailwayLink",
+    "title": "Red ferroviaria",
+    "view": [
+      -3.8,
+      40.36,
+      -3.6,
+      40.49
+    ],
+    "minZoom": 0
+  },
+  {
     "id": "cubierta-terrestre",
     "type": "wms",
     "url": "https://servicios.idee.es/wms-inspire/ocupacion-suelo",
