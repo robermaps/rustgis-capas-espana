@@ -880,6 +880,7 @@
       },
       {
         "label": "Land and environment",
+        "layout": "small",
         "items": [
           {
             "menu": "Land cover",
@@ -941,6 +942,7 @@
       },
       {
         "label": "Cadastre, SIGPAC and geology",
+        "layout": "small",
         "items": [
           {
             "menu": "Cadastre",
@@ -986,6 +988,7 @@
       },
       {
         "label": "Manage",
+        "layout": "small",
         "items": [
           "clear"
         ]

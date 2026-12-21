@@ -508,6 +508,7 @@ TAB = {
         },
         {
             "label": "Land and environment",
+            "layout": "small",
             "items": [
                 menu("Land cover", "polygon_layer", "Land cover and land use: SIOSE and CORINE Land Cover.",
                      ids(LAND_COVER) + ids(CORINE) + ids(SIOSE)),
@@ -518,6 +519,8 @@ TAB = {
         },
         {
             "label": "Cadastre, SIGPAC and geology",
+            # Small, as the two groups before it and "Manage", or the tab is wider than a 1440-pixel window.
+            "layout": "small",
             "items": [
                 menu("Cadastre", "polygon_layer", "Cadastral parcels, buildings, addresses and zoning.", ids(CADASTRE)),
                 menu("SIGPAC", "polygon_layer", "Agricultural parcels and declared crops (FEGA).", ids(SIGPAC)),
@@ -525,7 +528,7 @@ TAB = {
                 menu("Earthquakes", "point_layer", "Recent and catalogued earthquakes and seismic hazard (IGN).", ids(EARTHQUAKES)),
             ],
         },
-        {"label": "Manage", "items": ["clear"]},
+        {"label": "Manage", "layout": "small", "items": ["clear"]},
     ],
 }
 
