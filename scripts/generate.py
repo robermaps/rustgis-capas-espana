@@ -86,6 +86,7 @@ SERVICES = {
     "inundacion": ("wms", "https://servicios.idee.es/wms-inspire/riesgos-naturales/inundaciones", MITECO, None),
     "catastro": ("wms", "https://ovc.catastro.meh.es/cartografia/INSPIRE/spadgcwms.aspx", CATASTRO, None),
     "sigpac": ("wms", "https://sigpac-hubcloud.es/wms", FEGA, None),
+    "geofisica": ("wms", "https://www.ign.es/wms-inspire/geofisica", IGN, None),
     "igme-1m": ("wms", IGME_WMS.format("IGME_Geologico_1M"), IGME, None),
     "igme-magna": ("wms", IGME_WMS.format("IGME_MAGNA_50"), IGME, None),
     "igme-geode": ("wms", IGME_WMS.format("IGME_Geode_50"), IGME, None),
@@ -100,6 +101,7 @@ FARM = [-3.612, 40.503, -3.602, 40.509]  # farmland north of Madrid, about 1:3,0
 MANCHA = [-2.105, 39.197, -2.095, 39.203]  # farmland in La Mancha, with CAP declarations, about 1:3,000
 EBRO = [-0.95, 41.63, -0.83, 41.70]  # the Ebro at Zaragoza
 COAST = [-0.345, 39.31, -0.285, 39.35]  # the beaches south of Valencia
+GRANADA = [-4.60, 36.70, -2.80, 37.70]  # the province with the most earthquakes
 # Where a PNOA year was flown (each covers part of Spain), as service probes found it; Madrid otherwise.
 BARCELONA = [2.155, 41.38, 2.185, 41.40]
 SEVILLA = [-6.0, 37.38, -5.97, 37.40]
@@ -335,6 +337,17 @@ SIGPAC = [
           "Los cultivos declarados en las solicitudes de ayudas de la PAC de la última campaña (FEGA). Se dibujan desde 1:12.000 aprox.",
           MANCHA, title="SIGPAC: cultivo declarado", min_zoom=SIGPAC_MIN_ZOOM),
 ]
+EARTHQUAKES = [
+    layer("terremotos-ultimo-ano", "geofisica", "Ultimos365dias", "Terremotos últimos 365 días", "point_layer",
+          "Earthquakes of the last 365 days, of magnitude 1.5 or more, or smaller ones that were felt.",
+          "Los terremotos de los últimos 365 días, de magnitud 1,5 o más, o menores si se sintieron.", GRANADA),
+    layer("terremotos-catalogo", "geofisica", "NZ.ObservedEvent", "Catálogo de terremotos", "point_layer",
+          "The IGN's earthquake catalogue, from 1370 to today. It is slow to draw for the whole country.",
+          "El catálogo de terremotos del IGN, desde 1370 hasta hoy. Tarda en dibujarse para todo el país.", GRANADA),
+    layer("peligrosidad-sismica", "geofisica", "HazardArea2015.PGA475_p", "Peligrosidad sísmica 2015 (PGA 475)", "polygon_layer",
+          "Seismic hazard map of 2015: peak ground acceleration (PGA) for a 475-year return period.",
+          "Mapa de peligrosidad sísmica de 2015: aceleración máxima del suelo (PGA) para un periodo de retorno de 475 años.", GRANADA),
+]
 GEOLOGY = [
     layer("mapa-geologico-1m", "igme-1m", "0", "Mapa geológico 1:1.000.000", "polygon_layer",
           "The geological map of Spain at 1:1,000,000: lithologies (IGME).",
@@ -350,7 +363,7 @@ GEOLOGY = [
 
 LAYERS = (
     [PNOA_LATEST, MTN] + PNOA_YEARS + FLIGHTS + IGN_BASE + RELIEF + OLD_MAPS + BOUNDARIES + TRANSPORT + LAND_COVER + CORINE
-    + SIOSE + FOREST + PROTECTED + WATER + CADASTRE + SIGPAC + GEOLOGY
+    + SIOSE + FOREST + PROTECTED + WATER + CADASTRE + SIGPAC + GEOLOGY + EARTHQUAKES
 )
 IDS = [lay["id"] for lay in LAYERS]
 
@@ -393,6 +406,8 @@ TAB_ES = {
     "Agricultural parcels and declared crops (FEGA).": "Recintos agrícolas y cultivos declarados (FEGA).",
     "Geology": "Geología",
     "The IGME's geological maps.": "Los mapas geológicos del IGME.",
+    "Earthquakes": "Terremotos",
+    "Recent and catalogued earthquakes and seismic hazard (IGN).": "Terremotos recientes y catalogados y peligrosidad sísmica (IGN).",
 }
 
 # The messages src/lib.rs words with `req.tr`, English: Spanish.
@@ -452,6 +467,7 @@ TAB = {
                 menu("Cadastre", "polygon_layer", "Cadastral parcels, buildings, addresses and zoning.", ids(CADASTRE)),
                 menu("SIGPAC", "polygon_layer", "Agricultural parcels and declared crops (FEGA).", ids(SIGPAC)),
                 menu("Geology", "polygon_layer", "The IGME's geological maps.", ids(GEOLOGY)),
+                menu("Earthquakes", "point_layer", "Recent and catalogued earthquakes and seismic hazard (IGN).", ids(EARTHQUAKES)),
             ],
         },
         {"label": "Manage", "items": ["clear"]},

@@ -582,6 +582,27 @@
       "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
     },
     {
+      "id": "terremotos-ultimo-ano",
+      "label": "Terremotos últimos 365 días",
+      "help": "Earthquakes of the last 365 days, of magnitude 1.5 or more, or smaller ones that were felt.",
+      "icon": "point_layer",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "terremotos-catalogo",
+      "label": "Catálogo de terremotos",
+      "help": "The IGN's earthquake catalogue, from 1370 to today. It is slow to draw for the whole country.",
+      "icon": "point_layer",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "peligrosidad-sismica",
+      "label": "Peligrosidad sísmica 2015 (PGA 475)",
+      "help": "Seismic hazard map of 2015: peak ground acceleration (PGA) for a 475-year return period.",
+      "icon": "polygon_layer",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
       "id": "clear",
       "label": "Remove Spain Layers",
       "icon": "delete",
@@ -782,6 +803,16 @@
               "magna-50",
               "geode-50"
             ]
+          },
+          {
+            "menu": "Earthquakes",
+            "icon": "point_layer",
+            "help": "Recent and catalogued earthquakes and seismic hazard (IGN).",
+            "items": [
+              "terremotos-ultimo-ano",
+              "terremotos-catalogo",
+              "peligrosidad-sismica"
+            ]
           }
         ]
       },
@@ -850,6 +881,9 @@
       "The geological map of Spain at 1:1,000,000: lithologies (IGME).": "El mapa geológico de España a 1:1.000.000: litologías (IGME).",
       "Lithologies of MAGNA, the 1:50,000 geological map of Spain (IGME).": "Las litologías del MAGNA, el mapa geológico de España a 1:50.000 (IGME).",
       "Geological units of GEODE, the IGME's continuous digital geological map at 1:50,000.": "Las unidades geológicas del GEODE, la cartografía geológica digital continua del IGME a 1:50.000.",
+      "Earthquakes of the last 365 days, of magnitude 1.5 or more, or smaller ones that were felt.": "Los terremotos de los últimos 365 días, de magnitud 1,5 o más, o menores si se sintieron.",
+      "The IGN's earthquake catalogue, from 1370 to today. It is slow to draw for the whole country.": "El catálogo de terremotos del IGN, desde 1370 hasta hoy. Tarda en dibujarse para todo el país.",
+      "Seismic hazard map of 2015: peak ground acceleration (PGA) for a 475-year return period.": "Mapa de peligrosidad sísmica de 2015: aceleración máxima del suelo (PGA) para un periodo de retorno de 475 años.",
       "Remove Spain Layers": "Quitar capas de España",
       "Remove from the map every layer from this plugin's services, including ones added by hand.": "Quita del mapa todas las capas de los servicios de este plugin, también las añadidas a mano.",
       "Spain": "España",
@@ -880,6 +914,8 @@
       "Agricultural parcels and declared crops (FEGA).": "Recintos agrícolas y cultivos declarados (FEGA).",
       "Geology": "Geología",
       "The IGME's geological maps.": "Los mapas geológicos del IGME.",
+      "Earthquakes": "Terremotos",
+      "Recent and catalogued earthquakes and seismic hazard (IGN).": "Terremotos recientes y catalogados y peligrosidad sísmica (IGN).",
       "{name} added. Source: {credit}.": "Añadida: {name}. Fuente: {credit}.",
       "It shows from about 1:{scale}: zoom in to see it.": "Se ve desde 1:{scale} aprox.: acerca el mapa para verla.",
       "Couldn't add {name}: {error}": "No se pudo añadir {name}: {error}",

@@ -158,6 +158,9 @@ redistribuye datos: RustGIS pide las imágenes a cada servicio mientras miras el
 | Geología | Mapa geológico 1:1.000.000 | `0` | https://mapas.igme.es/gis/services/Cartografia_Geologica/IGME_Geologico_1M/MapServer/WMSServer |
 | Geología | MAGNA 50: litologías | `0` | https://mapas.igme.es/gis/services/Cartografia_Geologica/IGME_MAGNA_50/MapServer/WMSServer |
 | Geología | GEODE: unidades geológicas | `1` | https://mapas.igme.es/gis/services/Cartografia_Geologica/IGME_Geode_50/MapServer/WMSServer |
+| Terremotos | Terremotos últimos 365 días | `Ultimos365dias` | https://www.ign.es/wms-inspire/geofisica |
+| Terremotos | Catálogo de terremotos | `NZ.ObservedEvent` | https://www.ign.es/wms-inspire/geofisica |
+| Terremotos | Peligrosidad sísmica 2015 (PGA 475) | `HazardArea2015.PGA475_p` | https://www.ign.es/wms-inspire/geofisica |
 
 <!-- /capas -->
 

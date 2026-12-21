@@ -1213,5 +1213,50 @@
       40.49
     ],
     "minZoom": 0
+  },
+  {
+    "id": "terremotos-ultimo-ano",
+    "type": "wms",
+    "url": "https://www.ign.es/wms-inspire/geofisica",
+    "prefix": "https://www.ign.es/wms-inspire/geofisica",
+    "layer": "Ultimos365dias",
+    "title": "Terremotos últimos 365 días",
+    "view": [
+      -4.6,
+      36.7,
+      -2.8,
+      37.7
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "terremotos-catalogo",
+    "type": "wms",
+    "url": "https://www.ign.es/wms-inspire/geofisica",
+    "prefix": "https://www.ign.es/wms-inspire/geofisica",
+    "layer": "NZ.ObservedEvent",
+    "title": "Catálogo de terremotos",
+    "view": [
+      -4.6,
+      36.7,
+      -2.8,
+      37.7
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "peligrosidad-sismica",
+    "type": "wms",
+    "url": "https://www.ign.es/wms-inspire/geofisica",
+    "prefix": "https://www.ign.es/wms-inspire/geofisica",
+    "layer": "HazardArea2015.PGA475_p",
+    "title": "Peligrosidad sísmica 2015 (PGA 475)",
+    "view": [
+      -4.6,
+      36.7,
+      -2.8,
+      37.7
+    ],
+    "minZoom": 0
   }
 ]
