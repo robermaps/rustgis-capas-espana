@@ -1101,6 +1101,7 @@
       "Recent and catalogued earthquakes and seismic hazard (IGN).": "Terremotos recientes y catalogados y peligrosidad sísmica (IGN).",
       "{name} added. Source: {credit}.": "Añadida: {name}. Fuente: {credit}.",
       "It shows from about 1:{scale}: zoom in to see it.": "Se ve desde 1:{scale} aprox.: acerca el mapa para verla.",
+      "Zoom in to 1:1,000 or closer before you identify a parcel or a building: from farther out, the reference may be the next one's.": "Acércate a 1:1.000 o más antes de consultar una parcela o un edificio: desde lejos, la referencia puede ser la de al lado.",
       "Couldn't add {name}: {error}": "No se pudo añadir {name}: {error}",
       "Removed one layer of Capas de España.": "Quitada una capa de Capas de España.",
       "Removed {n} layers of Capas de España.": "Quitadas {n} capas de Capas de España.",

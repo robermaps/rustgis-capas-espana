@@ -75,13 +75,27 @@ fn add(req: &Request, layer: &Layer) -> Result<Value, String> {
     };
     let mut text = req.tr(MANIFEST, "{name} added. Source: {credit}.", &[("name", title), ("credit", service.credit)]);
     let index = added["index"].as_u64();
-    if let Some(scale) = index.map(|i| starting_zoom(i, layer.min_zoom)).transpose()?.flatten().and_then(scale_to_see) {
+    if let Some(scale) =
+        index.map(|i| starting_zoom(i, layer.min_zoom)).transpose()?.flatten().and_then(scale_to_see).filter(|s| *s < WHOLE_COUNTRY)
+    {
         text.push(' ');
         text.push_str(&req.tr(MANIFEST, "It shows from about 1:{scale}: zoom in to see it.", &[("scale", &digits(scale, &req.lang))]));
+    }
+    if matches!(layer.id, "catastro-parcelas" | "catastro-edificios") {
+        // RustGIS asks about the point's pixel: at 1:2,500 it can already fall in the next building.
+        text.push(' ');
+        text.push_str(&req.tr(
+            MANIFEST,
+            "Zoom in to 1:1,000 or closer before you identify a parcel or a building: from farther out, the reference may be the next one's.",
+            &[],
+        ));
     }
     host::notify(&text);
     Ok(added)
 }
+
+/// A scale all of Spain fits in: a layer drawn from farther out needs no note.
+const WHOLE_COUNTRY: f64 = 5_000_000.0;
 
 /// What `service.add` answers in the web app, where it reads no capabilities itself.
 const WEB_APP_REFUSAL: &str = "in the web app";
