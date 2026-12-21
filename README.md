@@ -124,6 +124,12 @@ redistribuye datos: RustGIS pide las imágenes a cada servicio mientras miras el
 | Camino de Santiago | Camino de Santiago: Caminos del Nordeste | `caminos_nordeste` | https://www.ign.es/wms-inspire/camino-santiago |
 | Camino de Santiago | Camino de Santiago: Caminos Insulares | `caminos_insulares` | https://www.ign.es/wms-inspire/camino-santiago |
 | Camino de Santiago | Camino de Santiago: Caminos en Francia | `caminos_francia` | https://www.ign.es/wms-inspire/camino-santiago |
+| Cuadrículas y geodesia | Hojas del MTN25 | `cuadricula-mtn25-actual` | https://www.ign.es/wms-inspire/cuadriculas |
+| Cuadrículas y geodesia | Hojas del MTN50 | `cuadricula-mtn50-actual` | https://www.ign.es/wms-inspire/cuadriculas |
+| Cuadrículas y geodesia | Red ERGNSS | `RED_ERGNSS` | https://www.ign.es/wms-inspire/redes-geodesicas |
+| Cuadrículas y geodesia | Red REGENTE | `RED_REGENTE` | https://www.ign.es/wms-inspire/redes-geodesicas |
+| Cuadrículas y geodesia | Red de Orden Inferior (ROI) | `RED_ROI` | https://www.ign.es/wms-inspire/redes-geodesicas |
+| Cuadrículas y geodesia | Red de nivelación (REDNAP) | `RED_NAP` | https://www.ign.es/wms-inspire/redes-geodesicas |
 
 ### Suelo y medio ambiente
 

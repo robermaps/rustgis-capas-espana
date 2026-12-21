@@ -77,6 +77,8 @@ SERVICES = {
     "hidrografia": ("wms", "https://servicios.idee.es/wms-inspire/hidrografia", SCNE, None),
     "transportes": ("wms", "https://servicios.idee.es/wms-inspire/transportes", SCNE, None),
     "camino": ("wms", "https://www.ign.es/wms-inspire/camino-santiago", CAMINO, None),
+    "cuadriculas": ("wms", "https://www.ign.es/wms-inspire/cuadriculas", IGN, None),
+    "geodesia": ("wms", "https://www.ign.es/wms-inspire/redes-geodesicas", IGN, None),
     "ocupacion": ("wms", "https://servicios.idee.es/wms-inspire/ocupacion-suelo", LAND, None),
     "ocupacion-historico": ("wms", "https://servicios.idee.es/wms-inspire/ocupacion-suelo-historico", LAND, None),
     "mfe": ("wms", "https://iepnb.gob.es/geoserver/foto_fija_mfe/wms", MITECO, "https://iepnb.gob.es/geoserver/foto_fija_mfe/"),
@@ -105,6 +107,7 @@ EBRO = [-0.95, 41.63, -0.83, 41.70]  # the Ebro at Zaragoza
 COAST = [-0.345, 39.31, -0.285, 39.35]  # the beaches south of Valencia
 GRANADA = [-4.60, 36.70, -2.80, 37.70]  # the province with the most earthquakes
 DONANA = [-6.60, 36.85, -6.30, 37.10]  # the Guadalquivir marshes
+GALICIA = [-9.40, 41.80, -6.70, 43.80]  # with several GNSS stations
 # Where a PNOA year was flown (each covers part of Spain), as service probes found it; Madrid otherwise.
 BARCELONA = [2.155, 41.38, 2.185, 41.40]
 SEVILLA = [-6.0, 37.38, -5.97, 37.40]
@@ -265,6 +268,28 @@ WAYS = [
         ("caminos-francia", "caminos_francia", "Caminos en Francia", [-1.45, 43.00, -1.05, 43.30]),
     )
 ]
+GRIDS = [
+    layer("hojas-mtn25", "cuadriculas", "cuadricula-mtn25-actual", "Hojas del MTN25", "graticule",
+          "The current sheets of the 1:25,000 National Topographic Map, with their numbers; Identify gives their names.",
+          "Las hojas actuales del Mapa Topográfico Nacional 1:25.000, con su número; Identificar da su nombre.", REGION),
+    layer("hojas-mtn50", "cuadriculas", "cuadricula-mtn50-actual", "Hojas del MTN50", "graticule",
+          "The current sheets of the 1:50,000 National Topographic Map, with their numbers; Identify gives their names.",
+          "Las hojas actuales del Mapa Topográfico Nacional 1:50.000, con su número; Identificar da su nombre.", REGION),
+]
+GEODESY = [
+    layer("red-ergnss", "geodesia", "RED_ERGNSS", "Red ERGNSS", "point_layer",
+          "The IGN's permanent GNSS reference stations.",
+          "Las estaciones permanentes de referencia GNSS del IGN.", GALICIA),
+    layer("red-regente", "geodesia", "RED_REGENTE", "Red REGENTE", "point_layer",
+          "The national geodetic network by space techniques (REGENTE).",
+          "La Red Geodésica Nacional por Técnicas Espaciales (REGENTE).", REGION),
+    layer("red-roi", "geodesia", "RED_ROI", "Red de Orden Inferior (ROI)", "point_layer",
+          "The lower-order geodetic network: the triangulation pillars.",
+          "La Red de Orden Inferior: los vértices geodésicos.", REGION),
+    layer("red-rednap", "geodesia", "RED_NAP", "Red de nivelación (REDNAP)", "line_layer",
+          "The high-precision levelling network (REDNAP).",
+          "La Red Española de Nivelación de Alta Precisión (REDNAP).", REGION),
+]
 LAND_COVER = [
     layer("cubierta-terrestre", "ocupacion", "LC.LandCoverSurfaces", "Cubierta terrestre", "polygon_layer",
           "Land cover: CORINE Land Cover 2018 at small scales, SIOSE 2014 from 1:50,000 and high-resolution SIOSE 2017 from 1:10,000.",
@@ -387,7 +412,7 @@ GEOLOGY = [
 ]
 
 LAYERS = (
-    [PNOA_LATEST, MTN] + PNOA_YEARS + FLIGHTS + IGN_BASE + RELIEF + OLD_MAPS + BOUNDARIES + TRANSPORT + WAYS + LAND_COVER + CORINE
+    [PNOA_LATEST, MTN] + PNOA_YEARS + FLIGHTS + IGN_BASE + RELIEF + OLD_MAPS + BOUNDARIES + TRANSPORT + WAYS + GRIDS + GEODESY + LAND_COVER + CORINE
     + SIOSE + FOREST + PROTECTED + WATER + CADASTRE + SIGPAC + GEOLOGY + EARTHQUAKES
 )
 IDS = [lay["id"] for lay in LAYERS]
@@ -419,6 +444,8 @@ TAB_ES = {
     "Transport": "Transportes",
     "Roads, streets and railways.": "Carreteras, calles y ferrocarriles.",
     "The ways to Santiago, by region (IGN and FEAACS).": "Los caminos a Santiago, por zonas (IGN y FEAACS).",
+    "Grids and geodesy": "Cuadrículas y geodesia",
+    "Sheets of the National Topographic Map and geodetic networks.": "Hojas del Mapa Topográfico Nacional y redes geodésicas.",
     "Land cover": "Ocupación del suelo",
     "Land cover and land use: SIOSE and CORINE Land Cover.": "Cubierta y usos del suelo: SIOSE y CORINE Land Cover.",
     "Forest Map": "Mapa Forestal",
@@ -476,6 +503,7 @@ TAB = {
                 menu("Boundaries and names", "label", "Administrative units, boundaries and place names.", ids(BOUNDARIES), "small"),
                 menu("Transport", "line_layer", "Roads, streets and railways.", ids(TRANSPORT), "small"),
                 menu("Camino de Santiago", "line_layer", "The ways to Santiago, by region (IGN and FEAACS).", ids(WAYS), "small"),
+                menu("Grids and geodesy", "graticule", "Sheets of the National Topographic Map and geodetic networks.", ids(GRIDS) + ids(GEODESY), "small"),
             ],
         },
         {

@@ -414,6 +414,48 @@
       "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
     },
     {
+      "id": "hojas-mtn25",
+      "label": "Hojas del MTN25",
+      "help": "The current sheets of the 1:25,000 National Topographic Map, with their numbers; Identify gives their names.",
+      "icon": "graticule",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "hojas-mtn50",
+      "label": "Hojas del MTN50",
+      "help": "The current sheets of the 1:50,000 National Topographic Map, with their numbers; Identify gives their names.",
+      "icon": "graticule",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "red-ergnss",
+      "label": "Red ERGNSS",
+      "help": "The IGN's permanent GNSS reference stations.",
+      "icon": "point_layer",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "red-regente",
+      "label": "Red REGENTE",
+      "help": "The national geodetic network by space techniques (REGENTE).",
+      "icon": "point_layer",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "red-roi",
+      "label": "Red de Orden Inferior (ROI)",
+      "help": "The lower-order geodetic network: the triangulation pillars.",
+      "icon": "point_layer",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "red-rednap",
+      "label": "Red de nivelación (REDNAP)",
+      "help": "The high-precision levelling network (REDNAP).",
+      "icon": "line_layer",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
       "id": "cubierta-terrestre",
       "label": "Cubierta terrestre",
       "help": "Land cover: CORINE Land Cover 2018 at small scales, SIOSE 2014 from 1:50,000 and high-resolution SIOSE 2017 from 1:10,000.",
@@ -819,6 +861,20 @@
               "caminos-francia"
             ],
             "layout": "small"
+          },
+          {
+            "menu": "Grids and geodesy",
+            "icon": "graticule",
+            "help": "Sheets of the National Topographic Map and geodetic networks.",
+            "items": [
+              "hojas-mtn25",
+              "hojas-mtn50",
+              "red-ergnss",
+              "red-regente",
+              "red-roi",
+              "red-rednap"
+            ],
+            "layout": "small"
           }
         ]
       },
@@ -966,6 +1022,12 @@
       "Roads, city streets and tracks of the National Cartographic System.": "Las carreteras, las calles y los caminos del Sistema Cartográfico Nacional.",
       "Railway, metro and tram lines of the National Cartographic System.": "Las líneas de tren, metro y tranvía del Sistema Cartográfico Nacional.",
       "Stages of the Camino de Santiago gathered by its Spanish federation (FEAACS). An aid for walkers, not a definitive route.": "Las etapas del Camino de Santiago que reúne la FEAACS. Son una ayuda a la marcha, no un trazado definitivo.",
+      "The current sheets of the 1:25,000 National Topographic Map, with their numbers; Identify gives their names.": "Las hojas actuales del Mapa Topográfico Nacional 1:25.000, con su número; Identificar da su nombre.",
+      "The current sheets of the 1:50,000 National Topographic Map, with their numbers; Identify gives their names.": "Las hojas actuales del Mapa Topográfico Nacional 1:50.000, con su número; Identificar da su nombre.",
+      "The IGN's permanent GNSS reference stations.": "Las estaciones permanentes de referencia GNSS del IGN.",
+      "The national geodetic network by space techniques (REGENTE).": "La Red Geodésica Nacional por Técnicas Espaciales (REGENTE).",
+      "The lower-order geodetic network: the triangulation pillars.": "La Red de Orden Inferior: los vértices geodésicos.",
+      "The high-precision levelling network (REDNAP).": "La Red Española de Nivelación de Alta Precisión (REDNAP).",
       "Land cover: CORINE Land Cover 2018 at small scales, SIOSE 2014 from 1:50,000 and high-resolution SIOSE 2017 from 1:10,000.": "Cubierta terrestre: CORINE Land Cover 2018 a escalas pequeñas, SIOSE 2014 desde 1:50.000 y SIOSE de Alta Resolución 2017 desde 1:10.000.",
       "Land use in the HILUCS classes, from the same CORINE and SIOSE data by scale.": "Usos del suelo en las clases HILUCS, de los mismos datos CORINE y SIOSE según la escala.",
       "CORINE Land Cover of that year in Spain. The service draws it from about 1:350,000.": "CORINE Land Cover de ese año en España. El servicio la dibuja desde 1:350.000 aprox.",
@@ -1017,6 +1079,8 @@
       "Transport": "Transportes",
       "Roads, streets and railways.": "Carreteras, calles y ferrocarriles.",
       "The ways to Santiago, by region (IGN and FEAACS).": "Los caminos a Santiago, por zonas (IGN y FEAACS).",
+      "Grids and geodesy": "Cuadrículas y geodesia",
+      "Sheets of the National Topographic Map and geodetic networks.": "Hojas del Mapa Topográfico Nacional y redes geodésicas.",
       "Land cover": "Ocupación del suelo",
       "Land cover and land use: SIOSE and CORINE Land Cover.": "Cubierta y usos del suelo: SIOSE y CORINE Land Cover.",
       "Forest Map": "Mapa Forestal",

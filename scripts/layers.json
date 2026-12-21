@@ -855,6 +855,96 @@
     "minZoom": 0
   },
   {
+    "id": "hojas-mtn25",
+    "type": "wms",
+    "url": "https://www.ign.es/wms-inspire/cuadriculas",
+    "prefix": "https://www.ign.es/wms-inspire/cuadriculas",
+    "layer": "cuadricula-mtn25-actual",
+    "title": "Hojas del MTN25",
+    "view": [
+      -4.4,
+      40.2,
+      -3.3,
+      40.9
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "hojas-mtn50",
+    "type": "wms",
+    "url": "https://www.ign.es/wms-inspire/cuadriculas",
+    "prefix": "https://www.ign.es/wms-inspire/cuadriculas",
+    "layer": "cuadricula-mtn50-actual",
+    "title": "Hojas del MTN50",
+    "view": [
+      -4.4,
+      40.2,
+      -3.3,
+      40.9
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "red-ergnss",
+    "type": "wms",
+    "url": "https://www.ign.es/wms-inspire/redes-geodesicas",
+    "prefix": "https://www.ign.es/wms-inspire/redes-geodesicas",
+    "layer": "RED_ERGNSS",
+    "title": "Red ERGNSS",
+    "view": [
+      -9.4,
+      41.8,
+      -6.7,
+      43.8
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "red-regente",
+    "type": "wms",
+    "url": "https://www.ign.es/wms-inspire/redes-geodesicas",
+    "prefix": "https://www.ign.es/wms-inspire/redes-geodesicas",
+    "layer": "RED_REGENTE",
+    "title": "Red REGENTE",
+    "view": [
+      -4.4,
+      40.2,
+      -3.3,
+      40.9
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "red-roi",
+    "type": "wms",
+    "url": "https://www.ign.es/wms-inspire/redes-geodesicas",
+    "prefix": "https://www.ign.es/wms-inspire/redes-geodesicas",
+    "layer": "RED_ROI",
+    "title": "Red de Orden Inferior (ROI)",
+    "view": [
+      -4.4,
+      40.2,
+      -3.3,
+      40.9
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "red-rednap",
+    "type": "wms",
+    "url": "https://www.ign.es/wms-inspire/redes-geodesicas",
+    "prefix": "https://www.ign.es/wms-inspire/redes-geodesicas",
+    "layer": "RED_NAP",
+    "title": "Red de nivelación (REDNAP)",
+    "view": [
+      -4.4,
+      40.2,
+      -3.3,
+      40.9
+    ],
+    "minZoom": 0
+  },
+  {
     "id": "cubierta-terrestre",
     "type": "wms",
     "url": "https://servicios.idee.es/wms-inspire/ocupacion-suelo",
