@@ -470,6 +470,41 @@
       "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
     },
     {
+      "id": "inundacion-fluvial-10",
+      "label": "Inundación fluvial T=10 años",
+      "help": "Water depth where rivers flood with a 10-year return period, in the areas of significant flood risk (ARPSI).",
+      "icon": "polygon_layer",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "inundacion-fluvial-100",
+      "label": "Inundación fluvial T=100 años",
+      "help": "Water depth where rivers flood with a 100-year return period, in the areas of significant flood risk (ARPSI).",
+      "icon": "polygon_layer",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "inundacion-fluvial-500",
+      "label": "Inundación fluvial T=500 años",
+      "help": "Water depth where rivers flood with a 500-year return period, in the areas of significant flood risk (ARPSI).",
+      "icon": "polygon_layer",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "inundacion-marina-100",
+      "label": "Inundación marina T=100 años",
+      "help": "Water depth where the sea floods the coast with a 100-year return period, in the areas of significant flood risk (ARPSI).",
+      "icon": "polygon_layer",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "inundacion-marina-500",
+      "label": "Inundación marina T=500 años",
+      "help": "Water depth where the sea floods the coast with a 500-year return period, in the areas of significant flood risk (ARPSI).",
+      "icon": "polygon_layer",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
       "id": "catastro-parcelas",
       "label": "Parcelas catastrales",
       "help": "Cadastral parcels with their references, from the Directorate General for the Cadastre (INSPIRE). Drawn from about 1:24,000.",
@@ -681,7 +716,12 @@
               "masas-agua",
               "zonas-inundables-100",
               "zonas-inundables-500",
-              "zona-flujo-preferente"
+              "zona-flujo-preferente",
+              "inundacion-fluvial-10",
+              "inundacion-fluvial-100",
+              "inundacion-fluvial-500",
+              "inundacion-marina-100",
+              "inundacion-marina-500"
             ]
           }
         ]
@@ -770,6 +810,11 @@
       "Areas rivers flood with a 100-year return period (National Flood Zone Mapping System, SNCZI).": "Zonas que inundan los ríos con un periodo de retorno de 100 años (Sistema Nacional de Cartografía de Zonas Inundables, SNCZI).",
       "Areas rivers flood with a 500-year return period (SNCZI).": "Zonas que inundan los ríos con un periodo de retorno de 500 años (SNCZI).",
       "Rivers' preferential flow zone, where floods run deepest and fastest (SNCZI).": "La zona de flujo preferente de los ríos, donde las avenidas son más profundas y rápidas (SNCZI).",
+      "Water depth where rivers flood with a 10-year return period, in the areas of significant flood risk (ARPSI).": "Calado del agua donde inundan los ríos con un periodo de retorno de 10 años, en las áreas de riesgo significativo (ARPSI).",
+      "Water depth where rivers flood with a 100-year return period, in the areas of significant flood risk (ARPSI).": "Calado del agua donde inundan los ríos con un periodo de retorno de 100 años, en las áreas de riesgo significativo (ARPSI).",
+      "Water depth where rivers flood with a 500-year return period, in the areas of significant flood risk (ARPSI).": "Calado del agua donde inundan los ríos con un periodo de retorno de 500 años, en las áreas de riesgo significativo (ARPSI).",
+      "Water depth where the sea floods the coast with a 100-year return period, in the areas of significant flood risk (ARPSI).": "Calado del agua donde el mar inunda la costa con un periodo de retorno de 100 años, en las áreas de riesgo significativo (ARPSI).",
+      "Water depth where the sea floods the coast with a 500-year return period, in the areas of significant flood risk (ARPSI).": "Calado del agua donde el mar inunda la costa con un periodo de retorno de 500 años, en las áreas de riesgo significativo (ARPSI).",
       "Cadastral parcels with their references, from the Directorate General for the Cadastre (INSPIRE). Drawn from about 1:24,000.": "Las parcelas catastrales con su referencia, de la Dirección General del Catastro (INSPIRE). Se dibujan desde 1:24.000 aprox.",
       "Buildings in the cadastre. Drawn from about 1:24,000.": "Los edificios del catastro. Se dibujan desde 1:24.000 aprox.",
       "Addresses (house numbers) in the cadastre. Drawn from about 1:55,000.": "Las direcciones (números de portal) del catastro. Se dibujan desde 1:55.000 aprox.",

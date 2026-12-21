@@ -81,6 +81,7 @@ SERVICES = {
     "zi-q100": ("wms", ZI_WMS.format("Zi_laminas_q100"), MITECO, ZI_WMS.format("Zi_laminas_q100")[:-3]),
     "zi-q500": ("wms", ZI_WMS.format("Zi_laminas_q500"), MITECO, ZI_WMS.format("Zi_laminas_q500")[:-3]),
     "zi-zfp": ("wms", ZI_WMS.format("ZI_Laminas_ZFP"), MITECO, ZI_WMS.format("ZI_Laminas_ZFP")[:-3]),
+    "inundacion": ("wms", "https://servicios.idee.es/wms-inspire/riesgos-naturales/inundaciones", MITECO, None),
     "catastro": ("wms", "https://ovc.catastro.meh.es/cartografia/INSPIRE/spadgcwms.aspx", CATASTRO, None),
     "sigpac": ("wms", "https://sigpac-hubcloud.es/wms", FEGA, None),
     "igme-1m": ("wms", IGME_WMS.format("IGME_Geologico_1M"), IGME, None),
@@ -95,6 +96,8 @@ REGION = [-4.40, 40.20, -3.30, 40.90]  # the Sierra de Guadarrama to Madrid, abo
 FLOOD = [-0.45, 39.35, -0.30, 39.50]  # the Turia and the Albufera, Valencia
 FARM = [-3.612, 40.503, -3.602, 40.509]  # farmland north of Madrid, about 1:3,000
 MANCHA = [-2.105, 39.197, -2.095, 39.203]  # farmland in La Mancha, with CAP declarations, about 1:3,000
+EBRO = [-0.95, 41.63, -0.83, 41.70]  # the Ebro at Zaragoza
+COAST = [-0.345, 39.31, -0.285, 39.35]  # the beaches south of Valencia
 # Where a PNOA year was flown (each covers part of Spain), as service probes found it; Madrid otherwise.
 BARCELONA = [2.155, 41.38, 2.185, 41.40]
 SEVILLA = [-6.0, 37.38, -5.97, 37.40]
@@ -279,6 +282,21 @@ WATER = [
     layer("zona-flujo-preferente", "zi-zfp", "ZI_Laminas_ZFP", "Zona de flujo preferente", "polygon_layer",
           "Rivers' preferential flow zone, where floods run deepest and fastest (SNCZI).",
           "La zona de flujo preferente de los ríos, donde las avenidas son más profundas y rápidas (SNCZI).", FLOOD),
+    layer("inundacion-fluvial-10", "inundacion", "NZ.Flood.FluvialT10", "Inundación fluvial T=10 años", "polygon_layer",
+          "Water depth where rivers flood with a 10-year return period, in the areas of significant flood risk (ARPSI).",
+          "Calado del agua donde inundan los ríos con un periodo de retorno de 10 años, en las áreas de riesgo significativo (ARPSI).", EBRO),
+    layer("inundacion-fluvial-100", "inundacion", "NZ.Flood.FluvialT100", "Inundación fluvial T=100 años", "polygon_layer",
+          "Water depth where rivers flood with a 100-year return period, in the areas of significant flood risk (ARPSI).",
+          "Calado del agua donde inundan los ríos con un periodo de retorno de 100 años, en las áreas de riesgo significativo (ARPSI).", EBRO),
+    layer("inundacion-fluvial-500", "inundacion", "NZ.Flood.FluvialT500", "Inundación fluvial T=500 años", "polygon_layer",
+          "Water depth where rivers flood with a 500-year return period, in the areas of significant flood risk (ARPSI).",
+          "Calado del agua donde inundan los ríos con un periodo de retorno de 500 años, en las áreas de riesgo significativo (ARPSI).", EBRO),
+    layer("inundacion-marina-100", "inundacion", "NZ.Flood.MarinaT100", "Inundación marina T=100 años", "polygon_layer",
+          "Water depth where the sea floods the coast with a 100-year return period, in the areas of significant flood risk (ARPSI).",
+          "Calado del agua donde el mar inunda la costa con un periodo de retorno de 100 años, en las áreas de riesgo significativo (ARPSI).", COAST),
+    layer("inundacion-marina-500", "inundacion", "NZ.Flood.MarinaT500", "Inundación marina T=500 años", "polygon_layer",
+          "Water depth where the sea floods the coast with a 500-year return period, in the areas of significant flood risk (ARPSI).",
+          "Calado del agua donde el mar inunda la costa con un periodo de retorno de 500 años, en las áreas de riesgo significativo (ARPSI).", COAST),
 ]
 CADASTRE = [
     layer("catastro-parcelas", "catastro", "CP.CadastralParcel", "Parcelas catastrales", "polygon_layer",

@@ -137,6 +137,11 @@ redistribuye datos: RustGIS pide las imágenes a cada servicio mientras miras el
 | Agua | Zonas inundables T=100 años | `Zi_laminas_q100` | https://gis.miteco.gob.es/geoserver/agua/Zi_laminas_q100/wms |
 | Agua | Zonas inundables T=500 años | `Zi_laminas_q500` | https://gis.miteco.gob.es/geoserver/agua/Zi_laminas_q500/wms |
 | Agua | Zona de flujo preferente | `ZI_Laminas_ZFP` | https://gis.miteco.gob.es/geoserver/agua/ZI_Laminas_ZFP/wms |
+| Agua | Inundación fluvial T=10 años | `NZ.Flood.FluvialT10` | https://servicios.idee.es/wms-inspire/riesgos-naturales/inundaciones |
+| Agua | Inundación fluvial T=100 años | `NZ.Flood.FluvialT100` | https://servicios.idee.es/wms-inspire/riesgos-naturales/inundaciones |
+| Agua | Inundación fluvial T=500 años | `NZ.Flood.FluvialT500` | https://servicios.idee.es/wms-inspire/riesgos-naturales/inundaciones |
+| Agua | Inundación marina T=100 años | `NZ.Flood.MarinaT100` | https://servicios.idee.es/wms-inspire/riesgos-naturales/inundaciones |
+| Agua | Inundación marina T=500 años | `NZ.Flood.MarinaT500` | https://servicios.idee.es/wms-inspire/riesgos-naturales/inundaciones |
 
 ### Catastro, SIGPAC y geología
 

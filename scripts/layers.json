@@ -975,6 +975,81 @@
     "minZoom": 0
   },
   {
+    "id": "inundacion-fluvial-10",
+    "type": "wms",
+    "url": "https://servicios.idee.es/wms-inspire/riesgos-naturales/inundaciones",
+    "prefix": "https://servicios.idee.es/wms-inspire/riesgos-naturales/inundaciones",
+    "layer": "NZ.Flood.FluvialT10",
+    "title": "Inundación fluvial T=10 años",
+    "view": [
+      -0.95,
+      41.63,
+      -0.83,
+      41.7
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "inundacion-fluvial-100",
+    "type": "wms",
+    "url": "https://servicios.idee.es/wms-inspire/riesgos-naturales/inundaciones",
+    "prefix": "https://servicios.idee.es/wms-inspire/riesgos-naturales/inundaciones",
+    "layer": "NZ.Flood.FluvialT100",
+    "title": "Inundación fluvial T=100 años",
+    "view": [
+      -0.95,
+      41.63,
+      -0.83,
+      41.7
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "inundacion-fluvial-500",
+    "type": "wms",
+    "url": "https://servicios.idee.es/wms-inspire/riesgos-naturales/inundaciones",
+    "prefix": "https://servicios.idee.es/wms-inspire/riesgos-naturales/inundaciones",
+    "layer": "NZ.Flood.FluvialT500",
+    "title": "Inundación fluvial T=500 años",
+    "view": [
+      -0.95,
+      41.63,
+      -0.83,
+      41.7
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "inundacion-marina-100",
+    "type": "wms",
+    "url": "https://servicios.idee.es/wms-inspire/riesgos-naturales/inundaciones",
+    "prefix": "https://servicios.idee.es/wms-inspire/riesgos-naturales/inundaciones",
+    "layer": "NZ.Flood.MarinaT100",
+    "title": "Inundación marina T=100 años",
+    "view": [
+      -0.345,
+      39.31,
+      -0.285,
+      39.35
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "inundacion-marina-500",
+    "type": "wms",
+    "url": "https://servicios.idee.es/wms-inspire/riesgos-naturales/inundaciones",
+    "prefix": "https://servicios.idee.es/wms-inspire/riesgos-naturales/inundaciones",
+    "layer": "NZ.Flood.MarinaT500",
+    "title": "Inundación marina T=500 años",
+    "view": [
+      -0.345,
+      39.31,
+      -0.285,
+      39.35
+    ],
+    "minZoom": 0
+  },
+  {
     "id": "catastro-parcelas",
     "type": "wms",
     "url": "https://ovc.catastro.meh.es/cartografia/INSPIRE/spadgcwms.aspx",
