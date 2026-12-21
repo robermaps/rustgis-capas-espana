@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 HEADER = {
     "id": "capas-espana",
     "name": "Capas de España",
-    "version": "0.2.0",
+    "version": "0.2.1",
     "description": (
         "Spain's main public WMS and WMTS layers on a tab of their own: current and historical PNOA "
         "orthophotos, the National Topographic Map, relief, land cover (SIOSE, CORINE), the Forest Map, "
