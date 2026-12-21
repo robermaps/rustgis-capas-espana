@@ -13,6 +13,9 @@
     "edit",
     "network"
   ],
+  "skills": [
+    "mapas-de-espana"
+  ],
   "commands": [
     {
       "id": "pnoa",

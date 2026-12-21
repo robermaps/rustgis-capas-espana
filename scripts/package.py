@@ -64,20 +64,21 @@ def registry_checks():
     return module
 
 
-def package(manifest: bytes, wasm: bytes, entry: str) -> bytes:
-    """A reproducible .rgplugin: plugin.json and the module at the root of a zip archive.
+def package(manifest: bytes, wasm: bytes, entry: str, skills: dict[str, bytes]) -> bytes:
+    """A reproducible .rgplugin: plugin.json and the module at the root of a zip archive, and the skills.
 
     Args:
         manifest: plugin.json's bytes.
         wasm: The module's bytes.
         entry: The module's file name in the package (plugin.json's `entry`).
+        skills: The skills' files, by their path in the package.
 
     Returns:
         The package's bytes.
     """
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
-        for name, data in (("plugin.json", manifest), (entry, wasm)):
+        for name, data in (("plugin.json", manifest), (entry, wasm), *skills.items()):
             info = zipfile.ZipInfo(name, ZIP_TIME)
             info.compress_type = zipfile.ZIP_DEFLATED
             info.external_attr = 0o644 << 16
@@ -122,7 +123,8 @@ def main() -> int:
     if str(Path.home()).encode() in wasm:
         problems.append(f"the module names this computer's home folder ({Path.home()}): build it with this script, not cargo alone")
     entry = manifest.get("entry", "plugin.wasm")
-    data = package(manifest_bytes, wasm, entry)
+    skills = {path: (ROOT / path).read_bytes() for path in (f"skills/{s}/SKILL.md" for s in manifest.get("skills", []))}
+    data = package(manifest_bytes, wasm, entry, skills)
 
     checks = None if args.offline else registry_checks()
     if checks:
@@ -147,6 +149,9 @@ def main() -> int:
     folder.mkdir()
     (folder / "plugin.json").write_bytes(manifest_bytes)
     (folder / entry).write_bytes(wasm)
+    for path, text in skills.items():
+        (folder / path).parent.mkdir(parents=True)
+        (folder / path).write_bytes(text)
     name = f"{plugin_id}-{version}.rgplugin"
     (DIST / name).write_bytes(data)
     sha = hashlib.sha256(data).hexdigest()

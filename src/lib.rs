@@ -232,6 +232,28 @@ mod tests {
     }
 
     #[test]
+    fn the_skill_names_the_layers_there_are() {
+        let skill = include_str!("../skills/mapas-de-espana/SKILL.md");
+        let list = skill.split("\n## Layers").nth(1).unwrap().split("\n## ").next().unwrap();
+        let mut named = Vec::new();
+        for code in list.split('`').skip(1).step_by(2) {
+            // `corine-1990|2000` stands for corine-1990 and corine-2000.
+            let mut parts = code.split('|');
+            let first = parts.next().unwrap();
+            let stem = first.rfind('-').map_or("", |i| &first[..=i]);
+            named.push(first.to_string());
+            named.extend(parts.map(|p| format!("{stem}{p}")));
+        }
+        for id in &named {
+            assert!(id == "clear" || LAYERS.iter().any(|l| l.id == id), "the skill names {id}, which isn't a layer");
+        }
+        for l in LAYERS {
+            // The PNOA's years are given as a range.
+            assert!(l.id.starts_with("pnoa-20") || named.iter().any(|id| id == l.id), "the skill doesn't name {}", l.id);
+        }
+    }
+
+    #[test]
     fn every_message_has_its_spanish() {
         let manifest: Value = serde_json::from_str(MANIFEST).unwrap();
         let source = include_str!("lib.rs");

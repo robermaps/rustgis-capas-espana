@@ -35,6 +35,8 @@ HEADER = {
     # The version it was tested on: the desktop's `service.add` reading off the frame is needed.
     "minRustgisVersion": "0.11.0",
     "permissions": ["edit", "network"],
+    # What an AI agent needs to know to use the layers: skills/<name>/SKILL.md.
+    "skills": ["mapas-de-espana"],
 }
 
 DESCRIPTION_ES = (
