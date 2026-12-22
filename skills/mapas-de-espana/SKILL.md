@@ -1,6 +1,6 @@
 ---
 name: mapas-de-espana
-description: Official public map layers of Spain, one command each - PNOA aerial photos (today and 1956 to 2024), topographic maps, relief, land cover, forest, protected areas, rivers, flood zones and depths, roads and railways, Camino de Santiago, cadastre (Catastro), farm parcels (SIGPAC), geology and earthquakes. Use for any map of, or question about, a place in Spain.
+description: Official public map layers of Spain, one command each - PNOA aerial photos (today and 1956 to 2024), topographic maps, relief, land cover, forest, protected areas, rivers, groundwater, flood zones and depths, forest fires, roads, railways, airports and ports, drovers' roads, Camino de Santiago, cadastre (Catastro), farm parcels (SIGPAC), postal codes, geology and earthquakes. Use for any map of, or question about, a place in Spain.
 ---
 
 # Maps of Spain
@@ -46,12 +46,13 @@ Zoom in to 1:1,000 or closer first: RustGIS asks about the map's pixel, and zoom
 about another place, without warning. Then run `identify.featureInfo` `{"layer": "<layer name>", "lon", "lat"}`.
 
 - Areas answer anywhere inside them: flood zones, Natura 2000, protected areas, administrative units, geology,
-  wetlands, basins, seismic hazard, map sheets, and `catastro-parcelas` ("not found" usually means a street).
+  wetlands, basins, groundwater, seismic hazard, postal codes, forest ownership, permeability,
+  fires per municipality, map sheets, stations, airports, ports, and `catastro-parcelas` ("not found" usually means a street).
 - `catastro-edificios` answers only on a building's footprint. Off it, it says "Sistema no disponible", which
   is not an outage: draw the buildings, look for the one you want and ask on it.
 - Flood depth comes in metres, as `GRAY_INDEX`. 3.4E38, 0 or any negative value means no depth mapped there: say that, never
   give it as a depth. Near the coast ask about the rivers' flood zones and the sea's: they are separate layers.
-- Lines and points (roads, railways, the Camino, earthquakes, geodesy) answer only on the drawn line or symbol.
+- Lines and points (roads, railways, the Camino, drovers' roads, the coastal domain, faults, earthquakes, geodesy) answer only on the drawn line or symbol.
 - Land cover, forest and SIGPAC may not answer: read the map and its legend, and say so.
 - An empty answer is not proof that nothing is there. Services time out at times: try again once.
 

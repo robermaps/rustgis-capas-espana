@@ -4,8 +4,9 @@ Un plugin de [RustGIS](https://github.com/opengeos/RustGIS) que añade una pesta
 cinta con las principales capas WMS y WMTS públicas de España: ortofotos PNOA actuales e
 históricas, el Mapa Topográfico Nacional, relieve, ocupación del suelo (SIOSE, CORINE), el Mapa
 Forestal, Red Natura 2000, zonas inundables, transportes, el Camino de Santiago, Catastro, SIGPAC,
-geología y terremotos. Los datos son del IGN, el Sistema Cartográfico Nacional, el MITECO, la
-Dirección General del Catastro, el FEGA y el IGME.
+códigos postales, imágenes Sentinel-2, geología, terremotos y más. Los datos son
+del IGN, el Sistema Cartográfico Nacional, el MITECO, la Dirección General del Catastro, el FEGA,
+Puertos del Estado y el IGME.
 
 También está preparado para trabajar con **agentes de IA**: lleva una skill que les enseña a usar
 las capas, dentro de RustGIS o a través de MCP ([más abajo](#con-agentes-de-ia-mcp)).
@@ -48,6 +49,8 @@ que el servicio la dibuja. La capa se llama con su nombre oficial.
 - **PNOA por años y vuelos históricos.** Cada año del PNOA cubre solo las zonas que se volaron ese
   año, y los vuelos interministerial y nacional no cubren toda España: si no ves nada, la zona no
   tiene foto de ese año.
+- **Vías pecuarias.** El servicio no tiene datos en Galicia, Asturias, Baleares ni Canarias, y pocos
+  en Cataluña: que no salga una vía no quiere decir que no la haya.
 
 En un script o en la consola de RustGIS, cada capa es un comando: `plugin:capas-espana/pnoa`,
 `plugin:capas-espana/catastro-parcelas`… Admiten `{"name": "…"}` para darle otro nombre a la capa.
@@ -77,13 +80,15 @@ importante. Ninguna de estas capas sustituye a un certificado oficial.
 | --- | --- |
 | Instituto Geográfico Nacional (IGN/CNIG) | © Instituto Geográfico Nacional de España (CC BY 4.0) |
 | PNOA | PNOA cedido por © Instituto Geográfico Nacional de España (CC BY 4.0) |
-| Sistema Cartográfico Nacional (transportes e hidrografía) | © Sistema Cartográfico Nacional (CC BY 4.0 scne.es) |
+| Sistema Cartográfico Nacional (transportes, hidrografía y códigos postales) | © Sistema Cartográfico Nacional (CC BY 4.0 scne.es) |
+| Sentinel-2 | además: contiene datos Copernicus Sentinel modificados |
+| Puertos del Estado (zona de agua de los puertos) | © Puertos del Estado (CC BY 4.0) |
 | Camino de Santiago | además: etapas: Federación Española de Asociaciones de Amigos del Camino de Santiago (FEAACS) |
 | CORINE Land Cover | además: CORINE Land Cover © Unión Europea, Copernicus |
 | Ministerio para la Transición Ecológica (MITECO) | © Ministerio para la Transición Ecológica y el Reto Demográfico |
 | Dirección General del Catastro | © Dirección General del Catastro |
 | Fondo Español de Garantía Agraria (SIGPAC) | © Fondo Español de Garantía Agraria (FEGA) |
-| Instituto Geológico y Minero de España | © Instituto Geológico y Minero de España (IGME-CSIC) |
+| Instituto Geológico y Minero de España | © CN Instituto Geológico y Minero de España (IGME) |
 
 Las condiciones de uso de cada servicio son las de su organismo. El plugin no guarda ni
 redistribuye datos: RustGIS pide las imágenes a cada servicio mientras miras el mapa.
@@ -290,8 +295,8 @@ MIT. `scripts/package.py`, `scripts/smoke.py` y `.github/workflows/release.yml` 
 **Capas de España** is a RustGIS plugin that adds a **Spain** ribbon tab with Spain's main public
 WMS and WMTS layers: current and historical PNOA orthophotos, the National Topographic Map, relief,
 land cover (SIOSE, CORINE), the Forest Map, Natura 2000, flood zones, transport, the Camino de
-Santiago, the cadastre, SIGPAC, geology and earthquakes. Each
-layer is added as a full service layer (legend, Identify, scale range) under its official Spanish
+Santiago, the cadastre, SIGPAC, postal codes, Sentinel-2 imagery, geology,
+earthquakes and more. Each layer is added as a full service layer (legend, Identify, scale range) under its official Spanish
 name. The plugin's interface is in English and Spanish.
 
 Download the `.rgplugin` from
