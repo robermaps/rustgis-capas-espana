@@ -24,8 +24,8 @@ HEADER = {
     "description": (
         "Spain's main public WMS and WMTS layers on a tab of their own: current and historical PNOA "
         "orthophotos, the National Topographic Map, relief, land cover (SIOSE, CORINE), the Forest Map, "
-        "Natura 2000, flood zones, transport, the Camino de Santiago, the cadastre, SIGPAC, geology and "
-        "earthquakes, from the IGN, MITECO, the Cadastre, FEGA and IGME. With a skill for AI agents."
+        "Natura 2000, flood zones, transport, the Camino de Santiago, the cadastre, SIGPAC, postal "
+        "codes, geology, earthquakes and more, from the IGN, MITECO, the Cadastre, FEGA and IGME. With a skill for AI agents."
     ),
     "author": "robermaps",
     "homepage": "https://github.com/robermaps/rustgis-capas-espana",
@@ -43,7 +43,7 @@ DESCRIPTION_ES = (
     "Las principales capas WMS y WMTS públicas de España en una pestaña propia: ortofotos PNOA actuales "
     "e históricas, el Mapa Topográfico Nacional, relieve, ocupación del suelo (SIOSE, CORINE), el Mapa "
     "Forestal, Red Natura 2000, zonas inundables, transportes, el Camino de Santiago, el Catastro, el SIGPAC, "
-    "geología y terremotos, del IGN, el MITECO, el Catastro, el FEGA y el IGME. Con una skill para agentes de IA."
+    "códigos postales, geología, terremotos y más, del IGN, el MITECO, el Catastro, el FEGA y el IGME. Con una skill para agentes de IA."
 )
 
 # Credits: who the data is from, said when a layer is added (service.add can't give the layer a
@@ -56,9 +56,14 @@ LAND = "© Instituto Geográfico Nacional de España (CC BY 4.0); CORINE Land Co
 MITECO = "© Ministerio para la Transición Ecológica y el Reto Demográfico"
 CATASTRO = "© Dirección General del Catastro"
 FEGA = "© Fondo Español de Garantía Agraria (FEGA)"
-IGME = "© Instituto Geológico y Minero de España (IGME-CSIC)"
+PORTS = "© Puertos del Estado (CC BY 4.0)"
+# Worded as the IGME's reuse terms ask.
+IGME = "© CN Instituto Geológico y Minero de España (IGME)"
+SENTINEL = "© Sistema Cartográfico Nacional (CC BY 4.0 scne.es); contiene datos Copernicus Sentinel modificados"
 
 IGME_WMS = "https://mapas.igme.es/gis/services/Cartografia_Geologica/{}/MapServer/WMSServer"
+IGME_THEMES_WMS = "https://mapas.igme.es/gis/services/{}/MapServer/WMSServer"
+IEPNB_WMS = "https://iepnb.gob.es/geoserver/{}/wms"
 ZI_WMS = "https://gis.miteco.gob.es/geoserver/agua/{}/wms"
 
 # key: (type, capabilities address, credit).
@@ -76,6 +81,7 @@ SERVICES = {
     "ngbe": ("wms", "https://www.ign.es/wms-inspire/ngbe", IGN),
     "hidrografia": ("wms", "https://servicios.idee.es/wms-inspire/hidrografia", SCNE),
     "transportes": ("wms", "https://servicios.idee.es/wms-inspire/transportes", SCNE),
+    "puertos-estado": ("wms", "https://geoserver.puertos.es/wms-inspire/puertos", PORTS),
     "camino": ("wms", "https://www.ign.es/wms-inspire/camino-santiago", CAMINO),
     "cuadriculas": ("wms", "https://www.ign.es/wms-inspire/cuadriculas", IGN),
     "geodesia": ("wms", "https://www.ign.es/wms-inspire/redes-geodesicas", IGN),
@@ -94,6 +100,17 @@ SERVICES = {
     "igme-1m": ("wms", IGME_WMS.format("IGME_Geologico_1M"), IGME),
     "igme-magna": ("wms", IGME_WMS.format("IGME_MAGNA_50"), IGME),
     "igme-geode": ("wms", IGME_WMS.format("IGME_Geode_50"), IGME),
+    "igme-permeabilidad": ("wms", IGME_THEMES_WMS.format("Cartografia_Tematica/IGME_Permeabilidad_200"), IGME),
+    "igme-qafi": ("wms", IGME_THEMES_WMS.format("BasesDatos/IGME_QAFI"), IGME),
+    "sentinel": ("wms", "https://wms-satelites-historicos.idee.es/satelites-historicos", SENTINEL),
+    "cartociudad": ("wms", "https://www.cartociudad.es/wms-inspire/direcciones-ccpp", SCNE),
+    "ramsar": ("wms", IEPNB_WMS.format("convenio_internacional/RAMSAR"), MITECO),
+    "mab": ("wms", IEPNB_WMS.format("convenio_internacional/MAB"), MITECO),
+    "montes": ("wms", IEPNB_WMS.format("propiedad_montes"), MITECO),
+    "vias-pecuarias": ("wms", IEPNB_WMS.format("vias_pecuarias/rgvp_2024"), MITECO),
+    "incendios": ("wms", IEPNB_WMS.format("incendios_forestales/frec_incend_2006_2015"), MITECO),
+    "dpmt": ("wms", "https://gis.miteco.gob.es/geoserver/costas/dominio_publico_maritimo_terrestre/wms", MITECO),
+    "aguas-subterraneas": ("wms", "https://gis.miteco.gob.es/geoserver/agua/masas_aguasub_2027/wms", MITECO),
 }
 
 # Where scripts/check_layers.py draws a layer, a place it has data: [west, south, east, north].
@@ -102,6 +119,12 @@ TOWN = [-3.80, 40.36, -3.60, 40.49]  # Madrid, about 1:80,000
 REGION = [-4.40, 40.20, -3.30, 40.90]  # the Sierra de Guadarrama to Madrid, about 1:450,000
 FLOOD = [-0.45, 39.35, -0.30, 39.50]  # the Turia and the Albufera, Valencia
 FARM = [-3.612, 40.503, -3.602, 40.509]  # farmland north of Madrid, about 1:3,000
+CITY_SOUTH = [-3.705, 40.392, -3.665, 40.415]  # Atocha station, Madrid
+BARAJAS = [-3.64, 40.44, -3.52, 40.54]  # Madrid's airport
+PORT = [-0.36, 39.40, -0.26, 39.47]  # the port of Valencia
+SERVICE_AREA = [-3.588, 41.187, -3.578, 41.192]  # on the A-1
+SKI = [-3.45, 37.04, -3.34, 37.11]  # Sierra Nevada
+MANCHA_WIDE = [-3.60, 38.90, -2.50, 39.50]  # the aquifers of La Mancha
 MANCHA = [-2.105, 39.197, -2.095, 39.203]  # farmland in La Mancha, with CAP declarations, about 1:3,000
 EBRO = [-0.95, 41.63, -0.83, 41.70]  # the Ebro at Zaragoza
 COAST = [-0.345, 39.31, -0.285, 39.35]  # the beaches south of Valencia
@@ -187,6 +210,20 @@ FLIGHTS = [
           "Orthophotos of the SIGPAC flight (1997-2003), flown for the register of agricultural parcels.",
           "Ortofotos del vuelo SIGPAC (1997-2003), hecho para el registro de parcelas agrícolas.", CITY),
 ]
+SENTINEL_2 = [
+    layer("sentinel2-verano", "sentinel", "SENTINEL.2026verano_432-1184", "Verano 2026: falso color natural", "raster_layer",
+          "Sentinel-2 satellite mosaic of Spain in the summer of 2026, in near-natural colours (IGN).",
+          "Mosaico de imágenes del satélite Sentinel-2 en el verano de 2026, en colores casi naturales (IGN).", REGION,
+          title="Sentinel-2 verano 2026: falso color natural"),
+    layer("sentinel2-invierno", "sentinel", "SENTINEL.2026invierno_432-1184", "Invierno 2026: falso color natural", "raster_layer",
+          "Sentinel-2 satellite mosaic of Spain in the winter of 2026, in near-natural colours (IGN).",
+          "Mosaico de imágenes del satélite Sentinel-2 en el invierno de 2026, en colores casi naturales (IGN).", REGION,
+          title="Sentinel-2 invierno 2026: falso color natural"),
+    layer("sentinel2-verano-infrarrojo", "sentinel", "SENTINEL.2026verano_843", "Verano 2026: falso color infrarrojo", "raster_layer",
+          "Sentinel-2 satellite mosaic of Spain in the summer of 2026, in infrared: growing plants show in red (IGN).",
+          "Mosaico de imágenes del satélite Sentinel-2 en el verano de 2026, en infrarrojo: la vegetación activa se ve en rojo (IGN).", REGION,
+          title="Sentinel-2 verano 2026: falso color infrarrojo"),
+]
 IGN_BASE = [
     layer("ign-base", "ign-base", "IGNBaseTodo", "IGN Base", "basemap",
           "The IGN's base map: streets, roads, place names and features of the land.",
@@ -241,6 +278,8 @@ BOUNDARIES = [
     layer("nombres-geograficos", "ngbe", "GN.GeographicalNames", "Nombres geográficos (NGBE)", "label",
           "Place names from the IGN's Basic Gazetteer of Spain (NGBE).",
           "Topónimos del Nomenclátor Geográfico Básico de España (NGBE) del IGN.", TOWN),
+    layer("codigos-postales", "cartociudad", "codigo-postal", "Códigos postales", "label",
+          "Postal code areas, from CartoCiudad.", "Las zonas de cada código postal, de CartoCiudad.", TOWN),
 ]
 TRANSPORT = [
     layer("red-viaria", "transportes", "TN.RoadTransportNetwork.RoadLink", "Red viaria", "line_layer",
@@ -249,6 +288,27 @@ TRANSPORT = [
     layer("red-ferroviaria", "transportes", "TN.RailTransportNetwork.RailwayLink", "Red ferroviaria", "line_layer",
           "Railway, metro and tram lines of the National Cartographic System.",
           "Las líneas de tren, metro y tranvía del Sistema Cartográfico Nacional.", TOWN),
+    layer("estaciones-ferroviarias", "transportes", "TN.RailTransportNetwork.RailwayStationArea", "Estaciones de tren y metro", "polygon_layer",
+          "Railway, metro and tram stations. Small on the map: zoom in to a town to see them.",
+          "Las estaciones de tren, metro y tranvía. Son recintos pequeños: acércate a una ciudad para verlas.", CITY_SOUTH),
+    layer("aeropuertos", "transportes", "TN.AirTransportNetwork.AerodromeArea", "Aeropuertos y aeródromos", "polygon_layer",
+          "Airports, aerodromes and heliports. Small on the map: zoom in to see them.",
+          "Los aeropuertos, aeródromos y helipuertos. Son recintos pequeños: acércate para verlos.", BARAJAS),
+    layer("pistas-aterrizaje", "transportes", "TN.AirTransportNetwork.RunwayArea", "Pistas de aterrizaje", "polygon_layer",
+          "Airport and aerodrome runways. Small on the map: zoom in to an airport to see them.",
+          "Las pistas de los aeropuertos y aeródromos. Son recintos pequeños: acércate a un aeropuerto para verlas.", BARAJAS),
+    layer("puertos", "transportes", "TN.WaterTransportNetwork.PortArea", "Puertos", "polygon_layer",
+          "Ports and marinas. Small on the map: zoom in to the coast to see them.",
+          "Los puertos comerciales, pesqueros y deportivos. Son recintos pequeños: acércate a la costa para verlos.", PORT),
+    layer("puertos-zona-agua", "puertos-estado", "TN.WaterTransportNetwork.FairwayArea", "Puertos del Estado: zona de agua", "polygon_layer",
+          "The water service area of the State's ports (Puertos del Estado).",
+          "La zona de servicio en el agua de los puertos de interés general (Puertos del Estado).", PORT),
+    layer("areas-servicio", "transportes", "TN.RoadTransportNetwork.RoadServiceArea", "Áreas de servicio de carretera", "polygon_layer",
+          "Roadside service areas. Small on the map: zoom in to a road to see them.",
+          "Las áreas de servicio de las carreteras. Son recintos pequeños: acércate a una carretera para verlas.", SERVICE_AREA),
+    layer("telefericos", "transportes", "TN.CableTransportNetwork.CablewayLink", "Teleféricos y telesillas", "line_layer",
+          "Cable cars, chairlifts and other cableways. Small on the map: zoom in to a ski resort to see them.",
+          "Los teleféricos, telesillas y otros transportes por cable. Son líneas cortas: acércate a una estación de esquí para verlas.", SKI),
 ]
 CAMINO_ES = "Las etapas del Camino de Santiago que reúne la FEAACS. Son una ayuda a la marcha, no un trazado definitivo."
 CAMINO_EN = "Stages of the Camino de Santiago gathered by its Spanish federation (FEAACS). An aid for walkers, not a definitive route."
@@ -317,6 +377,9 @@ FOREST = [
     layer("mfe-usos", "mfe", "ff_uso", "Usos forestales", "polygon_layer",
           "Land uses of the Forest Map of Spain 1:25,000.", "Usos del suelo del Mapa Forestal de España 1:25.000.",
           REGION, title="Mapa Forestal: usos"),
+    layer("montes-propiedad", "montes", "propiedad_montes_2025", "Propiedad de los montes (2025)", "polygon_layer",
+          "Who owns the forests: public (the State, the autonomous communities, municipalities) or private (individuals, companies, commons).",
+          "De quién son los montes: públicos (del Estado, de las comunidades autónomas, de los municipios) o privados (de particulares, de sociedades, vecinales en mano común).", REGION),
 ]
 PROTECTED = [
     layer("red-natura-2000", "rn2000", "rn2000", "Red Natura 2000", "polygon_layer",
@@ -325,6 +388,12 @@ PROTECTED = [
     layer("espacios-naturales-protegidos", "enp", "enp", "Espacios Naturales Protegidos", "polygon_layer",
           "Protected natural areas: national and natural parks, reserves, natural monuments and other kinds.",
           "Los espacios naturales protegidos: parques nacionales y naturales, reservas, monumentos naturales y otras figuras.", REGION),
+    layer("humedales-ramsar", "ramsar", "RAMSAR", "Humedales Ramsar", "polygon_layer",
+          "Wetlands of international importance under the Ramsar Convention.",
+          "Los humedales de importancia internacional del Convenio de Ramsar.", DONANA),
+    layer("reservas-biosfera", "mab", "MAB", "Reservas de la Biosfera", "polygon_layer",
+          "Biosphere reserves of UNESCO's Man and the Biosphere (MAB) programme.",
+          "Las reservas del programa Persona y Biosfera (MAB) de la UNESCO.", DONANA),
 ]
 WATER = [
     layer("red-hidrografica", "hidrografia", "HY.Network", "Red hidrográfica", "line_layer",
@@ -335,6 +404,9 @@ WATER = [
           "Wetlands and land that floods from time to time.", "Los humedales y las zonas encharcables.", DONANA),
     layer("cuencas", "hidrografia", "HY.PhysicalWaters.Catchments", "Cuencas hidrográficas", "polygon_layer",
           "River basins, and their sub-basins closer in.", "Las cuencas de los ríos y, al acercarte, sus subcuencas.", REGION),
+    layer("aguas-subterraneas", "aguas-subterraneas", "masas_aguasub_2027", "Masas de agua subterránea (2022-2027)", "polygon_layer",
+          "Groundwater bodies of the 2022-2027 river basin plans.",
+          "Las masas de agua subterránea de los planes hidrológicos 2022-2027.", MANCHA_WIDE),
 ]
 FLOODS = [
     layer("zonas-inundables-100", "zi-q100", "Zi_laminas_q100", "Zonas inundables T=100 años", "polygon_layer",
@@ -361,6 +433,20 @@ FLOODS = [
     layer("inundacion-marina-500", "inundacion", "NZ.Flood.MarinaT500", "Inundación marina T=500 años", "polygon_layer",
           "Water depth where the sea floods the coast with a 500-year return period, in the areas of significant flood risk (ARPSI).",
           "Calado del agua donde el mar inunda la costa con un periodo de retorno de 500 años, en las áreas de riesgo significativo (ARPSI).", COAST),
+]
+FIRES = [
+    layer("incendios-forestales", "incendios", "frec_incend_2006_2015", "Incendios 2006-2015", "polygon_layer",
+          "How many forest fires each municipality had from 2006 to 2015, small outbreaks included (MITECO).",
+          "Cuántos incendios forestales hubo en cada municipio de 2006 a 2015, contando los conatos (MITECO).", REGION,
+          title="Frecuencia de incendios forestales 2006-2015"),
+]
+PUBLIC_DOMAIN = [
+    layer("vias-pecuarias", "vias-pecuarias", "rgvp_2024", "Vías pecuarias (2024)", "line_layer",
+          "Drovers' roads by kind. No data in Galicia, Asturias, the Balearic or the Canary Islands, and little in Catalonia.",
+          "Las cañadas, cordeles, veredas y coladas. Sin datos en Galicia, Asturias, Baleares ni Canarias, y pocos en Cataluña.", REGION),
+    layer("dominio-maritimo-terrestre", "dpmt", "dominio_publico_maritimo_terrestre", "Dominio público marítimo-terrestre", "line_layer",
+          "Boundary lines of the public coastal domain, the seashore and the protection easement, approved or provisional.",
+          "Los límites del dominio público marítimo-terrestre, la ribera del mar y la servidumbre de protección, aprobados o provisionales.", COAST),
 ]
 CADASTRE = [
     layer("catastro-parcelas", "catastro", "CP.CadastralParcel", "Parcelas catastrales", "polygon_layer",
@@ -399,6 +485,9 @@ EARTHQUAKES = [
     layer("peligrosidad-sismica", "geofisica", "HazardArea2015.PGA475_p", "Peligrosidad sísmica 2015 (PGA 475)", "polygon_layer",
           "Seismic hazard map of 2015: peak ground acceleration (PGA) for a 475-year return period.",
           "Mapa de peligrosidad sísmica de 2015: aceleración máxima del suelo (PGA) para un periodo de retorno de 475 años.", GRANADA),
+    layer("fallas-cuaternario", "igme-qafi", "3", "Fallas activas en el Cuaternario (QAFI)", "line_layer",
+          "Faults with geological evidence of activity in the last 2.6 million years: the IGME's QAFI database.",
+          "Las fallas con pruebas geológicas de actividad en los últimos 2,6 millones de años: la base de datos QAFI del IGME.", GRANADA),
 ]
 GEOLOGY = [
     layer("mapa-geologico-1m", "igme-1m", "0", "Mapa geológico 1:1.000.000", "polygon_layer",
@@ -411,11 +500,15 @@ GEOLOGY = [
           "Geological units of GEODE, the IGME's continuous digital geological map at 1:50,000.",
           "Las unidades geológicas del GEODE, la cartografía geológica digital continua del IGME a 1:50.000.",
           TOWN, title="GEODE: unidades geológicas"),
+    layer("permeabilidad-200", "igme-permeabilidad", "0", "Permeabilidad 1:200.000", "polygon_layer",
+          "How easily water goes through the ground, from very low to very high, at 1:200,000 (IGME).",
+          "Con qué facilidad pasa el agua por el terreno, de muy baja a muy alta, a 1:200.000 (IGME).", TOWN,
+          title="Mapa de permeabilidad 1:200.000"),
 ]
 
 LAYERS = (
-    [PNOA_LATEST, MTN] + PNOA_YEARS + FLIGHTS + IGN_BASE + RELIEF + OLD_MAPS + BOUNDARIES + TRANSPORT + WAYS + GRIDS + GEODESY + LAND_COVER + CORINE
-    + SIOSE + FOREST + PROTECTED + WATER + FLOODS + CADASTRE + SIGPAC + GEOLOGY + EARTHQUAKES
+    [PNOA_LATEST, MTN] + PNOA_YEARS + FLIGHTS + SENTINEL_2 + IGN_BASE + RELIEF + OLD_MAPS + BOUNDARIES + TRANSPORT + WAYS + GRIDS + GEODESY + LAND_COVER + CORINE
+    + SIOSE + FOREST + PROTECTED + WATER + FLOODS + FIRES + PUBLIC_DOMAIN + CADASTRE + SIGPAC + GEOLOGY + EARTHQUAKES
 )
 IDS = [lay["id"] for lay in LAYERS]
 
@@ -432,34 +525,37 @@ TAB_ES = {
     "Historical flights": "Vuelos históricos",
     "Orthophotos of national flights from 1956 to 2003.": "Ortofotos de vuelos nacionales de 1956 a 2003.",
     "The IGN's base maps.": "Los mapas base del IGN.",
+    "Satellite mosaics of the whole country, by season (IGN).": "Mosaicos de satélite de todo el país, por estaciones (IGN).",
+    "Public domain": "Dominio público",
+    "Drovers' roads and the boundaries of the public coastal domain (MITECO).": "Vías pecuarias y deslindes del dominio público marítimo-terrestre (MITECO).",
     "Relief": "Relieve",
     "Hillshade, terrain model, contours and LiDAR.": "Sombreado, modelo del terreno, curvas de nivel y LiDAR.",
     "Historical maps": "Cartografía histórica",
     "First editions of the National Topographic Map and its drafts.": "Primeras ediciones del Mapa Topográfico Nacional y sus minutas.",
     "Boundaries and names": "Límites y nombres",
-    "Administrative units, boundaries and place names.": "Unidades administrativas, límites y topónimos.",
+    "Administrative units, boundaries, place names and postal codes.": "Unidades administrativas, límites, topónimos y códigos postales.",
     "Transport": "Transportes",
-    "Roads, streets and railways.": "Carreteras, calles y ferrocarriles.",
+    "Roads, railways, stations, airports, ports and cableways.": "Carreteras, ferrocarriles, estaciones, aeropuertos, puertos y teleféricos.",
     "The ways to Santiago, by region (IGN and FEAACS).": "Los caminos a Santiago, por zonas (IGN y FEAACS).",
     "Grids and geodesy": "Cuadrículas y geodesia",
     "Sheets of the National Topographic Map and geodetic networks.": "Hojas del Mapa Topográfico Nacional y redes geodésicas.",
     "Land cover": "Ocupación del suelo",
     "Land cover and land use: SIOSE and CORINE Land Cover.": "Cubierta y usos del suelo: SIOSE y CORINE Land Cover.",
     "Forest Map": "Mapa Forestal",
-    "The Forest Map of Spain 1:25,000 (MITECO).": "El Mapa Forestal de España 1:25.000 (MITECO).",
+    "The Forest Map of Spain 1:25,000 and forest ownership (MITECO).": "El Mapa Forestal de España 1:25.000 y la propiedad de los montes (MITECO).",
     "Protected areas": "Espacios protegidos",
-    "Natura 2000 and protected natural areas (MITECO).": "Red Natura 2000 y espacios naturales protegidos (MITECO).",
+    "Natura 2000, protected natural areas, Ramsar wetlands and biosphere reserves (MITECO).": "Red Natura 2000, espacios naturales protegidos, humedales Ramsar y Reservas de la Biosfera (MITECO).",
     "Water": "Agua",
-    "Rivers, bodies of water, wetlands and river basins.": "Ríos, masas de agua, humedales y cuencas.",
+    "Rivers, bodies of water, wetlands, river basins and groundwater.": "Ríos, masas de agua, humedales, cuencas y aguas subterráneas.",
     "Floods": "Inundaciones",
     "Flood zones and water depths, from rivers and the sea (MITECO).": "Zonas inundables y calados, de los ríos y del mar (MITECO).",
     "Cadastre": "Catastro",
     "Cadastral parcels, buildings, addresses and zoning.": "Parcelas, edificios, direcciones y zonificación del catastro.",
     "Agricultural parcels and declared crops (FEGA).": "Recintos agrícolas y cultivos declarados (FEGA).",
     "Geology": "Geología",
-    "The IGME's geological maps.": "Los mapas geológicos del IGME.",
+    "The IGME's geological and permeability maps.": "Los mapas geológicos y de permeabilidad del IGME.",
     "Earthquakes": "Terremotos",
-    "Recent and catalogued earthquakes and seismic hazard (IGN).": "Terremotos recientes y catalogados y peligrosidad sísmica (IGN).",
+    "Recent and catalogued earthquakes, seismic hazard (IGN) and active faults (IGME).": "Terremotos recientes y catalogados, peligrosidad sísmica (IGN) y fallas activas (IGME).",
 }
 
 # The messages src/lib.rs words with `req.tr`, English: Spanish.
@@ -496,6 +592,7 @@ TAB = {
                 "pnoa",
                 menu("PNOA by year", "history", "PNOA orthophotos of past years.", ids(PNOA_YEARS), "small"),
                 menu("Historical flights", "picture", "Orthophotos of national flights from 1956 to 2003.", ids(FLIGHTS), "small"),
+                menu("Sentinel-2", "raster_layer", "Satellite mosaics of the whole country, by season (IGN).", ids(SENTINEL_2), "small"),
             ],
         },
         {
@@ -513,8 +610,8 @@ TAB = {
             "items": [
                 menu("Cadastre", "polygon_layer", "Cadastral parcels, buildings, addresses and zoning.", ids(CADASTRE)),
                 menu("SIGPAC", "polygon_layer", "Agricultural parcels and declared crops (FEGA).", ids(SIGPAC)),
-                menu("Boundaries and names", "label", "Administrative units, boundaries and place names.", ids(BOUNDARIES)),
-                menu("Transport", "line_layer", "Roads, streets and railways.", ids(TRANSPORT)),
+                menu("Boundaries and names", "label", "Administrative units, boundaries, place names and postal codes.", ids(BOUNDARIES)),
+                menu("Transport", "line_layer", "Roads, railways, stations, airports, ports and cableways.", ids(TRANSPORT)),
                 menu("Camino de Santiago", "directions", "The ways to Santiago, by region (IGN and FEAACS).", ids(WAYS)),
                 menu("Grids and geodesy", "graticule", "Sheets of the National Topographic Map and geodetic networks.", ids(GRIDS) + ids(GEODESY)),
             ],
@@ -525,10 +622,11 @@ TAB = {
             "items": [
                 menu("Land cover", "unique", "Land cover and land use: SIOSE and CORINE Land Cover.",
                      ids(LAND_COVER) + ids(CORINE) + ids(SIOSE)),
-                menu("Forest Map", "polygon_layer", "The Forest Map of Spain 1:25,000 (MITECO).", ids(FOREST)),
-                menu("Protected areas", "polygon_layer", "Natura 2000 and protected natural areas (MITECO).", ids(PROTECTED)),
-                menu("Water", "line_layer", "Rivers, bodies of water, wetlands and river basins.", ids(WATER)),
-                menu("Geology", "project_layers", "The IGME's geological maps.", ids(GEOLOGY)),
+                menu("Forest Map", "polygon_layer", "The Forest Map of Spain 1:25,000 and forest ownership (MITECO).", ids(FOREST)),
+                menu("Protected areas", "polygon_layer", "Natura 2000, protected natural areas, Ramsar wetlands and biosphere reserves (MITECO).", ids(PROTECTED)),
+                menu("Water", "line_layer", "Rivers, bodies of water, wetlands, river basins and groundwater.", ids(WATER)),
+                menu("Geology", "project_layers", "The IGME's geological and permeability maps.", ids(GEOLOGY)),
+                menu("Public domain", "line_layer", "Drovers' roads and the boundaries of the public coastal domain (MITECO).", ids(PUBLIC_DOMAIN)),
             ],
         },
         {
@@ -536,7 +634,8 @@ TAB = {
             "layout": "small",
             "items": [
                 menu("Floods", "buffer", "Flood zones and water depths, from rivers and the sea (MITECO).", ids(FLOODS)),
-                menu("Earthquakes", "proportional", "Recent and catalogued earthquakes and seismic hazard (IGN).", ids(EARTHQUAKES)),
+                menu("Earthquakes", "proportional", "Recent and catalogued earthquakes, seismic hazard (IGN) and active faults (IGME).", ids(EARTHQUAKES)),
+                "incendios-forestales",
             ],
         },
     ],

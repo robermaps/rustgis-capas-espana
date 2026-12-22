@@ -392,6 +392,48 @@
     "minZoom": 0
   },
   {
+    "id": "sentinel2-verano",
+    "type": "wms",
+    "url": "https://wms-satelites-historicos.idee.es/satelites-historicos",
+    "layer": "SENTINEL.2026verano_432-1184",
+    "title": "Sentinel-2 verano 2026: falso color natural",
+    "view": [
+      -4.4,
+      40.2,
+      -3.3,
+      40.9
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "sentinel2-invierno",
+    "type": "wms",
+    "url": "https://wms-satelites-historicos.idee.es/satelites-historicos",
+    "layer": "SENTINEL.2026invierno_432-1184",
+    "title": "Sentinel-2 invierno 2026: falso color natural",
+    "view": [
+      -4.4,
+      40.2,
+      -3.3,
+      40.9
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "sentinel2-verano-infrarrojo",
+    "type": "wms",
+    "url": "https://wms-satelites-historicos.idee.es/satelites-historicos",
+    "layer": "SENTINEL.2026verano_843",
+    "title": "Sentinel-2 verano 2026: falso color infrarrojo",
+    "view": [
+      -4.4,
+      40.2,
+      -3.3,
+      40.9
+    ],
+    "minZoom": 0
+  },
+  {
     "id": "ign-base",
     "type": "wmts",
     "url": "https://www.ign.es/wmts/ign-base",
@@ -616,6 +658,20 @@
     "minZoom": 0
   },
   {
+    "id": "codigos-postales",
+    "type": "wms",
+    "url": "https://www.cartociudad.es/wms-inspire/direcciones-ccpp",
+    "layer": "codigo-postal",
+    "title": "Códigos postales",
+    "view": [
+      -3.8,
+      40.36,
+      -3.6,
+      40.49
+    ],
+    "minZoom": 0
+  },
+  {
     "id": "red-viaria",
     "type": "wms",
     "url": "https://servicios.idee.es/wms-inspire/transportes",
@@ -640,6 +696,104 @@
       40.36,
       -3.6,
       40.49
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "estaciones-ferroviarias",
+    "type": "wms",
+    "url": "https://servicios.idee.es/wms-inspire/transportes",
+    "layer": "TN.RailTransportNetwork.RailwayStationArea",
+    "title": "Estaciones de tren y metro",
+    "view": [
+      -3.705,
+      40.392,
+      -3.665,
+      40.415
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "aeropuertos",
+    "type": "wms",
+    "url": "https://servicios.idee.es/wms-inspire/transportes",
+    "layer": "TN.AirTransportNetwork.AerodromeArea",
+    "title": "Aeropuertos y aeródromos",
+    "view": [
+      -3.64,
+      40.44,
+      -3.52,
+      40.54
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "pistas-aterrizaje",
+    "type": "wms",
+    "url": "https://servicios.idee.es/wms-inspire/transportes",
+    "layer": "TN.AirTransportNetwork.RunwayArea",
+    "title": "Pistas de aterrizaje",
+    "view": [
+      -3.64,
+      40.44,
+      -3.52,
+      40.54
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "puertos",
+    "type": "wms",
+    "url": "https://servicios.idee.es/wms-inspire/transportes",
+    "layer": "TN.WaterTransportNetwork.PortArea",
+    "title": "Puertos",
+    "view": [
+      -0.36,
+      39.4,
+      -0.26,
+      39.47
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "puertos-zona-agua",
+    "type": "wms",
+    "url": "https://geoserver.puertos.es/wms-inspire/puertos",
+    "layer": "TN.WaterTransportNetwork.FairwayArea",
+    "title": "Puertos del Estado: zona de agua",
+    "view": [
+      -0.36,
+      39.4,
+      -0.26,
+      39.47
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "areas-servicio",
+    "type": "wms",
+    "url": "https://servicios.idee.es/wms-inspire/transportes",
+    "layer": "TN.RoadTransportNetwork.RoadServiceArea",
+    "title": "Áreas de servicio de carretera",
+    "view": [
+      -3.588,
+      41.187,
+      -3.578,
+      41.192
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "telefericos",
+    "type": "wms",
+    "url": "https://servicios.idee.es/wms-inspire/transportes",
+    "layer": "TN.CableTransportNetwork.CablewayLink",
+    "title": "Teleféricos y telesillas",
+    "view": [
+      -3.45,
+      37.04,
+      -3.34,
+      37.11
     ],
     "minZoom": 0
   },
@@ -1078,6 +1232,20 @@
     "minZoom": 0
   },
   {
+    "id": "montes-propiedad",
+    "type": "wms",
+    "url": "https://iepnb.gob.es/geoserver/propiedad_montes/wms",
+    "layer": "propiedad_montes_2025",
+    "title": "Propiedad de los montes (2025)",
+    "view": [
+      -4.4,
+      40.2,
+      -3.3,
+      40.9
+    ],
+    "minZoom": 0
+  },
+  {
     "id": "red-natura-2000",
     "type": "wms",
     "url": "https://iepnb.gob.es/geoserver/RN2000/rn2000/wms",
@@ -1102,6 +1270,34 @@
       40.2,
       -3.3,
       40.9
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "humedales-ramsar",
+    "type": "wms",
+    "url": "https://iepnb.gob.es/geoserver/convenio_internacional/RAMSAR/wms",
+    "layer": "RAMSAR",
+    "title": "Humedales Ramsar",
+    "view": [
+      -6.6,
+      36.85,
+      -6.3,
+      37.1
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "reservas-biosfera",
+    "type": "wms",
+    "url": "https://iepnb.gob.es/geoserver/convenio_internacional/MAB/wms",
+    "layer": "MAB",
+    "title": "Reservas de la Biosfera",
+    "view": [
+      -6.6,
+      36.85,
+      -6.3,
+      37.1
     ],
     "minZoom": 0
   },
@@ -1158,6 +1354,20 @@
       40.2,
       -3.3,
       40.9
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "aguas-subterraneas",
+    "type": "wms",
+    "url": "https://gis.miteco.gob.es/geoserver/agua/masas_aguasub_2027/wms",
+    "layer": "masas_aguasub_2027",
+    "title": "Masas de agua subterránea (2022-2027)",
+    "view": [
+      -3.6,
+      38.9,
+      -2.5,
+      39.5
     ],
     "minZoom": 0
   },
@@ -1265,6 +1475,48 @@
     "url": "https://servicios.idee.es/wms-inspire/riesgos-naturales/inundaciones",
     "layer": "NZ.Flood.MarinaT500",
     "title": "Inundación marina T=500 años",
+    "view": [
+      -0.345,
+      39.31,
+      -0.285,
+      39.35
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "incendios-forestales",
+    "type": "wms",
+    "url": "https://iepnb.gob.es/geoserver/incendios_forestales/frec_incend_2006_2015/wms",
+    "layer": "frec_incend_2006_2015",
+    "title": "Frecuencia de incendios forestales 2006-2015",
+    "view": [
+      -4.4,
+      40.2,
+      -3.3,
+      40.9
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "vias-pecuarias",
+    "type": "wms",
+    "url": "https://iepnb.gob.es/geoserver/vias_pecuarias/rgvp_2024/wms",
+    "layer": "rgvp_2024",
+    "title": "Vías pecuarias (2024)",
+    "view": [
+      -4.4,
+      40.2,
+      -3.3,
+      40.9
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "dominio-maritimo-terrestre",
+    "type": "wms",
+    "url": "https://gis.miteco.gob.es/geoserver/costas/dominio_publico_maritimo_terrestre/wms",
+    "layer": "dominio_publico_maritimo_terrestre",
+    "title": "Dominio público marítimo-terrestre",
     "view": [
       -0.345,
       39.31,
@@ -1400,6 +1652,20 @@
     "minZoom": 0
   },
   {
+    "id": "permeabilidad-200",
+    "type": "wms",
+    "url": "https://mapas.igme.es/gis/services/Cartografia_Tematica/IGME_Permeabilidad_200/MapServer/WMSServer",
+    "layer": "0",
+    "title": "Mapa de permeabilidad 1:200.000",
+    "view": [
+      -3.8,
+      40.36,
+      -3.6,
+      40.49
+    ],
+    "minZoom": 0
+  },
+  {
     "id": "terremotos-ultimo-ano",
     "type": "wms",
     "url": "https://www.ign.es/wms-inspire/geofisica",
@@ -1433,6 +1699,20 @@
     "url": "https://www.ign.es/wms-inspire/geofisica",
     "layer": "HazardArea2015.PGA475_p",
     "title": "Peligrosidad sísmica 2015 (PGA 475)",
+    "view": [
+      -4.6,
+      36.7,
+      -2.8,
+      37.7
+    ],
+    "minZoom": 0
+  },
+  {
+    "id": "fallas-cuaternario",
+    "type": "wms",
+    "url": "https://mapas.igme.es/gis/services/BasesDatos/IGME_QAFI/MapServer/WMSServer",
+    "layer": "3",
+    "title": "Fallas activas en el Cuaternario (QAFI)",
     "view": [
       -4.6,
       36.7,

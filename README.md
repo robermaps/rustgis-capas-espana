@@ -123,6 +123,9 @@ redistribuye datos: RustGIS pide las imágenes a cada servicio mientras miras el
 | Vuelos históricos | Vuelo nacional (1981-1986) | `Nacional_1981-1986` | https://www.ign.es/wms/pnoa-historico |
 | Vuelos históricos | OLISTAT (1997-1998) | `OLISTAT` | https://www.ign.es/wms/pnoa-historico |
 | Vuelos históricos | Vuelo SIGPAC (1997-2003) | `SIGPAC` | https://www.ign.es/wms/pnoa-historico |
+| Sentinel-2 | Sentinel-2 verano 2026: falso color natural | `SENTINEL.2026verano_432-1184` | https://wms-satelites-historicos.idee.es/satelites-historicos |
+| Sentinel-2 | Sentinel-2 invierno 2026: falso color natural | `SENTINEL.2026invierno_432-1184` | https://wms-satelites-historicos.idee.es/satelites-historicos |
+| Sentinel-2 | Sentinel-2 verano 2026: falso color infrarrojo | `SENTINEL.2026verano_843` | https://wms-satelites-historicos.idee.es/satelites-historicos |
 
 ### Mapas
 
@@ -156,8 +159,16 @@ redistribuye datos: RustGIS pide las imágenes a cada servicio mientras miras el
 | Límites y nombres | Unidades administrativas | `AU.AdministrativeUnit` | https://www.ign.es/wms-inspire/unidades-administrativas |
 | Límites y nombres | Límites administrativos | `AU.AdministrativeBoundary` | https://www.ign.es/wms-inspire/unidades-administrativas |
 | Límites y nombres | Nombres geográficos (NGBE) | `GN.GeographicalNames` | https://www.ign.es/wms-inspire/ngbe |
+| Límites y nombres | Códigos postales | `codigo-postal` | https://www.cartociudad.es/wms-inspire/direcciones-ccpp |
 | Transportes | Red viaria | `TN.RoadTransportNetwork.RoadLink` | https://servicios.idee.es/wms-inspire/transportes |
 | Transportes | Red ferroviaria | `TN.RailTransportNetwork.RailwayLink` | https://servicios.idee.es/wms-inspire/transportes |
+| Transportes | Estaciones de tren y metro | `TN.RailTransportNetwork.RailwayStationArea` | https://servicios.idee.es/wms-inspire/transportes |
+| Transportes | Aeropuertos y aeródromos | `TN.AirTransportNetwork.AerodromeArea` | https://servicios.idee.es/wms-inspire/transportes |
+| Transportes | Pistas de aterrizaje | `TN.AirTransportNetwork.RunwayArea` | https://servicios.idee.es/wms-inspire/transportes |
+| Transportes | Puertos | `TN.WaterTransportNetwork.PortArea` | https://servicios.idee.es/wms-inspire/transportes |
+| Transportes | Puertos del Estado: zona de agua | `TN.WaterTransportNetwork.FairwayArea` | https://geoserver.puertos.es/wms-inspire/puertos |
+| Transportes | Áreas de servicio de carretera | `TN.RoadTransportNetwork.RoadServiceArea` | https://servicios.idee.es/wms-inspire/transportes |
+| Transportes | Teleféricos y telesillas | `TN.CableTransportNetwork.CablewayLink` | https://servicios.idee.es/wms-inspire/transportes |
 | Camino de Santiago | Camino de Santiago: Camino Francés | `camino_frances` | https://www.ign.es/wms-inspire/camino-santiago |
 | Camino de Santiago | Camino de Santiago: Caminos del Norte | `caminos_norte` | https://www.ign.es/wms-inspire/camino-santiago |
 | Camino de Santiago | Camino de Santiago: Caminos de Galicia | `caminos_galicia` | https://www.ign.es/wms-inspire/camino-santiago |
@@ -194,15 +205,22 @@ redistribuye datos: RustGIS pide las imágenes a cada servicio mientras miras el
 | Mapa Forestal | Mapa Forestal: formaciones arboladas | `ff_form_arbolada` | https://iepnb.gob.es/geoserver/foto_fija_mfe/wms |
 | Mapa Forestal | Mapa Forestal: tipo de bosque | `ff_tipo_bosque` | https://iepnb.gob.es/geoserver/foto_fija_mfe/wms |
 | Mapa Forestal | Mapa Forestal: usos | `ff_uso` | https://iepnb.gob.es/geoserver/foto_fija_mfe/wms |
+| Mapa Forestal | Propiedad de los montes (2025) | `propiedad_montes_2025` | https://iepnb.gob.es/geoserver/propiedad_montes/wms |
 | Espacios protegidos | Red Natura 2000 | `rn2000` | https://iepnb.gob.es/geoserver/RN2000/rn2000/wms |
 | Espacios protegidos | Espacios Naturales Protegidos | `enp` | https://iepnb.gob.es/geoserver/ENP/enp/wms |
+| Espacios protegidos | Humedales Ramsar | `RAMSAR` | https://iepnb.gob.es/geoserver/convenio_internacional/RAMSAR/wms |
+| Espacios protegidos | Reservas de la Biosfera | `MAB` | https://iepnb.gob.es/geoserver/convenio_internacional/MAB/wms |
 | Agua | Red hidrográfica | `HY.Network` | https://servicios.idee.es/wms-inspire/hidrografia |
 | Agua | Masas de agua | `HY.PhysicalWaters.Waterbodies` | https://servicios.idee.es/wms-inspire/hidrografia |
 | Agua | Humedales | `HY.PhysicalWaters.Wetland` | https://servicios.idee.es/wms-inspire/hidrografia |
 | Agua | Cuencas hidrográficas | `HY.PhysicalWaters.Catchments` | https://servicios.idee.es/wms-inspire/hidrografia |
+| Agua | Masas de agua subterránea (2022-2027) | `masas_aguasub_2027` | https://gis.miteco.gob.es/geoserver/agua/masas_aguasub_2027/wms |
 | Geología | Mapa geológico 1:1.000.000 | `0` | https://mapas.igme.es/gis/services/Cartografia_Geologica/IGME_Geologico_1M/MapServer/WMSServer |
 | Geología | MAGNA 50: litologías | `0` | https://mapas.igme.es/gis/services/Cartografia_Geologica/IGME_MAGNA_50/MapServer/WMSServer |
 | Geología | GEODE: unidades geológicas | `1` | https://mapas.igme.es/gis/services/Cartografia_Geologica/IGME_Geode_50/MapServer/WMSServer |
+| Geología | Mapa de permeabilidad 1:200.000 | `0` | https://mapas.igme.es/gis/services/Cartografia_Tematica/IGME_Permeabilidad_200/MapServer/WMSServer |
+| Dominio público | Vías pecuarias (2024) | `rgvp_2024` | https://iepnb.gob.es/geoserver/vias_pecuarias/rgvp_2024/wms |
+| Dominio público | Dominio público marítimo-terrestre | `dominio_publico_maritimo_terrestre` | https://gis.miteco.gob.es/geoserver/costas/dominio_publico_maritimo_terrestre/wms |
 
 ### Riesgos naturales
 
@@ -219,6 +237,8 @@ redistribuye datos: RustGIS pide las imágenes a cada servicio mientras miras el
 | Terremotos | Terremotos últimos 365 días | `Ultimos365dias` | https://www.ign.es/wms-inspire/geofisica |
 | Terremotos | Catálogo de terremotos | `NZ.ObservedEvent` | https://www.ign.es/wms-inspire/geofisica |
 | Terremotos | Peligrosidad sísmica 2015 (PGA 475) | `HazardArea2015.PGA475_p` | https://www.ign.es/wms-inspire/geofisica |
+| Terremotos | Fallas activas en el Cuaternario (QAFI) | `3` | https://mapas.igme.es/gis/services/BasesDatos/IGME_QAFI/MapServer/WMSServer |
+| Botón | Frecuencia de incendios forestales 2006-2015 | `frec_incend_2006_2015` | https://iepnb.gob.es/geoserver/incendios_forestales/frec_incend_2006_2015/wms |
 
 <!-- /capas -->
 

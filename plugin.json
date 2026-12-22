@@ -2,7 +2,7 @@
   "id": "capas-espana",
   "name": "Capas de España",
   "version": "0.2.1",
-  "description": "Spain's main public WMS and WMTS layers on a tab of their own: current and historical PNOA orthophotos, the National Topographic Map, relief, land cover (SIOSE, CORINE), the Forest Map, Natura 2000, flood zones, transport, the Camino de Santiago, the cadastre, SIGPAC, geology and earthquakes, from the IGN, MITECO, the Cadastre, FEGA and IGME. With a skill for AI agents.",
+  "description": "Spain's main public WMS and WMTS layers on a tab of their own: current and historical PNOA orthophotos, the National Topographic Map, relief, land cover (SIOSE, CORINE), the Forest Map, Natura 2000, flood zones, transport, the Camino de Santiago, the cadastre, SIGPAC, postal codes, geology, earthquakes and more, from the IGN, MITECO, the Cadastre, FEGA and IGME. With a skill for AI agents.",
   "author": "robermaps",
   "homepage": "https://github.com/robermaps/rustgis-capas-espana",
   "license": "MIT",
@@ -214,6 +214,27 @@
       "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
     },
     {
+      "id": "sentinel2-verano",
+      "label": "Verano 2026: falso color natural",
+      "help": "Sentinel-2 satellite mosaic of Spain in the summer of 2026, in near-natural colours (IGN).",
+      "icon": "raster_layer",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "sentinel2-invierno",
+      "label": "Invierno 2026: falso color natural",
+      "help": "Sentinel-2 satellite mosaic of Spain in the winter of 2026, in near-natural colours (IGN).",
+      "icon": "raster_layer",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "sentinel2-verano-infrarrojo",
+      "label": "Verano 2026: falso color infrarrojo",
+      "help": "Sentinel-2 satellite mosaic of Spain in the summer of 2026, in infrared: growing plants show in red (IGN).",
+      "icon": "raster_layer",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
       "id": "ign-base",
       "label": "IGN Base",
       "help": "The IGN's base map: streets, roads, place names and features of the land.",
@@ -326,6 +347,13 @@
       "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
     },
     {
+      "id": "codigos-postales",
+      "label": "Códigos postales",
+      "help": "Postal code areas, from CartoCiudad.",
+      "icon": "label",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
       "id": "red-viaria",
       "label": "Red viaria",
       "help": "Roads, city streets and tracks of the National Cartographic System.",
@@ -336,6 +364,55 @@
       "id": "red-ferroviaria",
       "label": "Red ferroviaria",
       "help": "Railway, metro and tram lines of the National Cartographic System.",
+      "icon": "line_layer",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "estaciones-ferroviarias",
+      "label": "Estaciones de tren y metro",
+      "help": "Railway, metro and tram stations. Small on the map: zoom in to a town to see them.",
+      "icon": "polygon_layer",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "aeropuertos",
+      "label": "Aeropuertos y aeródromos",
+      "help": "Airports, aerodromes and heliports. Small on the map: zoom in to see them.",
+      "icon": "polygon_layer",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "pistas-aterrizaje",
+      "label": "Pistas de aterrizaje",
+      "help": "Airport and aerodrome runways. Small on the map: zoom in to an airport to see them.",
+      "icon": "polygon_layer",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "puertos",
+      "label": "Puertos",
+      "help": "Ports and marinas. Small on the map: zoom in to the coast to see them.",
+      "icon": "polygon_layer",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "puertos-zona-agua",
+      "label": "Puertos del Estado: zona de agua",
+      "help": "The water service area of the State's ports (Puertos del Estado).",
+      "icon": "polygon_layer",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "areas-servicio",
+      "label": "Áreas de servicio de carretera",
+      "help": "Roadside service areas. Small on the map: zoom in to a road to see them.",
+      "icon": "polygon_layer",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "telefericos",
+      "label": "Teleféricos y telesillas",
+      "help": "Cable cars, chairlifts and other cableways. Small on the map: zoom in to a ski resort to see them.",
       "icon": "line_layer",
       "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
     },
@@ -557,6 +634,13 @@
       "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
     },
     {
+      "id": "montes-propiedad",
+      "label": "Propiedad de los montes (2025)",
+      "help": "Who owns the forests: public (the State, the autonomous communities, municipalities) or private (individuals, companies, commons).",
+      "icon": "polygon_layer",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
       "id": "red-natura-2000",
       "label": "Red Natura 2000",
       "help": "The Natura 2000 network: Sites of Community Importance and Special Protection Areas for birds.",
@@ -567,6 +651,20 @@
       "id": "espacios-naturales-protegidos",
       "label": "Espacios Naturales Protegidos",
       "help": "Protected natural areas: national and natural parks, reserves, natural monuments and other kinds.",
+      "icon": "polygon_layer",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "humedales-ramsar",
+      "label": "Humedales Ramsar",
+      "help": "Wetlands of international importance under the Ramsar Convention.",
+      "icon": "polygon_layer",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "reservas-biosfera",
+      "label": "Reservas de la Biosfera",
+      "help": "Biosphere reserves of UNESCO's Man and the Biosphere (MAB) programme.",
       "icon": "polygon_layer",
       "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
     },
@@ -595,6 +693,13 @@
       "id": "cuencas",
       "label": "Cuencas hidrográficas",
       "help": "River basins, and their sub-basins closer in.",
+      "icon": "polygon_layer",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "aguas-subterraneas",
+      "label": "Masas de agua subterránea (2022-2027)",
+      "help": "Groundwater bodies of the 2022-2027 river basin plans.",
       "icon": "polygon_layer",
       "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
     },
@@ -652,6 +757,27 @@
       "label": "Inundación marina T=500 años",
       "help": "Water depth where the sea floods the coast with a 500-year return period, in the areas of significant flood risk (ARPSI).",
       "icon": "polygon_layer",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "incendios-forestales",
+      "label": "Incendios 2006-2015",
+      "help": "How many forest fires each municipality had from 2006 to 2015, small outbreaks included (MITECO).",
+      "icon": "polygon_layer",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "vias-pecuarias",
+      "label": "Vías pecuarias (2024)",
+      "help": "Drovers' roads by kind. No data in Galicia, Asturias, the Balearic or the Canary Islands, and little in Catalonia.",
+      "icon": "line_layer",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "dominio-maritimo-terrestre",
+      "label": "Dominio público marítimo-terrestre",
+      "help": "Boundary lines of the public coastal domain, the seashore and the protection easement, approved or provisional.",
+      "icon": "line_layer",
       "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
     },
     {
@@ -718,6 +844,13 @@
       "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
     },
     {
+      "id": "permeabilidad-200",
+      "label": "Permeabilidad 1:200.000",
+      "help": "How easily water goes through the ground, from very low to very high, at 1:200,000 (IGME).",
+      "icon": "polygon_layer",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
       "id": "terremotos-ultimo-ano",
       "label": "Terremotos últimos 365 días",
       "help": "Earthquakes of the last 365 days, of magnitude 1.5 or more, or smaller ones that were felt.",
@@ -736,6 +869,13 @@
       "label": "Peligrosidad sísmica 2015 (PGA 475)",
       "help": "Seismic hazard map of 2015: peak ground acceleration (PGA) for a 475-year return period.",
       "icon": "polygon_layer",
+      "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
+    },
+    {
+      "id": "fallas-cuaternario",
+      "label": "Fallas activas en el Cuaternario (QAFI)",
+      "help": "Faults with geological evidence of activity in the last 2.6 million years: the IGME's QAFI database.",
+      "icon": "line_layer",
       "params": "{\"name\"?: text (the layer's name in the Layers pane; the official one by default)}"
     }
   ],
@@ -785,6 +925,17 @@
               "vuelo-nacional",
               "vuelo-olistat",
               "vuelo-sigpac"
+            ],
+            "layout": "small"
+          },
+          {
+            "menu": "Sentinel-2",
+            "icon": "raster_layer",
+            "help": "Satellite mosaics of the whole country, by season (IGN).",
+            "items": [
+              "sentinel2-verano",
+              "sentinel2-invierno",
+              "sentinel2-verano-infrarrojo"
             ],
             "layout": "small"
           }
@@ -860,20 +1011,28 @@
           {
             "menu": "Boundaries and names",
             "icon": "label",
-            "help": "Administrative units, boundaries and place names.",
+            "help": "Administrative units, boundaries, place names and postal codes.",
             "items": [
               "unidades-administrativas",
               "limites-administrativos",
-              "nombres-geograficos"
+              "nombres-geograficos",
+              "codigos-postales"
             ]
           },
           {
             "menu": "Transport",
             "icon": "line_layer",
-            "help": "Roads, streets and railways.",
+            "help": "Roads, railways, stations, airports, ports and cableways.",
             "items": [
               "red-viaria",
-              "red-ferroviaria"
+              "red-ferroviaria",
+              "estaciones-ferroviarias",
+              "aeropuertos",
+              "pistas-aterrizaje",
+              "puertos",
+              "puertos-zona-agua",
+              "areas-servicio",
+              "telefericos"
             ]
           },
           {
@@ -934,41 +1093,55 @@
           {
             "menu": "Forest Map",
             "icon": "polygon_layer",
-            "help": "The Forest Map of Spain 1:25,000 (MITECO).",
+            "help": "The Forest Map of Spain 1:25,000 and forest ownership (MITECO).",
             "items": [
               "mfe-formaciones-arboladas",
               "mfe-tipo-bosque",
-              "mfe-usos"
+              "mfe-usos",
+              "montes-propiedad"
             ]
           },
           {
             "menu": "Protected areas",
             "icon": "polygon_layer",
-            "help": "Natura 2000 and protected natural areas (MITECO).",
+            "help": "Natura 2000, protected natural areas, Ramsar wetlands and biosphere reserves (MITECO).",
             "items": [
               "red-natura-2000",
-              "espacios-naturales-protegidos"
+              "espacios-naturales-protegidos",
+              "humedales-ramsar",
+              "reservas-biosfera"
             ]
           },
           {
             "menu": "Water",
             "icon": "line_layer",
-            "help": "Rivers, bodies of water, wetlands and river basins.",
+            "help": "Rivers, bodies of water, wetlands, river basins and groundwater.",
             "items": [
               "red-hidrografica",
               "masas-agua",
               "humedales",
-              "cuencas"
+              "cuencas",
+              "aguas-subterraneas"
             ]
           },
           {
             "menu": "Geology",
             "icon": "project_layers",
-            "help": "The IGME's geological maps.",
+            "help": "The IGME's geological and permeability maps.",
             "items": [
               "mapa-geologico-1m",
               "magna-50",
-              "geode-50"
+              "geode-50",
+              "permeabilidad-200"
+            ]
+          },
+          {
+            "menu": "Public domain",
+            "icon": "line_layer",
+            "help": "Drovers' roads and the boundaries of the public coastal domain (MITECO).",
+            "items": [
+              "vias-pecuarias",
+              "dominio-maritimo-terrestre"
             ]
           }
         ]
@@ -995,20 +1168,22 @@
           {
             "menu": "Earthquakes",
             "icon": "proportional",
-            "help": "Recent and catalogued earthquakes and seismic hazard (IGN).",
+            "help": "Recent and catalogued earthquakes, seismic hazard (IGN) and active faults (IGME).",
             "items": [
               "terremotos-ultimo-ano",
               "terremotos-catalogo",
-              "peligrosidad-sismica"
+              "peligrosidad-sismica",
+              "fallas-cuaternario"
             ]
-          }
+          },
+          "incendios-forestales"
         ]
       }
     ]
   },
   "i18n": {
     "es": {
-      "Spain's main public WMS and WMTS layers on a tab of their own: current and historical PNOA orthophotos, the National Topographic Map, relief, land cover (SIOSE, CORINE), the Forest Map, Natura 2000, flood zones, transport, the Camino de Santiago, the cadastre, SIGPAC, geology and earthquakes, from the IGN, MITECO, the Cadastre, FEGA and IGME. With a skill for AI agents.": "Las principales capas WMS y WMTS públicas de España en una pestaña propia: ortofotos PNOA actuales e históricas, el Mapa Topográfico Nacional, relieve, ocupación del suelo (SIOSE, CORINE), el Mapa Forestal, Red Natura 2000, zonas inundables, transportes, el Camino de Santiago, el Catastro, el SIGPAC, geología y terremotos, del IGN, el MITECO, el Catastro, el FEGA y el IGME. Con una skill para agentes de IA.",
+      "Spain's main public WMS and WMTS layers on a tab of their own: current and historical PNOA orthophotos, the National Topographic Map, relief, land cover (SIOSE, CORINE), the Forest Map, Natura 2000, flood zones, transport, the Camino de Santiago, the cadastre, SIGPAC, postal codes, geology, earthquakes and more, from the IGN, MITECO, the Cadastre, FEGA and IGME. With a skill for AI agents.": "Las principales capas WMS y WMTS públicas de España en una pestaña propia: ortofotos PNOA actuales e históricas, el Mapa Topográfico Nacional, relieve, ocupación del suelo (SIOSE, CORINE), el Mapa Forestal, Red Natura 2000, zonas inundables, transportes, el Camino de Santiago, el Catastro, el SIGPAC, códigos postales, geología, terremotos y más, del IGN, el MITECO, el Catastro, el FEGA y el IGME. Con una skill para agentes de IA.",
       "The latest PNOA orthophotos (National Plan for Aerial Orthophotography), with Sentinel-2 imagery at small scales. IGN WMTS.": "Las ortofotos más recientes del PNOA (Plan Nacional de Ortofotografía Aérea), con imágenes Sentinel-2 a escalas pequeñas. WMTS del IGN.",
       "The IGN's raster maps: the National Topographic Map (MTN25, MTN50) at large scales and the maps of Spain at small ones. IGN WMTS.": "La cartografía ráster del IGN: el Mapa Topográfico Nacional (MTN25, MTN50) a escalas grandes y los mapas de España a escalas pequeñas. WMTS del IGN.",
       "The PNOA orthophoto mosaic of that year, from the IGN's historical orthophoto WMS. Each year covers only the areas flown that year.": "El mosaico de ortofotos PNOA de ese año, del WMS de ortofotos históricas del IGN. Cada año cubre solo las zonas que se volaron ese año.",
@@ -1017,6 +1192,9 @@
       "Orthophotos of the National flight (1981-1986). The IGN's service has them for part of Spain.": "Ortofotos del vuelo nacional (1981-1986). El servicio del IGN las tiene para parte de España.",
       "Orthophotos of the OLISTAT flight (1997-1998), flown to survey olive groves.": "Ortofotos del vuelo OLISTAT (1997-1998), hecho para inventariar el olivar.",
       "Orthophotos of the SIGPAC flight (1997-2003), flown for the register of agricultural parcels.": "Ortofotos del vuelo SIGPAC (1997-2003), hecho para el registro de parcelas agrícolas.",
+      "Sentinel-2 satellite mosaic of Spain in the summer of 2026, in near-natural colours (IGN).": "Mosaico de imágenes del satélite Sentinel-2 en el verano de 2026, en colores casi naturales (IGN).",
+      "Sentinel-2 satellite mosaic of Spain in the winter of 2026, in near-natural colours (IGN).": "Mosaico de imágenes del satélite Sentinel-2 en el invierno de 2026, en colores casi naturales (IGN).",
+      "Sentinel-2 satellite mosaic of Spain in the summer of 2026, in infrared: growing plants show in red (IGN).": "Mosaico de imágenes del satélite Sentinel-2 en el verano de 2026, en infrarrojo: la vegetación activa se ve en rojo (IGN).",
       "The IGN's base map: streets, roads, place names and features of the land.": "El mapa base del IGN: calles, carreteras, topónimos y elementos del terreno.",
       "The IGN's base map in grey, for data to stand out on.": "El mapa base del IGN en gris, para que destaquen los datos encima.",
       "The IGN's base map, simplified, with fewer features.": "El mapa base del IGN simplificado, con menos elementos.",
@@ -1033,8 +1211,16 @@
       "Municipalities, provinces and autonomous communities, from the IGN's register of boundary lines.": "Municipios, provincias y comunidades autónomas, del registro de líneas límite del IGN.",
       "Administrative boundary lines.": "Las líneas límite administrativas.",
       "Place names from the IGN's Basic Gazetteer of Spain (NGBE).": "Topónimos del Nomenclátor Geográfico Básico de España (NGBE) del IGN.",
+      "Postal code areas, from CartoCiudad.": "Las zonas de cada código postal, de CartoCiudad.",
       "Roads, city streets and tracks of the National Cartographic System.": "Las carreteras, las calles y los caminos del Sistema Cartográfico Nacional.",
       "Railway, metro and tram lines of the National Cartographic System.": "Las líneas de tren, metro y tranvía del Sistema Cartográfico Nacional.",
+      "Railway, metro and tram stations. Small on the map: zoom in to a town to see them.": "Las estaciones de tren, metro y tranvía. Son recintos pequeños: acércate a una ciudad para verlas.",
+      "Airports, aerodromes and heliports. Small on the map: zoom in to see them.": "Los aeropuertos, aeródromos y helipuertos. Son recintos pequeños: acércate para verlos.",
+      "Airport and aerodrome runways. Small on the map: zoom in to an airport to see them.": "Las pistas de los aeropuertos y aeródromos. Son recintos pequeños: acércate a un aeropuerto para verlas.",
+      "Ports and marinas. Small on the map: zoom in to the coast to see them.": "Los puertos comerciales, pesqueros y deportivos. Son recintos pequeños: acércate a la costa para verlos.",
+      "The water service area of the State's ports (Puertos del Estado).": "La zona de servicio en el agua de los puertos de interés general (Puertos del Estado).",
+      "Roadside service areas. Small on the map: zoom in to a road to see them.": "Las áreas de servicio de las carreteras. Son recintos pequeños: acércate a una carretera para verlas.",
+      "Cable cars, chairlifts and other cableways. Small on the map: zoom in to a ski resort to see them.": "Los teleféricos, telesillas y otros transportes por cable. Son líneas cortas: acércate a una estación de esquí para verlas.",
       "Stages of the Camino de Santiago gathered by its Spanish federation (FEAACS). An aid for walkers, not a definitive route.": "Las etapas del Camino de Santiago que reúne la FEAACS. Son una ayuda a la marcha, no un trazado definitivo.",
       "The current sheets of the 1:25,000 National Topographic Map, with their numbers; Identify gives their names.": "Las hojas actuales del Mapa Topográfico Nacional 1:25.000, con su número; Identificar da su nombre.",
       "The current sheets of the 1:50,000 National Topographic Map, with their numbers; Identify gives their names.": "Las hojas actuales del Mapa Topográfico Nacional 1:50.000, con su número; Identificar da su nombre.",
@@ -1049,12 +1235,16 @@
       "Wooded formations of the Forest Map of Spain 1:25,000 (MFE25, the base of the Fourth National Forest Inventory).": "Formaciones arboladas del Mapa Forestal de España 1:25.000 (MFE25, base del Cuarto Inventario Forestal Nacional).",
       "Forest types of the Forest Map of Spain 1:25,000.": "Tipos de bosque del Mapa Forestal de España 1:25.000.",
       "Land uses of the Forest Map of Spain 1:25,000.": "Usos del suelo del Mapa Forestal de España 1:25.000.",
+      "Who owns the forests: public (the State, the autonomous communities, municipalities) or private (individuals, companies, commons).": "De quién son los montes: públicos (del Estado, de las comunidades autónomas, de los municipios) o privados (de particulares, de sociedades, vecinales en mano común).",
       "The Natura 2000 network: Sites of Community Importance and Special Protection Areas for birds.": "La Red Natura 2000: Lugares de Importancia Comunitaria y Zonas de Especial Protección para las Aves.",
       "Protected natural areas: national and natural parks, reserves, natural monuments and other kinds.": "Los espacios naturales protegidos: parques nacionales y naturales, reservas, monumentos naturales y otras figuras.",
+      "Wetlands of international importance under the Ramsar Convention.": "Los humedales de importancia internacional del Convenio de Ramsar.",
+      "Biosphere reserves of UNESCO's Man and the Biosphere (MAB) programme.": "Las reservas del programa Persona y Biosfera (MAB) de la UNESCO.",
       "Rivers and streams of the IGN's hydrography.": "Ríos y arroyos de la hidrografía del IGN.",
       "Lakes, reservoirs and other bodies of water.": "Lagos, embalses y otras masas de agua.",
       "Wetlands and land that floods from time to time.": "Los humedales y las zonas encharcables.",
       "River basins, and their sub-basins closer in.": "Las cuencas de los ríos y, al acercarte, sus subcuencas.",
+      "Groundwater bodies of the 2022-2027 river basin plans.": "Las masas de agua subterránea de los planes hidrológicos 2022-2027.",
       "Areas rivers flood with a 100-year return period (National Flood Zone Mapping System, SNCZI).": "Zonas que inundan los ríos con un periodo de retorno de 100 años (Sistema Nacional de Cartografía de Zonas Inundables, SNCZI).",
       "Areas rivers flood with a 500-year return period (SNCZI).": "Zonas que inundan los ríos con un periodo de retorno de 500 años (SNCZI).",
       "Rivers' preferential flow zone, where floods run deepest and fastest (SNCZI).": "La zona de flujo preferente de los ríos, donde las avenidas son más profundas y rápidas (SNCZI).",
@@ -1063,6 +1253,9 @@
       "Water depth where rivers flood with a 500-year return period, in the areas of significant flood risk (ARPSI).": "Calado del agua donde inundan los ríos con un periodo de retorno de 500 años, en las áreas de riesgo significativo (ARPSI).",
       "Water depth where the sea floods the coast with a 100-year return period, in the areas of significant flood risk (ARPSI).": "Calado del agua donde el mar inunda la costa con un periodo de retorno de 100 años, en las áreas de riesgo significativo (ARPSI).",
       "Water depth where the sea floods the coast with a 500-year return period, in the areas of significant flood risk (ARPSI).": "Calado del agua donde el mar inunda la costa con un periodo de retorno de 500 años, en las áreas de riesgo significativo (ARPSI).",
+      "How many forest fires each municipality had from 2006 to 2015, small outbreaks included (MITECO).": "Cuántos incendios forestales hubo en cada municipio de 2006 a 2015, contando los conatos (MITECO).",
+      "Drovers' roads by kind. No data in Galicia, Asturias, the Balearic or the Canary Islands, and little in Catalonia.": "Las cañadas, cordeles, veredas y coladas. Sin datos en Galicia, Asturias, Baleares ni Canarias, y pocos en Cataluña.",
+      "Boundary lines of the public coastal domain, the seashore and the protection easement, approved or provisional.": "Los límites del dominio público marítimo-terrestre, la ribera del mar y la servidumbre de protección, aprobados o provisionales.",
       "Cadastral parcels with their references, from the Directorate General for the Cadastre (INSPIRE). Drawn from about 1:24,000.": "Las parcelas catastrales con su referencia, de la Dirección General del Catastro (INSPIRE). Se dibujan desde 1:24.000 aprox.",
       "Buildings in the cadastre. Drawn from about 1:24,000.": "Los edificios del catastro. Se dibujan desde 1:24.000 aprox.",
       "Addresses (house numbers) in the cadastre. Drawn from about 1:55,000.": "Las direcciones (números de portal) del catastro. Se dibujan desde 1:55.000 aprox.",
@@ -1072,9 +1265,11 @@
       "The geological map of Spain at 1:1,000,000: lithologies (IGME).": "El mapa geológico de España a 1:1.000.000: litologías (IGME).",
       "Lithologies of MAGNA, the 1:50,000 geological map of Spain (IGME).": "Las litologías del MAGNA, el mapa geológico de España a 1:50.000 (IGME).",
       "Geological units of GEODE, the IGME's continuous digital geological map at 1:50,000.": "Las unidades geológicas del GEODE, la cartografía geológica digital continua del IGME a 1:50.000.",
+      "How easily water goes through the ground, from very low to very high, at 1:200,000 (IGME).": "Con qué facilidad pasa el agua por el terreno, de muy baja a muy alta, a 1:200.000 (IGME).",
       "Earthquakes of the last 365 days, of magnitude 1.5 or more, or smaller ones that were felt.": "Los terremotos de los últimos 365 días, de magnitud 1,5 o más, o menores si se sintieron.",
       "The IGN's earthquake catalogue, from 1370 to today. It is slow to draw for the whole country.": "El catálogo de terremotos del IGN, desde 1370 hasta hoy. Tarda en dibujarse para todo el país.",
       "Seismic hazard map of 2015: peak ground acceleration (PGA) for a 475-year return period.": "Mapa de peligrosidad sísmica de 2015: aceleración máxima del suelo (PGA) para un periodo de retorno de 475 años.",
+      "Faults with geological evidence of activity in the last 2.6 million years: the IGME's QAFI database.": "Las fallas con pruebas geológicas de actividad en los últimos 2,6 millones de años: la base de datos QAFI del IGME.",
       "Spain": "España",
       "Imagery": "Imágenes",
       "Maps": "Mapas",
@@ -1086,34 +1281,37 @@
       "Historical flights": "Vuelos históricos",
       "Orthophotos of national flights from 1956 to 2003.": "Ortofotos de vuelos nacionales de 1956 a 2003.",
       "The IGN's base maps.": "Los mapas base del IGN.",
+      "Satellite mosaics of the whole country, by season (IGN).": "Mosaicos de satélite de todo el país, por estaciones (IGN).",
+      "Public domain": "Dominio público",
+      "Drovers' roads and the boundaries of the public coastal domain (MITECO).": "Vías pecuarias y deslindes del dominio público marítimo-terrestre (MITECO).",
       "Relief": "Relieve",
       "Hillshade, terrain model, contours and LiDAR.": "Sombreado, modelo del terreno, curvas de nivel y LiDAR.",
       "Historical maps": "Cartografía histórica",
       "First editions of the National Topographic Map and its drafts.": "Primeras ediciones del Mapa Topográfico Nacional y sus minutas.",
       "Boundaries and names": "Límites y nombres",
-      "Administrative units, boundaries and place names.": "Unidades administrativas, límites y topónimos.",
+      "Administrative units, boundaries, place names and postal codes.": "Unidades administrativas, límites, topónimos y códigos postales.",
       "Transport": "Transportes",
-      "Roads, streets and railways.": "Carreteras, calles y ferrocarriles.",
+      "Roads, railways, stations, airports, ports and cableways.": "Carreteras, ferrocarriles, estaciones, aeropuertos, puertos y teleféricos.",
       "The ways to Santiago, by region (IGN and FEAACS).": "Los caminos a Santiago, por zonas (IGN y FEAACS).",
       "Grids and geodesy": "Cuadrículas y geodesia",
       "Sheets of the National Topographic Map and geodetic networks.": "Hojas del Mapa Topográfico Nacional y redes geodésicas.",
       "Land cover": "Ocupación del suelo",
       "Land cover and land use: SIOSE and CORINE Land Cover.": "Cubierta y usos del suelo: SIOSE y CORINE Land Cover.",
       "Forest Map": "Mapa Forestal",
-      "The Forest Map of Spain 1:25,000 (MITECO).": "El Mapa Forestal de España 1:25.000 (MITECO).",
+      "The Forest Map of Spain 1:25,000 and forest ownership (MITECO).": "El Mapa Forestal de España 1:25.000 y la propiedad de los montes (MITECO).",
       "Protected areas": "Espacios protegidos",
-      "Natura 2000 and protected natural areas (MITECO).": "Red Natura 2000 y espacios naturales protegidos (MITECO).",
+      "Natura 2000, protected natural areas, Ramsar wetlands and biosphere reserves (MITECO).": "Red Natura 2000, espacios naturales protegidos, humedales Ramsar y Reservas de la Biosfera (MITECO).",
       "Water": "Agua",
-      "Rivers, bodies of water, wetlands and river basins.": "Ríos, masas de agua, humedales y cuencas.",
+      "Rivers, bodies of water, wetlands, river basins and groundwater.": "Ríos, masas de agua, humedales, cuencas y aguas subterráneas.",
       "Floods": "Inundaciones",
       "Flood zones and water depths, from rivers and the sea (MITECO).": "Zonas inundables y calados, de los ríos y del mar (MITECO).",
       "Cadastre": "Catastro",
       "Cadastral parcels, buildings, addresses and zoning.": "Parcelas, edificios, direcciones y zonificación del catastro.",
       "Agricultural parcels and declared crops (FEGA).": "Recintos agrícolas y cultivos declarados (FEGA).",
       "Geology": "Geología",
-      "The IGME's geological maps.": "Los mapas geológicos del IGME.",
+      "The IGME's geological and permeability maps.": "Los mapas geológicos y de permeabilidad del IGME.",
       "Earthquakes": "Terremotos",
-      "Recent and catalogued earthquakes and seismic hazard (IGN).": "Terremotos recientes y catalogados y peligrosidad sísmica (IGN).",
+      "Recent and catalogued earthquakes, seismic hazard (IGN) and active faults (IGME).": "Terremotos recientes y catalogados, peligrosidad sísmica (IGN) y fallas activas (IGME).",
       "{name} added. Source: {credit}.": "Añadida: {name}. Fuente: {credit}.",
       "It shows from about 1:{scale}: zoom in to see it.": "Se ve desde 1:{scale} aprox.: acerca el mapa para verla.",
       "Zoom in to 1:1,000 or closer before you identify a parcel or a building: from farther out, the reference may be the next one's.": "Acércate a 1:1.000 o más antes de consultar una parcela o un edificio: desde lejos, la referencia puede ser la de al lado.",
