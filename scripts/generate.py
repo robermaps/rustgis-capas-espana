@@ -335,6 +335,8 @@ WATER = [
           "Wetlands and land that floods from time to time.", "Los humedales y las zonas encharcables.", DONANA),
     layer("cuencas", "hidrografia", "HY.PhysicalWaters.Catchments", "Cuencas hidrográficas", "polygon_layer",
           "River basins, and their sub-basins closer in.", "Las cuencas de los ríos y, al acercarte, sus subcuencas.", REGION),
+]
+FLOODS = [
     layer("zonas-inundables-100", "zi-q100", "Zi_laminas_q100", "Zonas inundables T=100 años", "polygon_layer",
           "Areas rivers flood with a 100-year return period (National Flood Zone Mapping System, SNCZI).",
           "Zonas que inundan los ríos con un periodo de retorno de 100 años (Sistema Nacional de Cartografía de Zonas Inundables, SNCZI).", FLOOD),
@@ -413,17 +415,22 @@ GEOLOGY = [
 
 LAYERS = (
     [PNOA_LATEST, MTN] + PNOA_YEARS + FLIGHTS + IGN_BASE + RELIEF + OLD_MAPS + BOUNDARIES + TRANSPORT + WAYS + GRIDS + GEODESY + LAND_COVER + CORINE
-    + SIOSE + FOREST + PROTECTED + WATER + CADASTRE + SIGPAC + GEOLOGY + EARTHQUAKES
+    + SIOSE + FOREST + PROTECTED + WATER + FLOODS + CADASTRE + SIGPAC + GEOLOGY + EARTHQUAKES
 )
 IDS = [lay["id"] for lay in LAYERS]
 
 # The tab's own text, English: Spanish.
 TAB_ES = {
     "Spain": "España",
-    "Land and environment": "Suelo y medio ambiente",
-    "Cadastre, SIGPAC and geology": "Catastro, SIGPAC y geología",
-    "Historical PNOA": "PNOA histórico",
-    "PNOA orthophotos of past years and older national flights.": "Ortofotos PNOA de años anteriores y vuelos nacionales antiguos.",
+    "Imagery": "Imágenes",
+    "Maps": "Mapas",
+    "Territory": "Territorio",
+    "Environment": "Medio ambiente",
+    "Natural hazards": "Riesgos naturales",
+    "PNOA by year": "PNOA por años",
+    "PNOA orthophotos of past years.": "Ortofotos PNOA de años anteriores.",
+    "Historical flights": "Vuelos históricos",
+    "Orthophotos of national flights from 1956 to 2003.": "Ortofotos de vuelos nacionales de 1956 a 2003.",
     "The IGN's base maps.": "Los mapas base del IGN.",
     "Relief": "Relieve",
     "Hillshade, terrain model, contours and LiDAR.": "Sombreado, modelo del terreno, curvas de nivel y LiDAR.",
@@ -443,7 +450,9 @@ TAB_ES = {
     "Protected areas": "Espacios protegidos",
     "Natura 2000 and protected natural areas (MITECO).": "Red Natura 2000 y espacios naturales protegidos (MITECO).",
     "Water": "Agua",
-    "Rivers, bodies of water and flood zones.": "Ríos, masas de agua y zonas inundables.",
+    "Rivers, bodies of water, wetlands and river basins.": "Ríos, masas de agua, humedales y cuencas.",
+    "Floods": "Inundaciones",
+    "Flood zones and water depths, from rivers and the sea (MITECO).": "Zonas inundables y calados, de los ríos y del mar (MITECO).",
     "Cadastre": "Catastro",
     "Cadastral parcels, buildings, addresses and zoning.": "Parcelas, edificios, direcciones y zonificación del catastro.",
     "Agricultural parcels and declared crops (FEGA).": "Recintos agrícolas y cultivos declarados (FEGA).",
@@ -476,45 +485,58 @@ def menu(label, icon, help, items, layout=None):
     return m
 
 
+# By theme, not by agency: a layer is looked for by what it shows. The two most used are the large
+# buttons; the rest are small, or the tab is wider than a 1440-pixel window.
 TAB = {
     "label": "Spain",
     "groups": [
         {
-            "label": "IGN/CNIG",
+            "label": "Imagery",
             "items": [
                 "pnoa",
+                menu("PNOA by year", "history", "PNOA orthophotos of past years.", ids(PNOA_YEARS), "small"),
+                menu("Historical flights", "picture", "Orthophotos of national flights from 1956 to 2003.", ids(FLIGHTS), "small"),
+            ],
+        },
+        {
+            "label": "Maps",
+            "items": [
                 "mtn",
-                menu("Historical PNOA", "history", "PNOA orthophotos of past years and older national flights.",
-                     ids(PNOA_YEARS) + ids(FLIGHTS), "small"),
                 menu("IGN Base", "basemap", "The IGN's base maps.", ids(IGN_BASE), "small"),
                 menu("Relief", "relief", "Hillshade, terrain model, contours and LiDAR.", ids(RELIEF), "small"),
                 menu("Historical maps", "history", "First editions of the National Topographic Map and its drafts.", ids(OLD_MAPS), "small"),
-                menu("Boundaries and names", "label", "Administrative units, boundaries and place names.", ids(BOUNDARIES), "small"),
-                menu("Transport", "line_layer", "Roads, streets and railways.", ids(TRANSPORT), "small"),
-                menu("Camino de Santiago", "line_layer", "The ways to Santiago, by region (IGN and FEAACS).", ids(WAYS), "small"),
-                menu("Grids and geodesy", "graticule", "Sheets of the National Topographic Map and geodetic networks.", ids(GRIDS) + ids(GEODESY), "small"),
             ],
         },
         {
-            "label": "Land and environment",
-            "layout": "small",
-            "items": [
-                menu("Land cover", "polygon_layer", "Land cover and land use: SIOSE and CORINE Land Cover.",
-                     ids(LAND_COVER) + ids(CORINE) + ids(SIOSE)),
-                menu("Forest Map", "polygon_layer", "The Forest Map of Spain 1:25,000 (MITECO).", ids(FOREST)),
-                menu("Protected areas", "polygon_layer", "Natura 2000 and protected natural areas (MITECO).", ids(PROTECTED)),
-                menu("Water", "line_layer", "Rivers, bodies of water and flood zones.", ids(WATER)),
-            ],
-        },
-        {
-            "label": "Cadastre, SIGPAC and geology",
-            # Small, as the two groups before it, or the tab is wider than a 1440-pixel window.
+            "label": "Territory",
             "layout": "small",
             "items": [
                 menu("Cadastre", "polygon_layer", "Cadastral parcels, buildings, addresses and zoning.", ids(CADASTRE)),
                 menu("SIGPAC", "polygon_layer", "Agricultural parcels and declared crops (FEGA).", ids(SIGPAC)),
-                menu("Geology", "polygon_layer", "The IGME's geological maps.", ids(GEOLOGY)),
-                menu("Earthquakes", "point_layer", "Recent and catalogued earthquakes and seismic hazard (IGN).", ids(EARTHQUAKES)),
+                menu("Boundaries and names", "label", "Administrative units, boundaries and place names.", ids(BOUNDARIES)),
+                menu("Transport", "line_layer", "Roads, streets and railways.", ids(TRANSPORT)),
+                menu("Camino de Santiago", "directions", "The ways to Santiago, by region (IGN and FEAACS).", ids(WAYS)),
+                menu("Grids and geodesy", "graticule", "Sheets of the National Topographic Map and geodetic networks.", ids(GRIDS) + ids(GEODESY)),
+            ],
+        },
+        {
+            "label": "Environment",
+            "layout": "small",
+            "items": [
+                menu("Land cover", "unique", "Land cover and land use: SIOSE and CORINE Land Cover.",
+                     ids(LAND_COVER) + ids(CORINE) + ids(SIOSE)),
+                menu("Forest Map", "polygon_layer", "The Forest Map of Spain 1:25,000 (MITECO).", ids(FOREST)),
+                menu("Protected areas", "polygon_layer", "Natura 2000 and protected natural areas (MITECO).", ids(PROTECTED)),
+                menu("Water", "line_layer", "Rivers, bodies of water, wetlands and river basins.", ids(WATER)),
+                menu("Geology", "project_layers", "The IGME's geological maps.", ids(GEOLOGY)),
+            ],
+        },
+        {
+            "label": "Natural hazards",
+            "layout": "small",
+            "items": [
+                menu("Floods", "buffer", "Flood zones and water depths, from rivers and the sea (MITECO).", ids(FLOODS)),
+                menu("Earthquakes", "proportional", "Recent and catalogued earthquakes and seismic hazard (IGN).", ids(EARTHQUAKES)),
             ],
         },
     ],

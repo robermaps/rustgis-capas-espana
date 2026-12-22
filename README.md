@@ -45,9 +45,9 @@ que el servicio la dibuja. La capa se llama con su nombre oficial.
 - **Inundaciones con calado.** Las capas *Inundación fluvial* e *Inundación marina* dan la
   profundidad del agua en metros con *Identificar*. Si el resultado es 0, negativo o un número
   enorme (3,4·10³⁸), no es una profundidad: ahí no hay calado cartografiado.
-- **PNOA histórico.** Cada año del PNOA cubre solo las zonas que se volaron ese año, y los vuelos
-  interministerial y nacional no cubren toda España: si no ves nada, la zona no tiene foto de ese
-  año.
+- **PNOA por años y vuelos históricos.** Cada año del PNOA cubre solo las zonas que se volaron ese
+  año, y los vuelos interministerial y nacional no cubren toda España: si no ves nada, la zona no
+  tiene foto de ese año.
 
 En un script o en la consola de RustGIS, cada capa es un comando: `plugin:capas-espana/pnoa`,
 `plugin:capas-espana/catastro-parcelas`… Admiten `{"name": "…"}` para darle otro nombre a la capa.
@@ -92,38 +92,43 @@ redistribuye datos: RustGIS pide las imágenes a cada servicio mientras miras el
 
 <!-- capas: generado por scripts/generate.py -->
 
-### IGN/CNIG
+### Imágenes
 
 | Menú | Capa | Capa del servicio | Servicio |
 | --- | --- | --- | --- |
 | Botón | PNOA máxima actualidad | `OI.OrthoimageCoverage` | https://www.ign.es/wmts/pnoa-ma |
+| PNOA por años | PNOA 2024 | `PNOA2024` | https://www.ign.es/wms/pnoa-historico |
+| PNOA por años | PNOA 2023 | `PNOA2023` | https://www.ign.es/wms/pnoa-historico |
+| PNOA por años | PNOA 2022 | `PNOA2022` | https://www.ign.es/wms/pnoa-historico |
+| PNOA por años | PNOA 2021 | `PNOA2021` | https://www.ign.es/wms/pnoa-historico |
+| PNOA por años | PNOA 2020 | `PNOA2020` | https://www.ign.es/wms/pnoa-historico |
+| PNOA por años | PNOA 2019 | `PNOA2019` | https://www.ign.es/wms/pnoa-historico |
+| PNOA por años | PNOA 2018 | `PNOA2018` | https://www.ign.es/wms/pnoa-historico |
+| PNOA por años | PNOA 2017 | `PNOA2017` | https://www.ign.es/wms/pnoa-historico |
+| PNOA por años | PNOA 2016 | `PNOA2016` | https://www.ign.es/wms/pnoa-historico |
+| PNOA por años | PNOA 2015 | `PNOA2015` | https://www.ign.es/wms/pnoa-historico |
+| PNOA por años | PNOA 2014 | `PNOA2014` | https://www.ign.es/wms/pnoa-historico |
+| PNOA por años | PNOA 2013 | `PNOA2013` | https://www.ign.es/wms/pnoa-historico |
+| PNOA por años | PNOA 2012 | `PNOA2012` | https://www.ign.es/wms/pnoa-historico |
+| PNOA por años | PNOA 2011 | `PNOA2011` | https://www.ign.es/wms/pnoa-historico |
+| PNOA por años | PNOA 2010 | `PNOA2010` | https://www.ign.es/wms/pnoa-historico |
+| PNOA por años | PNOA 2009 | `PNOA2009` | https://www.ign.es/wms/pnoa-historico |
+| PNOA por años | PNOA 2008 | `PNOA2008` | https://www.ign.es/wms/pnoa-historico |
+| PNOA por años | PNOA 2007 | `PNOA2007` | https://www.ign.es/wms/pnoa-historico |
+| PNOA por años | PNOA 2006 | `PNOA2006` | https://www.ign.es/wms/pnoa-historico |
+| PNOA por años | PNOA 2005 | `PNOA2005` | https://www.ign.es/wms/pnoa-historico |
+| PNOA por años | PNOA 2004 | `PNOA2004` | https://www.ign.es/wms/pnoa-historico |
+| Vuelos históricos | Vuelo americano (Serie B, 1956-1957) | `AMS_1956-1957` | https://www.ign.es/wms/pnoa-historico |
+| Vuelos históricos | Vuelo interministerial (1973-1986) | `Interministerial_1973-1986` | https://www.ign.es/wms/pnoa-historico |
+| Vuelos históricos | Vuelo nacional (1981-1986) | `Nacional_1981-1986` | https://www.ign.es/wms/pnoa-historico |
+| Vuelos históricos | OLISTAT (1997-1998) | `OLISTAT` | https://www.ign.es/wms/pnoa-historico |
+| Vuelos históricos | Vuelo SIGPAC (1997-2003) | `SIGPAC` | https://www.ign.es/wms/pnoa-historico |
+
+### Mapas
+
+| Menú | Capa | Capa del servicio | Servicio |
+| --- | --- | --- | --- |
 | Botón | Mapa Topográfico Nacional | `MTN` | https://www.ign.es/wmts/mapa-raster |
-| PNOA histórico | PNOA 2024 | `PNOA2024` | https://www.ign.es/wms/pnoa-historico |
-| PNOA histórico | PNOA 2023 | `PNOA2023` | https://www.ign.es/wms/pnoa-historico |
-| PNOA histórico | PNOA 2022 | `PNOA2022` | https://www.ign.es/wms/pnoa-historico |
-| PNOA histórico | PNOA 2021 | `PNOA2021` | https://www.ign.es/wms/pnoa-historico |
-| PNOA histórico | PNOA 2020 | `PNOA2020` | https://www.ign.es/wms/pnoa-historico |
-| PNOA histórico | PNOA 2019 | `PNOA2019` | https://www.ign.es/wms/pnoa-historico |
-| PNOA histórico | PNOA 2018 | `PNOA2018` | https://www.ign.es/wms/pnoa-historico |
-| PNOA histórico | PNOA 2017 | `PNOA2017` | https://www.ign.es/wms/pnoa-historico |
-| PNOA histórico | PNOA 2016 | `PNOA2016` | https://www.ign.es/wms/pnoa-historico |
-| PNOA histórico | PNOA 2015 | `PNOA2015` | https://www.ign.es/wms/pnoa-historico |
-| PNOA histórico | PNOA 2014 | `PNOA2014` | https://www.ign.es/wms/pnoa-historico |
-| PNOA histórico | PNOA 2013 | `PNOA2013` | https://www.ign.es/wms/pnoa-historico |
-| PNOA histórico | PNOA 2012 | `PNOA2012` | https://www.ign.es/wms/pnoa-historico |
-| PNOA histórico | PNOA 2011 | `PNOA2011` | https://www.ign.es/wms/pnoa-historico |
-| PNOA histórico | PNOA 2010 | `PNOA2010` | https://www.ign.es/wms/pnoa-historico |
-| PNOA histórico | PNOA 2009 | `PNOA2009` | https://www.ign.es/wms/pnoa-historico |
-| PNOA histórico | PNOA 2008 | `PNOA2008` | https://www.ign.es/wms/pnoa-historico |
-| PNOA histórico | PNOA 2007 | `PNOA2007` | https://www.ign.es/wms/pnoa-historico |
-| PNOA histórico | PNOA 2006 | `PNOA2006` | https://www.ign.es/wms/pnoa-historico |
-| PNOA histórico | PNOA 2005 | `PNOA2005` | https://www.ign.es/wms/pnoa-historico |
-| PNOA histórico | PNOA 2004 | `PNOA2004` | https://www.ign.es/wms/pnoa-historico |
-| PNOA histórico | Vuelo americano (Serie B, 1956-1957) | `AMS_1956-1957` | https://www.ign.es/wms/pnoa-historico |
-| PNOA histórico | Vuelo interministerial (1973-1986) | `Interministerial_1973-1986` | https://www.ign.es/wms/pnoa-historico |
-| PNOA histórico | Vuelo nacional (1981-1986) | `Nacional_1981-1986` | https://www.ign.es/wms/pnoa-historico |
-| PNOA histórico | OLISTAT (1997-1998) | `OLISTAT` | https://www.ign.es/wms/pnoa-historico |
-| PNOA histórico | Vuelo SIGPAC (1997-2003) | `SIGPAC` | https://www.ign.es/wms/pnoa-historico |
 | IGN Base | IGN Base | `IGNBaseTodo` | https://www.ign.es/wmts/ign-base |
 | IGN Base | IGN Base gris | `IGNBase-gris` | https://www.ign.es/wmts/ign-base |
 | IGN Base | IGN Base simplificado | `IGNBaseSimplificado` | https://www.ign.es/wmts/ign-base |
@@ -137,6 +142,17 @@ redistribuye datos: RustGIS pide las imágenes a cada servicio mientras miras el
 | Cartografía histórica | Primera edición MTN25 | `mtn25-edicion1` | https://www.ign.es/wmts/primera-edicion-mtn |
 | Cartografía histórica | Minutas MTN50 (catastrones) | `catastrones` | https://www.ign.es/wmts/primera-edicion-mtn |
 | Cartografía histórica | Planimetrías (minutas cartográficas) | `Minutas` | https://www.ign.es/wms/minutas-cartograficas |
+
+### Territorio
+
+| Menú | Capa | Capa del servicio | Servicio |
+| --- | --- | --- | --- |
+| Catastro | Catastro: parcelas | `CP.CadastralParcel` | https://ovc.catastro.meh.es/cartografia/INSPIRE/spadgcwms.aspx |
+| Catastro | Catastro: edificios | `BU.Building` | https://ovc.catastro.meh.es/cartografia/INSPIRE/spadgcwms.aspx |
+| Catastro | Catastro: direcciones | `AD.Address` | https://ovc.catastro.meh.es/cartografia/INSPIRE/spadgcwms.aspx |
+| Catastro | Catastro: zonificación | `CP.CadastralZoning` | https://ovc.catastro.meh.es/cartografia/INSPIRE/spadgcwms.aspx |
+| SIGPAC | Recintos SIGPAC | `AU.Sigpac:recinto` | https://sigpac-hubcloud.es/wms |
+| SIGPAC | SIGPAC: cultivo declarado | `AU.Sigpac:cultivo_declarado` | https://sigpac-hubcloud.es/wms |
 | Límites y nombres | Unidades administrativas | `AU.AdministrativeUnit` | https://www.ign.es/wms-inspire/unidades-administrativas |
 | Límites y nombres | Límites administrativos | `AU.AdministrativeBoundary` | https://www.ign.es/wms-inspire/unidades-administrativas |
 | Límites y nombres | Nombres geográficos (NGBE) | `GN.GeographicalNames` | https://www.ign.es/wms-inspire/ngbe |
@@ -160,7 +176,7 @@ redistribuye datos: RustGIS pide las imágenes a cada servicio mientras miras el
 | Cuadrículas y geodesia | Red de Orden Inferior (ROI) | `RED_ROI` | https://www.ign.es/wms-inspire/redes-geodesicas |
 | Cuadrículas y geodesia | Red de nivelación (REDNAP) | `RED_NAP` | https://www.ign.es/wms-inspire/redes-geodesicas |
 
-### Suelo y medio ambiente
+### Medio ambiente
 
 | Menú | Capa | Capa del servicio | Servicio |
 | --- | --- | --- | --- |
@@ -184,28 +200,22 @@ redistribuye datos: RustGIS pide las imágenes a cada servicio mientras miras el
 | Agua | Masas de agua | `HY.PhysicalWaters.Waterbodies` | https://servicios.idee.es/wms-inspire/hidrografia |
 | Agua | Humedales | `HY.PhysicalWaters.Wetland` | https://servicios.idee.es/wms-inspire/hidrografia |
 | Agua | Cuencas hidrográficas | `HY.PhysicalWaters.Catchments` | https://servicios.idee.es/wms-inspire/hidrografia |
-| Agua | Zonas inundables T=100 años | `Zi_laminas_q100` | https://gis.miteco.gob.es/geoserver/agua/Zi_laminas_q100/wms |
-| Agua | Zonas inundables T=500 años | `Zi_laminas_q500` | https://gis.miteco.gob.es/geoserver/agua/Zi_laminas_q500/wms |
-| Agua | Zona de flujo preferente | `ZI_Laminas_ZFP` | https://gis.miteco.gob.es/geoserver/agua/ZI_Laminas_ZFP/wms |
-| Agua | Inundación fluvial T=10 años | `NZ.Flood.FluvialT10` | https://servicios.idee.es/wms-inspire/riesgos-naturales/inundaciones |
-| Agua | Inundación fluvial T=100 años | `NZ.Flood.FluvialT100` | https://servicios.idee.es/wms-inspire/riesgos-naturales/inundaciones |
-| Agua | Inundación fluvial T=500 años | `NZ.Flood.FluvialT500` | https://servicios.idee.es/wms-inspire/riesgos-naturales/inundaciones |
-| Agua | Inundación marina T=100 años | `NZ.Flood.MarinaT100` | https://servicios.idee.es/wms-inspire/riesgos-naturales/inundaciones |
-| Agua | Inundación marina T=500 años | `NZ.Flood.MarinaT500` | https://servicios.idee.es/wms-inspire/riesgos-naturales/inundaciones |
-
-### Catastro, SIGPAC y geología
-
-| Menú | Capa | Capa del servicio | Servicio |
-| --- | --- | --- | --- |
-| Catastro | Catastro: parcelas | `CP.CadastralParcel` | https://ovc.catastro.meh.es/cartografia/INSPIRE/spadgcwms.aspx |
-| Catastro | Catastro: edificios | `BU.Building` | https://ovc.catastro.meh.es/cartografia/INSPIRE/spadgcwms.aspx |
-| Catastro | Catastro: direcciones | `AD.Address` | https://ovc.catastro.meh.es/cartografia/INSPIRE/spadgcwms.aspx |
-| Catastro | Catastro: zonificación | `CP.CadastralZoning` | https://ovc.catastro.meh.es/cartografia/INSPIRE/spadgcwms.aspx |
-| SIGPAC | Recintos SIGPAC | `AU.Sigpac:recinto` | https://sigpac-hubcloud.es/wms |
-| SIGPAC | SIGPAC: cultivo declarado | `AU.Sigpac:cultivo_declarado` | https://sigpac-hubcloud.es/wms |
 | Geología | Mapa geológico 1:1.000.000 | `0` | https://mapas.igme.es/gis/services/Cartografia_Geologica/IGME_Geologico_1M/MapServer/WMSServer |
 | Geología | MAGNA 50: litologías | `0` | https://mapas.igme.es/gis/services/Cartografia_Geologica/IGME_MAGNA_50/MapServer/WMSServer |
 | Geología | GEODE: unidades geológicas | `1` | https://mapas.igme.es/gis/services/Cartografia_Geologica/IGME_Geode_50/MapServer/WMSServer |
+
+### Riesgos naturales
+
+| Menú | Capa | Capa del servicio | Servicio |
+| --- | --- | --- | --- |
+| Inundaciones | Zonas inundables T=100 años | `Zi_laminas_q100` | https://gis.miteco.gob.es/geoserver/agua/Zi_laminas_q100/wms |
+| Inundaciones | Zonas inundables T=500 años | `Zi_laminas_q500` | https://gis.miteco.gob.es/geoserver/agua/Zi_laminas_q500/wms |
+| Inundaciones | Zona de flujo preferente | `ZI_Laminas_ZFP` | https://gis.miteco.gob.es/geoserver/agua/ZI_Laminas_ZFP/wms |
+| Inundaciones | Inundación fluvial T=10 años | `NZ.Flood.FluvialT10` | https://servicios.idee.es/wms-inspire/riesgos-naturales/inundaciones |
+| Inundaciones | Inundación fluvial T=100 años | `NZ.Flood.FluvialT100` | https://servicios.idee.es/wms-inspire/riesgos-naturales/inundaciones |
+| Inundaciones | Inundación fluvial T=500 años | `NZ.Flood.FluvialT500` | https://servicios.idee.es/wms-inspire/riesgos-naturales/inundaciones |
+| Inundaciones | Inundación marina T=100 años | `NZ.Flood.MarinaT100` | https://servicios.idee.es/wms-inspire/riesgos-naturales/inundaciones |
+| Inundaciones | Inundación marina T=500 años | `NZ.Flood.MarinaT500` | https://servicios.idee.es/wms-inspire/riesgos-naturales/inundaciones |
 | Terremotos | Terremotos últimos 365 días | `Ultimos365dias` | https://www.ign.es/wms-inspire/geofisica |
 | Terremotos | Catálogo de terremotos | `NZ.ObservedEvent` | https://www.ign.es/wms-inspire/geofisica |
 | Terremotos | Peligrosidad sísmica 2015 (PGA 475) | `HazardArea2015.PGA475_p` | https://www.ign.es/wms-inspire/geofisica |

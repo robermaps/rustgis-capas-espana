@@ -743,14 +743,13 @@
     "label": "Spain",
     "groups": [
       {
-        "label": "IGN/CNIG",
+        "label": "Imagery",
         "items": [
           "pnoa",
-          "mtn",
           {
-            "menu": "Historical PNOA",
+            "menu": "PNOA by year",
             "icon": "history",
-            "help": "PNOA orthophotos of past years and older national flights.",
+            "help": "PNOA orthophotos of past years.",
             "items": [
               "pnoa-2024",
               "pnoa-2023",
@@ -772,7 +771,15 @@
               "pnoa-2007",
               "pnoa-2006",
               "pnoa-2005",
-              "pnoa-2004",
+              "pnoa-2004"
+            ],
+            "layout": "small"
+          },
+          {
+            "menu": "Historical flights",
+            "icon": "picture",
+            "help": "Orthophotos of national flights from 1956 to 2003.",
+            "items": [
               "vuelo-americano",
               "vuelo-interministerial",
               "vuelo-nacional",
@@ -780,7 +787,13 @@
               "vuelo-sigpac"
             ],
             "layout": "small"
-          },
+          }
+        ]
+      },
+      {
+        "label": "Maps",
+        "items": [
+          "mtn",
           {
             "menu": "IGN Base",
             "icon": "basemap",
@@ -817,6 +830,32 @@
               "planimetrias"
             ],
             "layout": "small"
+          }
+        ]
+      },
+      {
+        "label": "Territory",
+        "layout": "small",
+        "items": [
+          {
+            "menu": "Cadastre",
+            "icon": "polygon_layer",
+            "help": "Cadastral parcels, buildings, addresses and zoning.",
+            "items": [
+              "catastro-parcelas",
+              "catastro-edificios",
+              "catastro-direcciones",
+              "catastro-zonificacion"
+            ]
+          },
+          {
+            "menu": "SIGPAC",
+            "icon": "polygon_layer",
+            "help": "Agricultural parcels and declared crops (FEGA).",
+            "items": [
+              "sigpac-recintos",
+              "sigpac-cultivo-declarado"
+            ]
           },
           {
             "menu": "Boundaries and names",
@@ -826,8 +865,7 @@
               "unidades-administrativas",
               "limites-administrativos",
               "nombres-geograficos"
-            ],
-            "layout": "small"
+            ]
           },
           {
             "menu": "Transport",
@@ -836,12 +874,11 @@
             "items": [
               "red-viaria",
               "red-ferroviaria"
-            ],
-            "layout": "small"
+            ]
           },
           {
             "menu": "Camino de Santiago",
-            "icon": "line_layer",
+            "icon": "directions",
             "help": "The ways to Santiago, by region (IGN and FEAACS).",
             "items": [
               "camino-frances",
@@ -855,8 +892,7 @@
               "caminos-nordeste",
               "caminos-insulares",
               "caminos-francia"
-            ],
-            "layout": "small"
+            ]
           },
           {
             "menu": "Grids and geodesy",
@@ -869,18 +905,17 @@
               "red-regente",
               "red-roi",
               "red-rednap"
-            ],
-            "layout": "small"
+            ]
           }
         ]
       },
       {
-        "label": "Land and environment",
+        "label": "Environment",
         "layout": "small",
         "items": [
           {
             "menu": "Land cover",
-            "icon": "polygon_layer",
+            "icon": "unique",
             "help": "Land cover and land use: SIOSE and CORINE Land Cover.",
             "items": [
               "cubierta-terrestre",
@@ -918,12 +953,35 @@
           {
             "menu": "Water",
             "icon": "line_layer",
-            "help": "Rivers, bodies of water and flood zones.",
+            "help": "Rivers, bodies of water, wetlands and river basins.",
             "items": [
               "red-hidrografica",
               "masas-agua",
               "humedales",
-              "cuencas",
+              "cuencas"
+            ]
+          },
+          {
+            "menu": "Geology",
+            "icon": "project_layers",
+            "help": "The IGME's geological maps.",
+            "items": [
+              "mapa-geologico-1m",
+              "magna-50",
+              "geode-50"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "Natural hazards",
+        "layout": "small",
+        "items": [
+          {
+            "menu": "Floods",
+            "icon": "buffer",
+            "help": "Flood zones and water depths, from rivers and the sea (MITECO).",
+            "items": [
               "zonas-inundables-100",
               "zonas-inundables-500",
               "zona-flujo-preferente",
@@ -933,46 +991,10 @@
               "inundacion-marina-100",
               "inundacion-marina-500"
             ]
-          }
-        ]
-      },
-      {
-        "label": "Cadastre, SIGPAC and geology",
-        "layout": "small",
-        "items": [
-          {
-            "menu": "Cadastre",
-            "icon": "polygon_layer",
-            "help": "Cadastral parcels, buildings, addresses and zoning.",
-            "items": [
-              "catastro-parcelas",
-              "catastro-edificios",
-              "catastro-direcciones",
-              "catastro-zonificacion"
-            ]
-          },
-          {
-            "menu": "SIGPAC",
-            "icon": "polygon_layer",
-            "help": "Agricultural parcels and declared crops (FEGA).",
-            "items": [
-              "sigpac-recintos",
-              "sigpac-cultivo-declarado"
-            ]
-          },
-          {
-            "menu": "Geology",
-            "icon": "polygon_layer",
-            "help": "The IGME's geological maps.",
-            "items": [
-              "mapa-geologico-1m",
-              "magna-50",
-              "geode-50"
-            ]
           },
           {
             "menu": "Earthquakes",
-            "icon": "point_layer",
+            "icon": "proportional",
             "help": "Recent and catalogued earthquakes and seismic hazard (IGN).",
             "items": [
               "terremotos-ultimo-ano",
@@ -1054,10 +1076,15 @@
       "The IGN's earthquake catalogue, from 1370 to today. It is slow to draw for the whole country.": "El catálogo de terremotos del IGN, desde 1370 hasta hoy. Tarda en dibujarse para todo el país.",
       "Seismic hazard map of 2015: peak ground acceleration (PGA) for a 475-year return period.": "Mapa de peligrosidad sísmica de 2015: aceleración máxima del suelo (PGA) para un periodo de retorno de 475 años.",
       "Spain": "España",
-      "Land and environment": "Suelo y medio ambiente",
-      "Cadastre, SIGPAC and geology": "Catastro, SIGPAC y geología",
-      "Historical PNOA": "PNOA histórico",
-      "PNOA orthophotos of past years and older national flights.": "Ortofotos PNOA de años anteriores y vuelos nacionales antiguos.",
+      "Imagery": "Imágenes",
+      "Maps": "Mapas",
+      "Territory": "Territorio",
+      "Environment": "Medio ambiente",
+      "Natural hazards": "Riesgos naturales",
+      "PNOA by year": "PNOA por años",
+      "PNOA orthophotos of past years.": "Ortofotos PNOA de años anteriores.",
+      "Historical flights": "Vuelos históricos",
+      "Orthophotos of national flights from 1956 to 2003.": "Ortofotos de vuelos nacionales de 1956 a 2003.",
       "The IGN's base maps.": "Los mapas base del IGN.",
       "Relief": "Relieve",
       "Hillshade, terrain model, contours and LiDAR.": "Sombreado, modelo del terreno, curvas de nivel y LiDAR.",
@@ -1077,7 +1104,9 @@
       "Protected areas": "Espacios protegidos",
       "Natura 2000 and protected natural areas (MITECO).": "Red Natura 2000 y espacios naturales protegidos (MITECO).",
       "Water": "Agua",
-      "Rivers, bodies of water and flood zones.": "Ríos, masas de agua y zonas inundables.",
+      "Rivers, bodies of water, wetlands and river basins.": "Ríos, masas de agua, humedales y cuencas.",
+      "Floods": "Inundaciones",
+      "Flood zones and water depths, from rivers and the sea (MITECO).": "Zonas inundables y calados, de los ríos y del mar (MITECO).",
       "Cadastre": "Catastro",
       "Cadastral parcels, buildings, addresses and zoning.": "Parcelas, edificios, direcciones y zonificación del catastro.",
       "Agricultural parcels and declared crops (FEGA).": "Recintos agrícolas y cultivos declarados (FEGA).",
