@@ -17,12 +17,12 @@ las capas, dentro de RustGIS o a través de MCP ([más abajo](#con-agentes-de-ia
 
 Necesita RustGIS 0.11.0 o posterior. Funciona en la app de escritorio, en la versión web
 ([web.rustgis.app](https://web.rustgis.app)) y en `rustgis-cli`. Descarga
-`capas-espana-0.2.1.rgplugin` de las
+`capas-espana-0.2.2.rgplugin` de las
 [versiones publicadas](https://github.com/robermaps/rustgis-capas-espana/releases) e instálalo:
 
 - **Desde un archivo:** *Plugins › Plugin Manager › Settings › Install From File…* y elige
-  `capas-espana-0.2.1.rgplugin` (o arrastra el archivo a la ventana).
-- **Desde la línea de órdenes:** `rustgis-cli plugins install capas-espana-0.2.1.rgplugin`
+  `capas-espana-0.2.2.rgplugin` (o arrastra el archivo a la ventana).
+- **Desde la línea de órdenes:** `rustgis-cli plugins install capas-espana-0.2.2.rgplugin`
 
 RustGIS pide permiso para que el plugin **edite el proyecto** (añadir capas) y **use la
 red** (leer las capacidades de los servicios). En la versión web es el propio plugin quien lee las

@@ -1,7 +1,7 @@
 {
   "id": "capas-espana",
   "name": "Capas de España",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Spain's main public WMS and WMTS layers on a tab of their own: current and historical PNOA orthophotos, the National Topographic Map, relief, land cover (SIOSE, CORINE), the Forest Map, Natura 2000, flood zones, transport, the Camino de Santiago, the cadastre, SIGPAC, postal codes, geology, earthquakes and more, from the IGN, MITECO, the Cadastre, FEGA and IGME. With a skill for AI agents.",
   "author": "robermaps",
   "homepage": "https://github.com/robermaps/rustgis-capas-espana",
